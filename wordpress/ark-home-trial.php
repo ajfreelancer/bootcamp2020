@@ -5,7 +5,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-const ARK_TRIAL_PAGE = 0; // ID of the private copy. 0 = off.
+const ARK_TRIAL_PAGE = 5052; // ID of the private copy. 0 = off.
 
 function ark_trial_is_page() { return ARK_TRIAL_PAGE && is_page( ARK_TRIAL_PAGE ); }
 
