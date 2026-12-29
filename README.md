@@ -37,9 +37,10 @@ Animations are off for visitors who choose reduced motion.
 The live site is WordPress (Elementor + Astra), which does not use React. These
 components are built here into plain files that a WordPress page can load.
 
-- `src/ui/components/ui`: shadcn/ui (button, input, textarea, label, native select, accordion)
-- `src/ui/components/magicui`: Magic UI (marquee, border beam, shine border)
-- `src/ui/components/reactbits`: React Bits (spotlight card, count up)
+- `src/components/ui`: shadcn/ui (button, input, textarea, label, native select, accordion)
+- `src/components/magicui`: Magic UI (marquee, border beam, shine border)
+- `src/components/reactbits`: React Bits (spotlight card, count up)
+- `src/components/aceternity`: Aceternity UI (card hover effect, recoloured to the brand)
 - `src/ui/ark-ui.css`: Tailwind and brand colours. Styles only work inside an element with the class `ark-ui`, so they cannot change the rest of a page.
 - `demo/components.html`: test page showing them all.
 

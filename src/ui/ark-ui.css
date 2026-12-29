@@ -9,6 +9,7 @@
 @import "tailwindcss/theme" layer(theme);
 @import "tw-animate-css";
 @source "./";
+@source "../components";
 
 @custom-variant dark (&:is(.dark *)); /* Never follow the phone's dark mode. */
 
@@ -79,6 +80,11 @@
   color: inherit;
   background-color: transparent;
   border-radius: 0;
+}
+
+.ark-ui :where(a) {
+  color: inherit;
+  text-decoration: inherit;
 }
 
 .ark-ui {

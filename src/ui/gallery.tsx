@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client"
 import { MotionConfig } from "motion/react"
 import { ArrowRight } from "lucide-react"
 
+import { HoverEffect } from "@/components/aceternity/card-hover-effect"
 import CountUp from "@/components/reactbits/CountUp"
 import SpotlightCard from "@/components/reactbits/SpotlightCard"
 import { BorderBeam } from "@/components/magicui/border-beam"
@@ -74,6 +75,15 @@ function Gallery() {
       <div className="min-w-0 md:col-span-2">
         <Block name="Magic UI: Marquee">
           <Marquee pauseOnHover>{areas.map((a) => <span key={a} className="rounded-md bg-secondary px-5 py-2">{a}</span>)}</Marquee>
+        </Block>
+      </div>
+      <div className="min-w-0 md:col-span-2">
+        <Block name="Aceternity UI: card hover effect">
+          <HoverEffect className="py-0" items={[
+            { title: "House extensions", description: "From £40,000", link: "https://arkivongroup.co.uk/services/house-extensions/" },
+            { title: "Loft conversions", description: "From £30,000", link: "https://arkivongroup.co.uk/services/loft-conversions/" },
+            { title: "Bathrooms", description: "From £6,000", link: "https://arkivongroup.co.uk/services/bathroom-renovations/" },
+          ]} />
         </Block>
       </div>
     </div>
