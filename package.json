@@ -3,8 +3,11 @@
   "version": "1.0.0",
   "description": "Basic Website for bootcamp2020",
   "scripts": {
-    "build": "esbuild src/ak-animations.js src/ak-animations.css --bundle --minify --target=es2020 --outdir=dist",
-    "dev": "npm run build -- --watch --servedir=."
+    "build": "npm run build:animations && npm run build:ui",
+    "build:animations": "esbuild src/ak-animations.js src/ak-animations.css --bundle --minify --target=es2020 --outdir=dist",
+    "build:ui": "esbuild src/ui/gallery.tsx --bundle --minify --target=es2020 --define:process.env.NODE_ENV=\\\"production\\\" --outdir=dist && tailwindcss -i src/ui/ark-ui.css -o dist/ark-ui.css --minify",
+    "typecheck": "tsc",
+    "dev": "npm run build:animations -- --watch --servedir=."
   },
   "repository": {
     "type": "git",
@@ -16,10 +19,26 @@
   },
   "homepage": "https://github.com/ajfreelancer/bootcamp2020#readme",
   "dependencies": {
-    "gsap": "^3.15.1"
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.32",
+    "lucide-react": "^1.96.0",
+    "motion": "^15.0.3",
+    "radix-ui": "^1.10.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3",
+    "tw-animate-css": "^1.5.0"
   },
   "devDependencies": {
-    "esbuild": "^0.28.2"
+    "@tailwindcss/cli": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "shadcn": "^4.24.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2"
   },
   "private": true
 }

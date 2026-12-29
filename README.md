@@ -24,9 +24,27 @@ Add a class to an element to animate it. In Elementor, use Advanced > CSS Classe
 | `ak-btn` | Button grows on hover, dips on press |
 | `ak-arrow` | Arrow inside a button: moves on hover |
 | `ak-progress` | Empty `div`: progress bar at the top of the page |
+| `ak-smooth` | Put on `body`: smooth scrolling with Lenis (off unless added) |
 | `ak-line` | Empty element inside a list wrapper: line draws as you scroll |
 
 Content on the first screen does not animate unless the page has the small
 `ak-js` script in its `<head>` (see the demo). Leave it out on pages where
 Google speed scores matter: it delays the main heading.
 Animations are off for visitors who choose reduced motion.
+
+## React components
+
+The live site is WordPress (Elementor + Astra), which does not use React. These
+components are built here into plain files that a WordPress page can load.
+
+- `src/ui/components/ui`: shadcn/ui (button, input, textarea, label, native select, accordion)
+- `src/ui/components/magicui`: Magic UI (marquee, border beam, shine border)
+- `src/ui/components/reactbits`: React Bits (spotlight card, count up)
+- `src/ui/ark-ui.css`: Tailwind and brand colours. Styles only work inside an element with the class `ark-ui`, so they cannot change the rest of a page.
+- `demo/components.html`: test page showing them all.
+
+Rules:
+
+- Keep `wpforms-form-14` as the quote form. Lead tracking, spam checks and emails depend on it.
+- Keep headings, text and links in the WordPress HTML, not only in React, so Google can read them.
+- Check the types with `npm run typecheck`.

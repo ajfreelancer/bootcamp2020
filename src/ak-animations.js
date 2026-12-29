@@ -13,6 +13,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
+import Lenis from 'lenis';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -206,6 +207,32 @@ function watchPageHeight() {
   };
 }
 
+/**
+ * Smooth scrolling (Lenis), only on pages with the `ak-smooth` class on <body>
+ * or <html>. Lenis runs on GSAP's clock so ScrollTrigger never lags behind it.
+ * Phones keep their normal touch scrolling.
+ */
+function smoothScroll() {
+  if (!document.querySelector('html.ak-smooth, body.ak-smooth')) return () => {};
+
+  const lenis = new Lenis({
+    anchors: true,
+    allowNestedScroll: true, // Pop-ups, chat and menus scroll on their own.
+    stopInertiaOnNavigate: true,
+  });
+  const tick = (time) => lenis.raf(time * 1000);
+
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(tick);
+  gsap.ticker.lagSmoothing(0);
+
+  return () => {
+    gsap.ticker.remove(tick);
+    gsap.ticker.lagSmoothing(500, 33);
+    lenis.destroy();
+  };
+}
+
 async function init() {
   const root = document.documentElement;
 
@@ -215,7 +242,7 @@ async function init() {
   let playIntro = root.classList.contains('ak-js');
 
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-    const cleanups = [headings(playIntro), buttons(), watchPageHeight()];
+    const cleanups = [smoothScroll(), headings(playIntro), buttons(), watchPageHeight()];
     fades(playIntro);
     images(playIntro);
     parallax();

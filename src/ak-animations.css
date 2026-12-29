@@ -1,3 +1,5 @@
+@import 'lenis/dist/lenis.css';
+
 /* Hides animated content until the intro plays. Only used on pages that add the
    small `ak-js` script to <head>, which also removes the class after 2.5s. */
 .ak-js .ak-heading,

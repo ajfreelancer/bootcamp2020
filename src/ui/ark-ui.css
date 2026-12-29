@@ -1,0 +1,86 @@
+/*
+ * Tailwind for the React components, boxed in for WordPress.
+ *
+ *  - Tailwind's page-wide reset (preflight) is left out on purpose: it would
+ *    restyle every Elementor and Astra heading, button and image.
+ *  - Every utility only works inside .ark-ui, and is not in a cascade layer, so
+ *    the theme's own button and link styles cannot override it.
+ */
+@import "tailwindcss/theme" layer(theme);
+@import "tw-animate-css";
+@source "./";
+
+@custom-variant dark (&:is(.dark *)); /* Never follow the phone's dark mode. */
+
+@theme inline {
+  --font-sans: "Open Sans", sans-serif;
+  --font-heading: "Red Hat Display", sans-serif;
+  --color-background: var(--ark-background);
+  --color-foreground: var(--ark-foreground);
+  --color-primary: var(--ark-primary);
+  --color-primary-foreground: var(--ark-primary-foreground);
+  --color-secondary: var(--ark-secondary);
+  --color-secondary-foreground: var(--ark-foreground);
+  --color-muted: var(--ark-secondary);
+  --color-muted-foreground: var(--ark-muted-foreground);
+  --color-accent: var(--ark-secondary);
+  --color-accent-foreground: var(--ark-foreground);
+  --color-destructive: var(--ark-destructive);
+  --color-border: var(--ark-border);
+  --color-input: var(--ark-input);
+  --color-ring: var(--ark-ring);
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  --animate-shine: shine var(--duration) infinite linear;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-100% - var(--gap))); }
+}
+@keyframes marquee-vertical {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(-100% - var(--gap))); }
+}
+@keyframes shine {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+  to { background-position: 0% 0%; }
+}
+
+/* Brand colours, taken from the live site. */
+.ark-ui {
+  --ark-background: #ffffff;
+  --ark-foreground: #0e2338;
+  --ark-primary: #f5b21b;
+  --ark-primary-foreground: #0e2338;
+  --ark-secondary: #f4f5f7;
+  --ark-muted-foreground: #4a5560;
+  --ark-destructive: #b3261e;
+  --ark-border: #e1e1e1;
+  --ark-input: #808285;
+  --ark-ring: #1e5485;
+  color: var(--ark-foreground);
+  font-family: "Open Sans", sans-serif;
+}
+
+/* The small part of the reset the components need, inside .ark-ui only. */
+.ark-ui :where(*, *::before, *::after) {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid var(--ark-border);
+}
+.ark-ui :where(button, input, select, textarea) {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background-color: transparent;
+  border-radius: 0;
+}
+
+.ark-ui {
+  @tailwind utilities;
+}
