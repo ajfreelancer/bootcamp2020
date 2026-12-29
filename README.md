@@ -24,6 +24,8 @@ Add a class to an element to animate it. In Elementor, use Advanced > CSS Classe
 | `ak-btn` | Button grows on hover, dips on press |
 | `ak-arrow` | Arrow inside a button: moves on hover |
 | `ak-progress` | Empty `div`: progress bar at the top of the page |
+| `ak-line-css` | Gives CSS a `--ak-line` number from 0 to 1 as you scroll, for lines drawn in CSS |
+| `ak-drift` | Element moves slowly against the page as you scroll |
 | `ak-smooth` | Put on `body`: smooth scrolling with Lenis (off unless added) |
 | `ak-line` | Empty element inside a list wrapper: line draws as you scroll |
 
@@ -49,3 +51,10 @@ Rules:
 - Keep `wpforms-form-14` as the quote form. Lead tracking, spam checks and emails depend on it.
 - Keep headings, text and links in the WordPress HTML, not only in React, so Google can read them.
 - Check the types with `npm run typecheck`.
+
+## Homepage trial
+
+`wordpress/ark-home-trial.php` runs the animations on one private WordPress
+page: a copy of the homepage. It does nothing on any other page.
+To remove it, delete `ark-home-trial.php` and the `ark-home-trial` folder from
+`wp-content/mu-plugins`, then delete the private page.

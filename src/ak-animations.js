@@ -154,6 +154,35 @@ function scrollLines() {
   });
 }
 
+/**
+ * Lines drawn with CSS (::before) can't be moved directly, so this gives CSS a
+ * number from 0 to 1 to draw with: --ak-line.
+ */
+function cssLines() {
+  all('.ak-line-css').forEach((el) => {
+    gsap.fromTo(
+      el,
+      { '--ak-line': 0 },
+      {
+        '--ak-line': 1,
+        ease: 'none',
+        scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 55%', scrub: 0.5 },
+      },
+    );
+  });
+}
+
+/** Drift: the whole element moves slowly against the page as you scroll. */
+function drift() {
+  all('.ak-drift').forEach((el) => {
+    gsap.fromTo(
+      el,
+      { y: 28 },
+      { y: -28, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } },
+    );
+  });
+}
+
 /** Buttons: grow slightly on hover or focus, dip on press, nudge the arrow. */
 function buttons() {
   const controller = new AbortController();
@@ -247,6 +276,8 @@ async function init() {
     images(playIntro);
     parallax();
     scrollLines();
+    cssLines();
+    drift();
     playIntro = false;
     return () => cleanups.forEach((cleanup) => cleanup());
   });
