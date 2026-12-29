@@ -1,0 +1,25 @@
+{
+  "name": "bootcamp2020",
+  "version": "1.0.0",
+  "description": "Basic Website for bootcamp2020",
+  "scripts": {
+    "build": "esbuild src/ak-animations.js src/ak-animations.css --bundle --minify --target=es2020 --outdir=dist",
+    "dev": "npm run build -- --watch --servedir=."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ajfreelancer/bootcamp2020.git"
+  },
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ajfreelancer/bootcamp2020/issues"
+  },
+  "homepage": "https://github.com/ajfreelancer/bootcamp2020#readme",
+  "dependencies": {
+    "gsap": "^3.15.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "private": true
+}

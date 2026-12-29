@@ -1,0 +1,47 @@
+/* Hides animated content until the intro plays. Only used on pages that add the
+   small `ak-js` script to <head>, which also removes the class after 2.5s. */
+.ak-js .ak-heading,
+.ak-js .ak-fade,
+.ak-js .ak-stagger > *,
+.ak-js .ak-image {
+  opacity: 0;
+}
+
+/* Room for letters like g and y, so the line mask does not cut them off. */
+.ak-line-text-mask {
+  padding-bottom: 0.15em;
+  margin-bottom: -0.15em;
+}
+
+.ak-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 9999;
+  height: 4px;
+  background: #e69e1a;
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+.ak-arrow {
+  display: inline-block;
+}
+
+/* Printed pages always show everything. */
+@media print {
+  .ak-heading,
+  .ak-fade,
+  .ak-stagger > *,
+  .ak-image {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+  .ak-line-text {
+    transform: none !important;
+  }
+  .ak-progress {
+    display: none;
+  }
+}

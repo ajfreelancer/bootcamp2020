@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Arkivon Group: animation demo</title>
+  <script>
+    // Lets the first screen animate in. Shows everything anyway if the animations fail to load.
+    document.documentElement.classList.add('ak-js');
+    setTimeout(function () { document.documentElement.classList.remove('ak-js'); }, 2500);
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Red+Hat+Display:wght@600;800&display=swap">
+  <link rel="stylesheet" href="../dist/ak-animations.css">
+  <link rel="stylesheet" href="demo.css">
+  <script src="../dist/ak-animations.js" defer></script>
+</head>
+<body>
+  <div class="ak-progress"></div>
+
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <img class="logo" src="img/logo.svg" alt="Arkivon Group" width="1505" height="531">
+        <h1 class="ak-heading">Builders &amp; Renovation Specialists in North West London</h1>
+        <p class="lead ak-fade">Extensions, lofts, kitchens, bathrooms and roofs, run by one on-site project manager. We visit, then give you one fixed price in writing.</p>
+        <div class="actions ak-fade">
+          <a class="btn btn-gold ak-btn" href="https://arkivongroup.co.uk/contact-us/">Get a free quote <span class="ak-arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-line ak-btn" href="#work">See our work</a>
+        </div>
+      </div>
+      <div class="hero-photo ak-image ak-parallax">
+        <img src="img/slate-roof-dormers.jpg" alt="New slate roof with dormers" width="768" height="576">
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap">
+      <h2 class="ak-heading">What we build, and what it costs</h2>
+      <p class="intro ak-fade">These are the usual starting prices in London for 2026. Yours is fixed in writing after a free visit.</p>
+      <ul class="cards ak-stagger">
+        <li><h3>House extensions</h3><p>From £40,000</p></li>
+        <li><h3>Loft conversions</h3><p>From £30,000</p></li>
+        <li><h3>Kitchen extensions</h3><p>From £40,000</p></li>
+        <li><h3>Bathrooms</h3><p>From £6,000</p></li>
+        <li><h3>Roofing</h3><p>From £8,000</p></li>
+        <li><h3>Full refurbishments</h3><p>From £800 per m²</p></li>
+      </ul>
+    </section>
+
+    <section class="work" id="work">
+      <div class="wrap">
+        <h2 class="ak-heading">Recent work</h2>
+        <div class="photos">
+          <figure>
+            <div class="photo ak-image"><img src="img/loft-en-suite.jpg" alt="Loft bathroom with freestanding bath" width="768" height="501" loading="lazy"></div>
+            <figcaption class="ak-fade">Loft bathroom</figcaption>
+          </figure>
+          <figure>
+            <div class="photo ak-image"><img src="img/shower-room.jpg" alt="Walk-in shower room in Notting Hill" width="768" height="1024" loading="lazy"></div>
+            <figcaption class="ak-fade">Shower room, Notting Hill</figcaption>
+          </figure>
+          <figure>
+            <div class="photo ak-image"><img src="img/led-ceiling.jpg" alt="Hidden LED feature ceiling" width="768" height="1024" loading="lazy"></div>
+            <figcaption class="ak-fade">Hidden LED ceiling</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <h2 class="ak-heading">How your project runs</h2>
+      <div class="steps">
+        <span class="ak-line" aria-hidden="true"></span>
+        <ol>
+          <li class="ak-fade"><h3>We visit for free</h3><p>We measure up, check access and talk through what you want.</p></li>
+          <li class="ak-fade"><h3>You get one fixed price</h3><p>It is itemised and in writing, so you can compare it line by line.</p></li>
+          <li class="ak-fade"><h3>We build it</h3><p>One project manager on site, an update every week, and building control sign-off where the job needs it.</p></li>
+          <li class="ak-fade"><h3>We hand it over</h3><p>Your 12-month guarantee starts, or 15 years on roofing.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="banner ak-parallax">
+      <img src="img/slate-roof-after.webp" alt="" width="1080" height="1200" loading="lazy">
+      <div class="banner-text">
+        <h2 class="ak-heading">Ready for a fixed price?</h2>
+        <p class="ak-fade"><a class="btn btn-gold ak-btn" href="https://arkivongroup.co.uk/contact-us/">Book a free visit <span class="ak-arrow" aria-hidden="true">&rarr;</span></a></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
