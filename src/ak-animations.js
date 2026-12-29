@@ -271,7 +271,9 @@ async function init() {
   let playIntro = root.classList.contains('ak-js');
 
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-    const cleanups = [smoothScroll(), headings(playIntro), buttons(), watchPageHeight()];
+    const cleanups = [headings(playIntro), buttons(), watchPageHeight()];
+    // The homepage build sets AK_SMOOTH to false, which leaves Lenis out of the file.
+    if (AK_SMOOTH) cleanups.push(smoothScroll());
     fades(playIntro);
     images(playIntro);
     parallax();

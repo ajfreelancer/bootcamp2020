@@ -3,11 +3,12 @@
   "version": "1.0.0",
   "description": "Basic Website for bootcamp2020",
   "scripts": {
-    "build": "npm run build:animations && npm run build:ui",
-    "build:animations": "esbuild src/ak-animations.js src/ak-animations.css --bundle --minify --target=es2020 --outdir=dist",
+    "build": "npm run build:animations && npm run build:home && npm run build:ui",
+    "build:animations": "esbuild src/ak-animations.js src/ak-animations.css --bundle --minify --target=es2020 --define:AK_SMOOTH=true --outdir=dist",
     "build:ui": "esbuild src/ui/gallery.tsx --bundle --minify --target=es2020 --define:process.env.NODE_ENV=\\\"production\\\" --outdir=dist && tailwindcss -i src/ui/ark-ui.css -o dist/ark-ui.css --minify",
     "typecheck": "tsc",
-    "dev": "npm run build:animations -- --watch --servedir=."
+    "dev": "npm run build:animations -- --watch --servedir=.",
+    "build:home": "esbuild src/ak-animations.js --bundle --minify --target=es2020 --define:AK_SMOOTH=false --outfile=dist/ak-home.js"
   },
   "repository": {
     "type": "git",

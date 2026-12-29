@@ -1,13 +1,16 @@
 <?php
 /**
- * Plugin Name: Arkivon homepage animation trial
- * Description: GSAP animations on one private copy of the homepage only. To remove: delete this file, the ark-home-trial folder and the private page.
+ * Plugin Name: Arkivon homepage animations
+ * Description: GSAP animations on the homepage and its private trial copy. To switch off on the homepage: set ARK_TRIAL_LIVE to false and clear the LiteSpeed cache.
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-const ARK_TRIAL_PAGE = 5052; // ID of the private copy. 0 = off.
+const ARK_TRIAL_LIVE = true; // Homepage on or off.
+const ARK_TRIAL_PAGE = 5052; // ID of the private copy. 0 = none.
 
-function ark_trial_is_page() { return ARK_TRIAL_PAGE && is_page( ARK_TRIAL_PAGE ); }
+function ark_trial_is_page() {
+	return ( ARK_TRIAL_LIVE && is_front_page() ) || ( ARK_TRIAL_PAGE && is_page( ARK_TRIAL_PAGE ) );
+}
 
 // ark-home.php styles the page whose ID is in this option. Answer it here, so nothing is saved in the database.
 if ( ARK_TRIAL_PAGE ) {
@@ -25,8 +28,8 @@ add_action( 'wp_head', function () {
 // After arkivon-motion.php (99) and ark-home.php (100).
 add_action( 'wp_footer', function () {
 	if ( ! ark_trial_is_page() ) { return; }
-	$file = __DIR__ . '/ark-home-trial/ak-animations.js';
-	$src  = plugins_url( 'ark-home-trial/ak-animations.js', __FILE__ ) . '?v=' . filemtime( $file );
+	$file = __DIR__ . '/ark-home-trial/ak-home.js';
+	$src  = plugins_url( 'ark-home-trial/ak-home.js', __FILE__ ) . '?v=' . filemtime( $file );
 	?>
 <script data-no-optimize="1" data-no-defer="1">
 (function(){
@@ -43,8 +46,6 @@ add('.elementor-element-hxsvc .lead,.elementor-element-hxwork .lead','ak-fade');
 add('.elementor-element-09d2f59','ak-drift');
 add('.hx-cta .bt .btn:first-child','ak-btn');
 }
-// Add ?smooth=1 to the address to try smooth scrolling.
-if(/[?&]smooth=1/.test(location.search))document.body.classList.add('ak-smooth');
 })();
 </script>
 <script data-no-optimize="1" data-no-defer="1" defer src="<?php echo esc_url( $src ); ?>"></script>

@@ -52,9 +52,11 @@ Rules:
 - Keep headings, text and links in the WordPress HTML, not only in React, so Google can read them.
 - Check the types with `npm run typecheck`.
 
-## Homepage trial
+## Homepage
 
-`wordpress/ark-home-trial.php` runs the animations on one private WordPress
-page: a copy of the homepage. It does nothing on any other page.
-To remove it, delete `ark-home-trial.php` and the `ark-home-trial` folder from
-`wp-content/mu-plugins`, then delete the private page.
+`wordpress/ark-home-trial.php` runs the animations on the live homepage. It is
+installed in `wp-content/mu-plugins`, with `dist/ak-home.js` (no Lenis) and
+`dist/ak-animations.css` in the `ark-home-trial` folder beside it.
+
+To switch it off: set `ARK_TRIAL_LIVE` to `false` in the installed file, then
+clear the LiteSpeed cache. The old homepage animations come back by themselves.
