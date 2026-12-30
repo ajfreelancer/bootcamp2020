@@ -22,6 +22,9 @@ Check building details in every AI picture. The first phone shot had the shower 
 
 Six reels, one roof tip each. `lines.json` holds the words, `roof.json` the shots and hook text, `captions.md` the posts.
 
-- `roof.py` turns still pictures into moving shots with a depth map (`depth_anything_v2_vits.onnx`, GitHub releases of fabio-sim/Depth-Anything-ONNX, v2.0.0), adds rain, ripples, dust, the gold ring and the slope diagram, and cuts to the voice from `cinematic/voice.py` (one `[[line, gap], ...]` file per video).
+- `roof.py` turns still pictures into moving shots with a depth map (`depth_anything_v2_vits.onnx`, GitHub releases of fabio-sim/Depth-Anything-ONNX, v2.0.0) and cuts them to the voice from `cinematic/voice.py` (one `[[line, gap], ...]` file per video). Effects: rain, ripples, gold ring, growing damp patch, phone camera view, written quote card, closing door, labels.
+- `roof3d.py` renders four 3D cutaways in Blender: `leak` (rain through a gap, along the rafter), `jet` (water driven under tiles), `edge` (rubber at the edge and up the wall), `fall` (why a flat roof slopes). Frames go in `<pictures>/3d/<shot>/`.
 - `door`, `rubber` and `moss` also use 3 second Kling 3.0 clips.
+- Every picture must show what the voice is saying at that moment. No filler shots.
+- No "made with AI" text on the video (Omar's choice). Turn on the platform's AI label when posting.
 - "Joins" and a sentence starting with "Moss" were misheard by the speech check, so the scripts say "joints" and "Have the moss scraped off".
