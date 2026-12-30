@@ -34,7 +34,7 @@ import services from '../data/services.mjs';
       <p>Three or four photos of the room and your postcode are enough to start.</p>
       <ul class="contact-list">
         <li><b>Email</b><a href={`mailto:${site.email}`}>{site.email}</a></li>
-        <li><b>Address</b>{site.address.street}, {site.address.town} {site.address.postcode}</li>
+        {!site.runBy && <li><b>Address</b>{site.address.street}, {site.address.town} {site.address.postcode}</li>}
       </ul>
       <form class="code" action="/" method="get"><label>Have a design code? <input name="design" required maxlength="120" autocomplete="off"></label><button class="btn line" type="submit">Open the design</button></form>
     </div>

@@ -74,7 +74,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [busines
     <div>
       <h2>{site.brand}</h2>
       <p>Carpenters and joiners working across West and North West London.</p>
-      <p>{site.address.street}<br>{site.address.town} {site.address.postcode}</p>
+      {!site.runBy && <p>{site.address.street}<br>{site.address.town} {site.address.postcode}</p>}
       <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
       {site.instagram && <p><a href={`https://www.instagram.com/${site.instagram}/`}>Instagram</a> &nbsp; <a href={`https://www.facebook.com/${site.instagram}`}>Facebook</a></p>}
     </div>
@@ -84,6 +84,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [busines
   </div>
   <div class="legal">
     {site.illustrations && <p>The pictures and the 3D house on this site are computer-made. They are not photos of our finished jobs.</p>}
+    {site.runBy && <p class="run-by">{site.runBy} Office: {site.address.street}, {site.address.town} {site.address.postcode}.</p>}
     <p>© {new Date().getFullYear()} {site.legalName}.{site.companyNumber && ` Registered in England and Wales, company number ${site.companyNumber}.`}{site.registeredOffice && ` Registered office: ${site.registeredOffice}.`}{site.vatNumber && ` VAT number ${site.vatNumber}.`}</p>
   </div>
 </div></footer>

@@ -7,6 +7,7 @@ import site from '../../site.config.mjs';
   <section class="band" style="padding-top:1.5rem"><div class="wrap prose">
     {site.useTestBusiness && <p><b>This is a test website with made-up business details. Please don’t send personal information through it.</b></p>}
     <h2>Who we are</h2>
+    {site.runBy && <p>{site.runBy} It is also the company that looks after your data.</p>}
     <p>{site.legalName}, {site.address.street}, {site.address.town} {site.address.postcode}. For anything about your data, email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
     <h2>What we collect</h2>
     <p>If you use the form, we get your name, email, postcode and message. The form sends them to our email inbox. To block spam, it also keeps a scrambled record of your internet address for a short time.</p>

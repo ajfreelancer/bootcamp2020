@@ -1,9 +1,11 @@
 // The one place to change the brand, the domain, the contact details and test mode.
 // After a change run: npm run build
 
-// true  = the site shows a made-up business (testBusiness below) and a "test website" line.
-// false = the site shows the real business (realBusiness below).
-const useTestBusiness = true;
+// 'trading' = the Daraa name, with a line on every page saying that Arkivon Group Ltd runs the site
+//             and is responsible for the work. This is what the site uses now.
+// 'real'    = the Arkivon Group name everywhere.
+// 'test'    = a made-up business and a "test website" line.
+const mode = 'trading';
 
 const realBusiness = {
   brand: 'Arkivon Group',
@@ -19,7 +21,7 @@ const realBusiness = {
   formTo: 'info@arkivongroup.co.uk',
   // By law a limited company must show these on its website. They appear in the
   // footer once filled in.
-  companyNumber: '',
+  companyNumber: '17080361', // as published on the company's own website
   registeredOffice: '',
   vatNumber: '',
 };
@@ -43,16 +45,27 @@ const testBusiness = {
   vatNumber: '',
 };
 
+// The Daraa name for customers, with the real company behind it.
+const tradingBusiness = {
+  ...testBusiness,
+  legalName: realBusiness.legalName,
+  address: { ...realBusiness.address, street: '136 High Road' },
+  companyNumber: realBusiness.companyNumber,
+  registeredOffice: realBusiness.registeredOffice,
+  vatNumber: realBusiness.vatNumber,
+  runBy: `${testBusiness.brand} is a trading name of ${realBusiness.legalName}. ${realBusiness.legalName} gives the quote, does the work and is responsible for it.`,
+};
+
 export default {
   // TEST MODE. true = every page tells Google not to list it (noindex).
   // Set to false only when Omar says the site can go live on Google.
-  // Turned off on 30 December 2026 at the owner's request. The test line at the top of every page stays while the business is made up.
+  // Turned off on 30 December 2026 at the owner's request.
   noindex: false,
 
   domain: 'eaglebuildgroup.co.uk',
 
-  useTestBusiness,
-  ...(useTestBusiness ? testBusiness : realBusiness),
+  useTestBusiness: mode === 'test',
+  ...{ trading: tradingBusiness, real: realBusiness, test: testBusiness }[mode],
 
   // Enquiries go to FORM_TO in the .env file, which stays out of GitHub. If that file is
   // missing, they go to formTo above.

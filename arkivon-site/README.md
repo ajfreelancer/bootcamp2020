@@ -4,7 +4,7 @@ Static site made with Astro. One contact form in PHP, no database, no cookies.
 
 - **Change the name, domain, contact details or test mode:** `site.config.mjs`
 - **Change where enquiries go:** put `FORM_TO=name@example.com` in a file called `.env` next to `package.json`, then build again. This file is private and never goes to GitHub.
-- **Switch between the made-up test business and the real one:** `useTestBusiness` in `site.config.mjs`
+- **Change who the site belongs to:** `mode` in `site.config.mjs`. `trading` is the Daraa name with Arkivon Group Ltd named as the company behind it, `real` is the Arkivon Group name, `test` is a made-up business.
 - **Change the services and questions:** `src/data/services.mjs`
 - **Change what visitors can choose in the 3D house (colours, sizes, walls):** `src/house/options.js`. Codes in old emails stop working if you change the order or the number of options, so add new ones at the end.
 - **Change the shape of the house or the furniture:** `src/house/model.js`. Light, camera and buttons: `src/house/main.js`.

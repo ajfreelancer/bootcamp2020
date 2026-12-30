@@ -23,6 +23,8 @@ for (const [name, h] of html) {
   if (/arkivongroup\.co\.uk(?!["<])/.test(h.replace(/info@arkivongroup\.co\.uk/g, '')) || /href="https?:\/\/(www\.)?arkivongroup/.test(h)) bad('links to the live business site');
   if (site.useTestBusiness && /arkivon|omar\b|alosh|willesden, nw10|136 high|690740/i.test(h)) bad('shows real business details in test mode');
   if (site.useTestBusiness !== h.includes('class="test-note"')) bad('test line is wrong');
+  if (site.runBy && !(h.includes(site.runBy) && h.includes(site.companyNumber))) bad('does not say which company runs the site');
+  if (site.runBy && /sample street|nw99|made.up|test website|omar\b|alosh|690740|arkivongroup\.co\.uk/i.test(h)) bad('has made-up or private details');
   if (/href="tel:/.test(h)) bad('has a call link');
   if (/whatsapp|wa\.me/i.test(h)) bad('still mentions WhatsApp');
   if (/%%|undefined|\[object|\bTODO\b|lorem/i.test(h.replace(/<style[\s\S]*?<\/style>/g, ''))) bad('leftover placeholder');
