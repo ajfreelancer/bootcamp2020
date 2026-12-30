@@ -3,7 +3,7 @@ import sys,json,re,difflib,numpy as np,soundfile as sf,sherpa_onnx as so
 from scipy.signal import resample_poly
 from kokoro_onnx import Kokoro
 P,K,A,OUT,V=sys.argv[1:6];LINES=json.load(open(sys.argv[6]))
-a,sr=Kokoro(K+'/kokoro-v1.0.onnx',K+'/voices-v1.0.bin').create("Morning. So, I had a look at the bathroom, and honestly, it's not as bad as you think. The walls are fine. The floor needs a bit of work, but we can sort that out.",voice=V,lang='en-gb')
+a,sr=Kokoro(K+'/kokoro-v1.0.onnx',K+'/voices-v1.0.bin').create("Good morning. Last summer, I walked past the castle, across the grass, and down the garden path. It was rather lovely, and honestly, I can't recall a better afternoon.",voice=V,lang='en-gb')
 t=so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(pocket=so.OfflineTtsPocketModelConfig(lm_flow=P+'/lm_flow.onnx',lm_main=P+'/lm_main.onnx',encoder=P+'/encoder.onnx',decoder=P+'/decoder.onnx',text_conditioner=P+'/text_conditioner.onnx',vocab_json=P+'/vocab.json',token_scores_json=P+'/token_scores.json'),num_threads=2)))
 rec=so.OfflineRecognizer.from_whisper(encoder=A+'/base.en-encoder.int8.onnx',decoder=A+'/base.en-decoder.int8.onnx',tokens=A+'/base.en-tokens.txt',num_threads=2)
 g=so.GenerationConfig();g.reference_audio=a.astype('float32');g.reference_sample_rate=sr;g.num_steps=8

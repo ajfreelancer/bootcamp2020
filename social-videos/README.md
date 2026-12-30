@@ -17,3 +17,11 @@ One niche per video, one useful tip, no job photos. The scenes are AI-made or 3D
 - `edit.py` cuts everything to the voice and adds captions, labels, sound, logo and end card.
 
 Check building details in every AI picture. The first phone shot had the shower fitted before the tiles.
+
+## Roofing tips (`roofing/`)
+
+Six reels, one roof tip each. `lines.json` holds the words, `roof.json` the shots and hook text, `captions.md` the posts.
+
+- `roof.py` turns still pictures into moving shots with a depth map (`depth_anything_v2_vits.onnx`, GitHub releases of fabio-sim/Depth-Anything-ONNX, v2.0.0), adds rain, ripples, dust, the gold ring and the slope diagram, and cuts to the voice from `cinematic/voice.py` (one `[[line, gap], ...]` file per video).
+- `door`, `rubber` and `moss` also use 3 second Kling 3.0 clips.
+- "Joins" and a sentence starting with "Moss" were misheard by the speech check, so the scripts say "joints" and "Have the moss scraped off".
