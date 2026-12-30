@@ -3,13 +3,15 @@
 import sys,json,os,re,shutil,html,hashlib
 import numpy as np,cv2,soundfile as sf
 PH,MD,SH,OUT=sys.argv[1:5];only=sys.argv[5:];HERE=os.path.dirname(os.path.abspath(__file__));SR=24000;W,H=1080,1440
-V=[v for v in json.load(open(HERE+'/reels.json')) if not only or any(v['id'].startswith(o) for o in only)]
+V=[v for v in json.load(open(HERE+'/reels.json')) if not only or v['id'].split('-')[0] in only]
 TPL=open(HERE+'/template.html').read()
 from kokoro_onnx import Kokoro
 K=Kokoro(MD+'/kokoro-v1.0.onnx',MD+'/voices-v1.0.bin')
 plain=lambda s:s.replace('*','')
 def tts(s):
-    a,_=K.create(s,voice='bm_lewis',speed=1.05,lang='en-gb');n=np.where(np.abs(a)>.01)[0];return a[max(0,n[0]-400):n[-1]+1300]
+    # said as one word inside a sentence, "lean-to" is clearer
+    p=K.tokenizer.phonemize(s,'en-gb').replace(' lˈiːn tuː',' lˈiːntuː')
+    a,_=K.create(p,voice='bm_lewis',speed=1.05,is_phonemes=True);n=np.where(np.abs(a)>.01)[0];return a[max(0,n[0]-400):n[-1]+1300]
 WEAK={'the','a','an','to','of','in','with','and','is','it','you','your','this','each','for','or','but','one','are','may','can','so','into','be','under','new','old','on','has','we','they'}
 def chunks(words):
     """Split into short phrases: break at punctuation, never strand one word, avoid ending on a small word."""
@@ -103,7 +105,12 @@ for vi,v in enumerate(V):
     cams=[];js=[]
     gc,gr=GRID[v['move']]
     for i,s in enumerate(shots):
-        im=cv2.imread(f"{PH}/{v['p']}-{s['n']}.jpg");h,w=im.shape[:2];c=max(W/w,H/h);cw,ch=int(np.ceil(w*c)),int(np.ceil(h*c));zm=max(s['a'][2],s['b'][2])
+        fit=str(s['n']).endswith('f');im=cv2.imread(f"{PH}/{v['p']}-{str(s['n']).rstrip('f')}.jpg");h,w=im.shape[:2]
+        if fit:
+            # whole landscape photo on a soft, dark copy of itself
+            H2=int(w*H/W);bg=cv2.resize(im,(int(np.ceil(w*H2/h)),H2));o=(bg.shape[1]-w)//2;bg=cv2.GaussianBlur(bg[:,o:o+w],(0,0),w/40)*.42;y=(H2-h)//2;bg[y:y+h]=im
+            s['call']=[[a,(y+q*h)/H2,t] for a,q,t in s['call']];im=bg.astype(np.uint8);h,w=im.shape[:2]
+        c=max(W/w,H/h);cw,ch=int(np.ceil(w*c)),int(np.ceil(h*c));zm=max(s['a'][2],s['b'][2])
         k=c*min(zm,1.6)
         if k>1:im=cv2.resize(im,None,fx=k,fy=k,interpolation=cv2.INTER_LANCZOS4)
         im=cv2.addWeighted(im,1.3,cv2.GaussianBlur(im,(0,0),1.8),-.3,0)
@@ -140,7 +147,7 @@ for vi,v in enumerate(V):
     for k,x in R.items():h=h.replace('{{'+k+'}}',str(x))
     assert '{{' not in h
     open(D+'/index.html','w').write(h)
-    sf.write(D+'/assets/voice.wav',vo,SR);sf.write(D+'/assets/music.wav',music(n,vi+int(v['id'][0]))*.5,SR);sf.write(D+'/assets/sfx.wav',sfx(n,wh,tk)*.6,SR)
+    sf.write(D+'/assets/voice.wav',vo,SR);sf.write(D+'/assets/music.wav',music(n,vi+int(v['id'].split('-')[0]))*.5,SR);sf.write(D+'/assets/sfx.wav',sfx(n,wh,tk)*.6,SR)
     for f in('package.json','hyperframes.json'):
         if os.path.exists(f'{SH}/{f}'):shutil.copy(f'{SH}/{f}',D)
     print(v["id"],"%.1fs"%T,"|".join(re.sub("<.*?>","",c[0]) for c in caps))

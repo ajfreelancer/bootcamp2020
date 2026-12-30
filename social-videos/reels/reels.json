@@ -54,5 +54,30 @@
  {"lab":"CEILING FRAME","say":"A new *ceiling frame* goes up, ready for *boards.*","shots":[[2,[0.5,0.5,1.12],[0.5,0.4,1.0],1]]},
  {"lab":"OUR TIP","say":"Our tip? Put *insulation* inside the new walls. It helps keep *meetings private.*","shots":[[8,[0.33,0.2,1.6],[0.33,0.25,1.72],1,[0.27,0.24,"INSULATION"]]]},
  {"lab":"FINISHED","say":"And here is the *finished corridor,* with new flooring.","shots":[[10,[0.5,0.7,1.0],[0.5,0.5,1.12],1]]}],
- "cta":"Planning an office refit? Send us a message.","end":["PLANNING","AN OFFICE","*REFIT?*"],"post":"Send us a message"}
+ "cta":"Planning an office refit? Send us a message.","end":["PLANNING","AN OFFICE","*REFIT?*"],"post":"Send us a message"},
+{"id":"8-roof-windows","p":"bungalow-roof-with-velux-windows","place":"LONDON","move":"courses","bg":2,"hook":["NEW ROOF?","ADD SOME","*DAYLIGHT.*"],
+ "lines":[
+ {"say":"Getting a *new roof?* It is the best time to add *roof windows.*","shots":[[1,[0.42,0.4,1.0],[0.45,0.35,1.12],1]]},
+ {"lab":"THE FRAME","say":"First, the *new frame.* It has an *opening* for each window.","shots":[[4,[0.5,0.55,1.0],[0.5,0.7,1.15],1,[0.56,0.72,"OPENING"]]]},
+ {"lab":"WINDOWS IN","say":"Then the *membrane* goes on, and the *windows* go in.","shots":[[6,[0.5,0.45,1.1],[0.5,0.44,1.2],1,[0.3,0.465,"MEMBRANE"],[0.5,0.625,"ROOF WINDOW"]]]},
+ {"lab":"BATTENS ON","say":"Next, the *battens,* ready for the *tiles.*","shots":[[5,[0.5,0.45,1.1],[0.55,0.45,1.18],1,[0.588,0.565,"BATTEN"]]]},
+ {"lab":"WHY NOW?","say":"Adding them *later* costs far more, because the finished roof has to be *opened again.*","shots":[[7,[0.5,0.45,1.0],[0.45,0.45,1.14],1]]}],
+ "cta":"Planning a new roof? Ask us about roof windows.","end":["PLANNING","A NEW","*ROOF?*"],"post":"Ask us about roof windows"},
+{"id":"9-lean-to-roof","p":"lean-to-roof-retile","place":"LONDON","move":"courses","hook":["LEAN-TO","ROOF","*LEAKING?*"],
+ "lines":[
+ {"say":"Got a leak in your *lean-to roof?* Check where it *meets the wall.*","shots":[[1,[0.385,0.46,1.32],[0.42,0.4,1.44],1]]},
+ {"lab":"OLD TILES OFF","say":"On this one, the old *tiles came off* first.","shots":[[3,[0.62,0.62,1.3],[0.62,0.55,1.3],1]]},
+ {"lab":"OLD BATTENS","say":"The *battens and felt* underneath were *past their life.*","shots":[[2,[0.56,0.56,1.25],[0.56,0.5,1.36],1,[0.692,0.63,"OLD BATTEN"],[0.77,0.52,"OLD FELT"]]]},
+ {"lab":"NEW TIMBERS","say":"So we put in new *timbers* and *insulation.*","shots":[[4,[0.5,0.62,1.05],[0.5,0.55,1.12],1,[0.48,0.66,"NEW TIMBER"],[0.14,0.61,"INSULATION"]]]},
+ {"lab":"NEW LAYERS","say":"Then new *membrane, battens* and *red tiles.*","shots":[[6,[0.5,0.45,1.0],[0.5,0.5,1.12],1,[0.8,0.7,"MEMBRANE"],[0.52,0.6,"BATTENS"],[0.33,0.46,"NEW TILES"]]]},
+ {"lab":"LEAD FLASHING","say":"And *lead flashing,* right where the roof *meets the wall.*","shots":[[7,[0.6,0.5,1.18],[0.64,0.4,1.38],1,[0.73,0.345,"LEAD FLASHING"]]]}],
+ "cta":"Lean-to leaking? Send us a photo on WhatsApp.","end":["LEAN-TO","*LEAKING?*"],"post":"Send us a photo on WhatsApp"},
+{"id":"10-slate-details","p":"slate-roof-with-dormers","place":"LONDON","move":"courses","bg":3,"hook":["WHAT MAKES","A SLATE ROOF","*LOOK SHARP?*"],
+ "lines":[
+ {"say":"What makes a slate roof look *sharp?* It is all in the *details.*","shots":[[4,[0.48,0.42,1.25],[0.56,0.42,1.32],1]]},
+ {"lab":"NEW HOUSE","say":"This *new house* has natural slate, with *modern dormers.*","shots":[["1f",[0.5,0.5,1.0],[0.5,0.47,1.16],1]]},
+ {"lab":"DARK DORMERS","say":"The dormers have *dark cladding,* so they blend in with the slate.","shots":[[3,[0.53,0.36,1.22],[0.56,0.32,1.38],1,[0.664,0.24,"DARK CLADDING"]]]},
+ {"lab":"TIGHT VALLEY","say":"Where slopes meet, each slate is *cut to fit* the valley.","shots":[[5,[0.5,0.5,1.0],[0.5,0.45,1.15],1,[0.487,0.56,"VALLEY"]]]},
+ {"lab":"NEAT EDGE","say":"And the *fascia* gives the edge one clean, *dark line.*","shots":[["6f",[0.5,0.5,1.0],[0.5,0.48,1.15],1,[0.52,0.3,"FASCIA"]]]}],
+ "cta":"Slate or tiles? Tell us what you would choose.","end":["SLATE","OR","*TILES?*"],"post":"What would you choose?"}
 ]

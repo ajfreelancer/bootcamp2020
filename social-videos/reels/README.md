@@ -7,7 +7,7 @@ Vertical 1080x1920 videos from real job photos: British male voice (`bm_lewis`),
 - `build.py`: makes one HyperFrames project per video (voice, music, sounds, photos, page).
 - `roof-time-lapse/`: the four-stage slate roof video. `align.py` lines up the four photos first.
 
-A shot is `[photo number, start view, end view, share of the line, arrow labels...]`. A view is `[x, y, zoom]`, from 0 to 1 across the photo.
+A shot is `[photo number, start view, end view, share of the line, arrow labels...]`. A view is `[x, y, zoom]`, from 0 to 1 across the photo. Add `f` to the photo number (`"6f"`) to show a whole landscape photo on a soft, dark copy of itself.
 
 `move` sets the photo change: `courses` (roofs), `tiles`, `stripes`, `slats`, `slide`, `studs`.
 
