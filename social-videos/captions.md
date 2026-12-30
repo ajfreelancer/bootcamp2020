@@ -85,3 +85,19 @@ WhatsApp 07754 690740
 Follow @arkivongroupltd
 
 #OfficeRefurbishment #LondonOffice #CommercialFitOut #OfficeDesignUK #LondonBuilders
+
+## Tip: your shower tiles are not waterproof (cinematic)
+
+Your shower tiles are not waterproof. 🚿
+
+Water gets through the grout, a little every day. What keeps the wall dry is the layer behind the tiles. It is called tanking.
+
+✅ Before the first tile goes on, ask your fitter for a photo of the tanking.
+
+Save this for your next bathroom, and send it to someone who is planning one.
+
+Follow @arkivongroupltd for one building tip a day.
+
+(Scenes made with AI and 3D to explain the tip.)
+
+#bathroomrenovation #tanking #homeimprovementuk #londonhomes #renovationtips
