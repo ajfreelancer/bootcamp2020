@@ -1,0 +1,51 @@
+[
+{"id":"1-striped-shower-notting-hill","hook":["WOULD YOU","DARE TO GO","STRIPED?"],"place":"Notting Hill, W11","p":"striped-tile-bathroom-notting-hill","scenes":[
+ [7,"Would you dare to put stripes in your shower?",[0.5,0.3,1.0],[0.5,0.3,1.15]],
+ [1,"This shower room in Notting Hill started with one bold idea, and hexagon tiles on the floor.",[0.5,0.7,1.12],[0.5,0.45,1.0]],
+ [3,"The hard part? This curve. The tiles had to be cut to follow it.",[0.35,0.35,1.0],[0.3,0.3,1.2]],
+ [2,"The stripes run right into the shower niche, so the lines stay true.",[0.6,0.5,1.25],[0.6,0.5,1.0]],
+ [4,"Then we added brushed brass, to warm it all up.",[0.8,0.2,1.0],[0.85,0.1,1.2]]],
+ "cta":"Bold, or too much? Tell us in the comments."},
+{"id":"2-large-tiles-battersea","hook":["WHAT ARE","THE YELLOW","CLIPS FOR?"],"place":"Battersea, SW11","p":"bathroom-retile-battersea","scenes":[
+ [2,"See these yellow clips? They are the secret to a flat tiled wall.",[0.5,0.5,1.0],[0.5,0.5,1.18]],
+ [1,"Large tiles look calm and modern. But they show every lip and dip.",[0.6,0.4,1.15],[0.5,0.5,1.0]],
+ [4,"The clips hold each tile level with the next one, while the adhesive sets.",[0.5,0.3,1.0],[0.6,0.6,1.15]],
+ [6,"Then the clips come off, and the joints are grouted.",[0.5,0.3,1.15],[0.5,0.5,1.0]],
+ [8,"And this is the finished bathroom, in Battersea.",[0.5,0.5,1.0],[0.5,0.5,1.12]]],
+ "cta":"Getting a tiling quote? Ask if they use levelling clips."},
+{"id":"3-slat-wall-acton","hook":["DOES YOUR","ROOM","ECHO?"],"place":"Acton, W3","p":"acoustic-slat-wall-acton","scenes":[
+ [6,"Does your room echo? This wall can help.",[0.2,0.5,1.0],[0.6,0.5,1.0]],
+ [2,"These are acoustic slat panels. They look like timber, but the felt behind them absorbs sound.",[0.2,0.5,1.05],[0.7,0.5,1.05]],
+ [4,"In this Acton home, we wrapped them right around the doors.",[0.3,0.5,1.0],[0.75,0.5,1.0]],
+ [5,"Close the doors, and it reads as one long wall.",[0.9,0.5,1.0],[0.35,0.5,1.0]],
+ [8,"In the hallway, we laid a herringbone floor.",[0.5,0.6,1.15],[0.5,0.5,1.0]]],
+ "cta":"Would you have this wall at home? Tell us below."},
+{"id":"4-shower-bath-maida-vale","hook":["BATH OR","SHOWER?","HAVE BOTH."],"place":"Maida Vale, W9","p":"bathroom-refit-maida-vale","scenes":[
+ [1,"Bath or shower? In a small London flat, you can have both.",[0.7,0.5,1.0],[0.7,0.5,1.12]],
+ [5,"This is a shower bath. It is wider at one end, so you have room to stand.",[0.6,0.7,1.2],[0.5,0.5,1.0]],
+ [2,"You get a full length bath, and a proper shower, in the same space.",[0.72,0.28,1.45],[0.72,0.42,1.4]],
+ [3,"The drawers under the basin help with storage.",[0.62,0.8,1.8],[0.62,0.85,1.95]],
+ [1,"Large grey tiles keep the room simple and calm.",[0.9,0.2,1.35],[0.8,0.4,1.15]]],
+ "cta":"Bath, shower, or both? Tell us what you would choose."},
+{"id":"5-slate-roof-details","hook":["WHERE DO","MOST ROOF","LEAKS START?"],"place":"Romford","p":"arched-brick-dormer-slate-roof","scenes":[
+ [9,"Where do most roof leaks start? Usually, it is not the slates.",[0.7,0.5,1.0],[0.45,0.5,1.05]],
+ [5,"It is the joints. The places where one part of the roof meets another.",[0.35,0.5,1.0],[0.65,0.5,1.0]],
+ [3,"On this roof, the membrane and battens went on first.",[0.4,0.5,1.0],[0.75,0.5,1.0]],
+ [4,"Then new timber dormers, with slates cut to fit around them.",[0.4,0.5,1.0],[0.55,0.5,1.12]],
+ [7,"And this brick arch, with a stone surround.",[0.5,0.3,1.0],[0.5,0.25,1.2]]],
+ "cta":"Got a leak? Send us a photo on WhatsApp."},
+{"id":"6-patterned-floor-notting-hill","hook":["DON'T TILE","STRAIGHT ONTO","FLOORBOARDS"],"place":"Notting Hill, W11","p":"patterned-floor-bathroom-notting-hill","scenes":[
+ [7,"Love this floor? The most important part is the part you can't see.",[0.5,0.6,1.0],[0.5,0.6,1.15]],
+ [5,"Old timber floors move. If you tile straight on top, the tiles can crack.",[0.5,0.6,1.15],[0.5,0.5,1.0]],
+ [4,"So first, we prepare the floor, and lay this orange mat.",[0.5,0.7,1.15],[0.5,0.5,1.0]],
+ [6,"It helps protect the tiles from small movements underneath.",[0.3,0.5,1.0],[0.65,0.5,1.0]],
+ [10,"Only then do the patterned tiles go down. This one is in Notting Hill.",[0.7,0.5,1.0],[0.3,0.5,1.0]]],
+ "cta":"Save this one, before you tile your bathroom."},
+{"id":"7-office-new-rooms","hook":["ONE BIG","ROOM INTO","NEW ROOMS"],"place":"London","p":"office-refurbishment-partitions","scenes":[
+ [6,"Need more rooms in your office? You may not need to move.",[0.5,0.5,1.0],[0.5,0.45,1.15]],
+ [4,"On this job, we built new rooms inside the old space, with timber and metal frames.",[0.35,0.5,1.0],[0.6,0.5,1.12]],
+ [2,"A new ceiling frame goes up, ready for boards.",[0.5,0.7,1.15],[0.5,0.5,1.0]],
+ [5,"Our tip? Put insulation inside the new walls. It helps keep meetings private.",[0.3,0.5,1.0],[0.6,0.5,1.1]],
+ [10,"And here is the finished corridor, with new flooring.",[0.5,0.7,1.0],[0.5,0.45,1.2]]],
+ "cta":"Planning an office refit? Send us a message."}
+]
