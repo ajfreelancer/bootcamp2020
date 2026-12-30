@@ -20,7 +20,14 @@ Run 4 to 6 web searches, with the current month and year in each:
 - the topic we plan next (for example "flat roof puddle shorts views")
 - changes to Instagram ranking or AI label rules
 
-Open the useful pages. Read public YouTube and TikTok pages if they load. Instagram and Facebook mostly need a login: do not log in, use a private viewer, or get round a block. Say that you could not see them.
+Then get real YouTube numbers with the script next to this file. It needs www.youtube.com to be reachable:
+
+    python3 youtube.py --month "roofing shorts" "roof leak shorts" "slate roof shorts" "gutter shorts" "roofer uk shorts"
+    python3 youtube.py --year  (same searches)
+
+`--month` shows what is new, `--year` shows the formats that go big. Without the script, use web search and say so.
+
+Open other useful pages too. Instagram and Facebook load, but show no videos or numbers without a login. Do not log in, use a private viewer, or get round a block. Say that you could not see them.
 
 ## 3. Judge what you find
 Keep a trend only if all of these are true:
