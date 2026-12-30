@@ -1,12 +1,14 @@
 ---
 import { getImage } from 'astro:assets';
+import site from '../../site.config.mjs';
 import wideSrc from '../images/house-wide.webp';
 import tallSrc from '../images/house-tall.webp';
 const wide = await getImage({ src: wideSrc, width: 1920, quality: 70 }), tall = await getImage({ src: tallSrc, width: 780, quality: 68 });
 const sun = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const prices = site.showPrices;
 const moon = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg>';
 ---
-<section class="house" id="house" data-in="no" data-mode="outside" data-panel="none" aria-label="Design your joinery in a 3D house">
+<section class="house" id="house" data-in="no" data-mode="outside" data-panel="none" data-prices={prices ? 'yes' : 'no'} aria-label="Design your joinery in a 3D house">
   <div class="h-stage">
     <picture class="h-poster"><source media="(max-width: 860px)" srcset={tall.src} width="780" height="1130" /><img src={wide.src} width="1920" height="1080" alt="3D model of a brick London house at dusk with lit windows and an oak porch" fetchpriority="high" /></picture>
     <canvas aria-hidden="true"></canvas>
@@ -14,7 +16,7 @@ const moon = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"
   </div>
   <div class="h-intro">
     <h1>Carpentry for your home, designed by&nbsp;you</h1>
-    <p>Walk into the house. Open a room, then change the colours, the sizes and the walls. Send us the design and we will price it.</p>
+    <p>Walk into the house. Open a room, then change the colours, the sizes and the walls. {prices ? 'See a guide price as you go, then send us the design.' : 'Send us the design and we will price it.'}</p>
     <div class="btns"><button class="btn h-enter" type="button" disabled><span class="wait">Loading the house</span><span class="go">Step inside</span></button><a class="btn line" href="/services/">See what we make</a></div>
   </div>
   <div class="h-bar">
@@ -25,7 +27,8 @@ const moon = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"
   <label class="h-time"><span set:html={sun} /><input type="range" min="0" max="100" value="72" aria-label="Time of day" /><span set:html={moon} /><output>7:05 pm</output></label>
   <aside class="h-panel" aria-label="Design options" hidden>
     <header><div><h2>Room</h2><p class="h-tag"></p></div><button class="h-fold" type="button" aria-expanded="true" aria-label="Show or hide the options"></button></header>
-    <p class="h-size"></p><p class="h-note h-ext" hidden></p>
+    <div class="h-sum"><p class="h-size"></p>{prices && <p class="h-price"><span>Guide price</span> <output></output></p>}</div><p class="h-note h-ext" hidden></p>
+    {prices && <details class="h-need"><summary>Choose what you need</summary><ul class="h-lines"></ul><p class="h-not"></p><p class="h-not">These prices include materials, fitting and any VAT. You get a fixed price after the free visit.</p></details>}
     <div class="h-fields"></div>
     <footer><div class="h-step"><button class="h-prev" type="button" aria-label="Room before">←</button><button class="h-up" type="button">Floor plan</button><button class="h-next" type="button" aria-label="Next room">→</button></div><button class="h-reset" type="button">Reset</button><a class="btn h-send" href="/contact/#quote">Send this design</a></footer>
   </aside>
@@ -64,7 +67,9 @@ const moon = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"
   .house input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -9px; border-radius: 50%; background: var(--gold); border: 3px solid #f6eee1; } .house input[type=range]::-moz-range-thumb { width: 17px; height: 17px; border-radius: 50%; background: var(--gold); border: 3px solid #f6eee1; }
   .h-panel { position: absolute; top: 4.9rem; right: 1rem; bottom: 1rem; width: 352px; display: flex; flex-direction: column; border-radius: 18px; background: #1d140ee8; border: 1px solid #ffffff24; backdrop-filter: blur(16px); overflow: hidden; } .h-panel[hidden] { display: none; }
   .h-panel header { display: flex; justify-content: space-between; align-items: start; gap: 1rem; padding: 1.1rem 1.2rem .2rem; } .h-panel h2 { font-size: 1.35rem; margin: 0; letter-spacing: 0; } .h-tag { margin: .1rem 0 0; color: #cdbda5; font-size: .92rem; line-height: 1.4; }
-  .h-size { margin: .35rem 1.2rem .6rem; font: 700 1rem var(--head); color: var(--gold); font-variant-numeric: tabular-nums; } .h-note { margin: .5rem 0 0; font-size: .86rem; line-height: 1.45; color: #e2d2b8; border-left: 3px solid var(--gold); padding-left: .7rem; } .h-ext { margin: .8rem 0 0; }
+  .h-sum { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .1rem 1rem; margin: .35rem 1.2rem .7rem; } .h-size, .h-price { margin: 0; font: 600 .95rem var(--head); color: #e6d8c4; font-variant-numeric: tabular-nums; } .h-price { width: 100%; } .h-price span { font-weight: 400; color: #cdbda5; } .h-price output { font-size: 1.15rem; font-weight: 700; color: var(--gold); }
+  .h-need { border-bottom: 1px solid #ffffff17; } .h-need summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; font: 600 .95rem var(--body); cursor: pointer; list-style: none; } .h-need summary::-webkit-details-marker { display: none; } .h-need summary::after { content: ''; width: 9px; height: 9px; margin-right: 6px; border: solid var(--gold); border-width: 0 2.5px 2.5px 0; transform: translateY(-2px) rotate(45deg); } .h-need[open] summary::after { transform: translateY(3px) rotate(225deg); }
+  .h-lines { list-style: none; margin: 0 0 .6rem; padding: 0; } .h-lines label { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: .65rem; min-height: 44px; font-size: .9rem; line-height: 1.3; font-weight: 400; cursor: pointer; } .h-lines input { appearance: auto; width: 20px; height: 20px; min-height: 0; margin: 0; padding: 0; accent-color: var(--gold); cursor: pointer; } .h-lines b { font: 600 .86rem var(--head); font-variant-numeric: tabular-nums; white-space: nowrap; } .h-lines input:not(:checked) ~ * { color: #a39682; text-decoration: line-through; } .h-not { margin: 0 0 .8rem; font-size: .84rem; line-height: 1.5; color: #cdbda5; } .h-note { margin: .5rem 0 0; font-size: .86rem; line-height: 1.45; color: #e2d2b8; border-left: 3px solid var(--gold); padding-left: .7rem; } .h-ext { margin: .8rem 0 .4rem; }
   .h-fields { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: .2rem 1.2rem 1rem; border-top: 1px solid #ffffff1f; scrollbar-color: #ffffff40 transparent; }
   .h-fields fieldset { border: 0; border-bottom: 1px solid #ffffff17; margin: 0; padding: .8rem 0; min-width: 0; } .h-fields legend, .h-fields fieldset > label { display: flex; justify-content: space-between; align-items: center; gap: 1rem; width: 100%; padding: 0; font: 600 .95rem var(--body); } .h-fields legend { margin-bottom: .5rem; } .h-fields output { font-weight: 400; color: #cdbda5; font-size: .9rem; }
   .opts { display: flex; flex-wrap: wrap; gap: .45rem; } .opts label { display: block; position: relative; cursor: pointer; } .opts input { position: absolute; opacity: 0; width: 100%; height: 100%; min-height: 0; margin: 0; cursor: pointer; }
@@ -79,7 +84,7 @@ const moon = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"
     .h-stage { min-height: 460px; } .house[data-in=no] .h-stage { height: calc(100svh - 211px); } .h-intro { justify-content: flex-end; padding: 5rem var(--gap) 1.2rem; background: linear-gradient(#17100b00 30%, #17100bd9 62%, #17100bf5); } .h-intro h1 { max-width: 16ch; font-size: clamp(1.75rem, 8vw, 2.4rem); } .house:not([data-ready=no]) .h-intro .btns .line { display: none; } .h-intro .btns .btn { flex: 1; } .h-intro p { font-size: 1.02rem; }
     .h-bar { inset: .7rem .7rem auto; grid-template-columns: auto 1fr; } .h-bar .h-send { display: none; } .h-tabs { justify-self: center; } .h-tabs button { padding: 0 .85rem; font-size: .88rem; min-height: 38px; }
     .h-dot { font-size: .84rem; padding-right: .8rem; gap: .4rem; } .h-dot i { width: 28px; height: 28px; }
-    .h-panel { top: auto; left: 0; right: 0; bottom: 0; width: auto; height: min(47%, 420px); border-radius: 18px 18px 0 0; border-width: 1px 0 0; } .h-panel header { padding: .8rem 1.1rem 0; } .h-tag { display: none; } .h-size { margin: .1rem 1.1rem .5rem; font-size: .92rem; } .h-panel h2 { font-size: 1.2rem; }
+    .h-panel { top: auto; left: 0; right: 0; bottom: 0; width: auto; height: min(47%, 420px); border-radius: 18px 18px 0 0; border-width: 1px 0 0; } .h-panel header { padding: .8rem 1.1rem 0; } .h-tag { display: none; } .h-sum { margin: .1rem 1.1rem .5rem; } .h-price { width: auto; } .h-size { font-size: .88rem; } .h-price output { font-size: 1.02rem; } .h-price span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .h-panel h2 { font-size: 1.2rem; }
     .house[data-panel=closed] .h-panel { height: auto; } .house[data-panel=closed] .h-fields { display: none; }
     .h-fold { display: grid; place-items: center; width: 44px; height: 44px; margin: -.2rem -.4rem 0 0; border: 0; background: none; color: inherit; cursor: pointer; } .h-fold::before { content: ''; width: 11px; height: 11px; border: solid currentColor; border-width: 0 2.5px 2.5px 0; transform: translateY(-3px) rotate(45deg); } .house[data-panel=closed] .h-fold::before { transform: translateY(3px) rotate(225deg); }
     .h-panel footer { padding: .6rem .8rem; } .h-panel footer .h-send { display: inline-flex; flex: 1.4; min-height: 44px; padding: .4rem .8rem; font-size: .93rem; white-space: nowrap; } .h-panel footer .h-step { flex: 1; } .h-panel footer .h-step button { padding: 0 .5rem; min-width: 42px; } .h-up { font-size: .84rem !important; white-space: nowrap; } .h-reset { display: none; }

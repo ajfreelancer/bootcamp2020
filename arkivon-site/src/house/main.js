@@ -4,6 +4,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { build, GROUPS } from './model.js';
 import { makeTextures } from './textures.js';
 import { ROOMS, OUTSIDE, FIELDS, PAINT, DEPTH, keyOf, defaults, fix, decode, encode, roomSize, extension, show } from './options.js';
+import { price, readSkip } from './price.js';
 
 const C = (h) => new THREE.Color(h), lerp = (a, b, k) => a + (b - a) * k, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const LEVELS = ['Ground floor', 'First floor', 'Loft'];
@@ -181,7 +182,7 @@ export function start(root) {
   }
 
   // ---- the panel
-  const list = $('.h-fields'), ex = $('.h-ext'); let current = null;
+  const list = $('.h-fields'), ex = $('.h-ext'), need = $('.h-need'), skip = readSkip(new URLSearchParams(location.search).get('skip')); let current = null, drawn = '';
   const el = (n, cls, text) => { const e = document.createElement(n); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
   function set(k, v, f) { S[k] = v; fix(S); if (f.type === 'swatch') { if (f.k === 'handle') dirty = true; else paintAll(); glassy = true; } else dirty = true; if (f.type === 'range' && mode === 'room') recentre(); refresh(); draw(); if (f.k === 'panel' || f.type !== 'swatch') renderer.shadowMap.needsUpdate = true; }
   function recentre() { const before = spot(cam), y = cam.y; dirty = false; rebuild(); lights(); const r = L.rooms[active], nx = clamp(before[0], r.x0 + 0.35, r.x1 - 0.35), nd = clamp(before[2], r.d0 + 0.35, r.d1 - 0.35); cam.x += nx - before[0]; cam.d += nd - before[2]; if (active !== 'living' && active !== 'hall' && active !== 'kitchen') { const e = eye(active), p = spot(e); cam.y += p[1] - spot(cam)[1]; } else cam.y = y; }
@@ -195,18 +196,23 @@ export function start(root) {
         for (const [v, name, colour] of f.opts) { const lab = el('label'), i = el('input'); Object.assign(i, { type: 'radio', name: id, value: v }); i.addEventListener('change', () => set(k, v, f)); lab.append(i); if (f.type === 'swatch') { const s = el('i'); s.style.background = colour; if (v === 'oak' || v === 'walnut' || v === 'herring') s.dataset.wood = v; if (v === 'none') s.dataset.none = ''; lab.append(s, el('span', 'sr', name)); lab.title = name; } else lab.append(el('span', '', name)); g.append(lab); } row.append(g); }
       list.append(row);
     }
-    if (r.id === 'kitchen') list.prepend(ex);
+    if (r.id === 'kitchen') list.prepend(ex); if (need) list.prepend(need);
     refresh();
   }
   function refresh() {
-    const code = encode(S), url = new URL(location.href); if (code === encode(fix(defaults()))) url.searchParams.delete('design'); else url.searchParams.set('design', code); history.replaceState(history.state, '', url);
-    for (const a of root.querySelectorAll('.h-send')) a.href = `/contact/?design=${code}${current?.service ? `&service=${encodeURIComponent(current.service)}` : ''}#quote`;
+    const code = encode(S), url = new URL(location.href); if (code === encode(fix(defaults()))) url.searchParams.delete('design'); else url.searchParams.set('design', code); const left = [...skip].join('.'); if (left) url.searchParams.set('skip', left); else url.searchParams.delete('skip'); history.replaceState(history.state, '', url);
+    for (const a of root.querySelectorAll('.h-send')) a.href = `/contact/?design=${code}${left ? `&skip=${left}` : ''}${current ? `&room=${current.id}` : ''}${current?.service ? `&service=${encodeURIComponent(current.service)}` : ''}#quote`;
     if (!current) return; for (const f of current.fields) { const k = keyOf(current, f), row = list.querySelector(`[data-key="${k}"]`), v = S[k], o = row.querySelector('output'); if (o) o.textContent = show(f, v); if (f.type === 'range') { row.querySelector('input').value = v; row.querySelector('input').setAttribute('aria-valuetext', `${v.toFixed(1)} metres`); } else if (f.type === 'toggle') { row.querySelector('input').checked = v; const n = row.querySelector('.h-note'); if (n) n.hidden = !v; } else row.querySelector(`input[value="${v}"]`).checked = true; }
-    const q = current === OUTSIDE ? null : roomSize(current.id, S), e = extension(S); $('.h-size').textContent = q ? `${q[0].toFixed(1)} × ${q[1].toFixed(1)} m, ${(q[0] * q[1]).toFixed(1)} m²` : `${S.W.toFixed(1)} m wide`; ex.hidden = !(current.id === 'kitchen' && e > 0.05); ex.textContent = `The kitchen goes ${e.toFixed(1)} m past the back of the original house. An extension needs Building Regs approval, and may need planning permission.`;
+    const q = current === OUTSIDE ? null : roomSize(current.id, S), e = extension(S); $('.h-size').textContent = q ? `${q[0].toFixed(1)} × ${q[1].toFixed(1)} m, ${(q[0] * q[1]).toFixed(1)} m²` : `${S.W.toFixed(1)} m wide`; ex.hidden = !(current.id === 'kitchen' && e > 0.05); ex.textContent = `The kitchen goes ${e.toFixed(1)} m past the back of the original house. An extension needs Building Regs approval, and may need planning permission.`; costs();
+  }
+  function costs() { // the guide price, and one line for each piece in the room
+    if (!need) return; const p = price(current.id, S, skip), ul = $('.h-lines'), sign = p.lines.map((l) => l.key + l.name).join(); $('.h-price output').textContent = p.text; need.querySelector('.h-not').textContent = `Not in this price: ${p.not.map((x) => x[0].toLowerCase() + x.slice(1)).join(', ')}.`;
+    if (sign !== drawn) { drawn = sign; ul.textContent = ''; for (const l of p.lines) { const li = el('li'), lab = el('label'), i = el('input'); i.type = 'checkbox'; i.addEventListener('change', () => { if (i.checked) skip.delete(l.key); else skip.add(l.key); refresh(); }); lab.append(i, el('span', '', l.name), el('b')); li.append(lab); ul.append(li); } }
+    p.lines.forEach((l, i) => { const li = ul.children[i]; li.querySelector('input').checked = l.on; li.querySelector('b').textContent = l.text; });
   }
   const next = (n) => { const i = ROOMS.indexOf(current); if (i >= 0) openRoom(ROOMS[(i + n + ROOMS.length) % ROOMS.length].id); };
   $('.h-prev').addEventListener('click', () => next(-1)); $('.h-next').addEventListener('click', () => next(1)); $('.h-up').addEventListener('click', () => (current === OUTSIDE ? openLevel(0) : openLevel(level)));
-  $('.h-reset').addEventListener('click', () => { const d = defaults(); for (const f of current.fields) S[keyOf(current, f)] = d[keyOf(current, f)]; fix(S); paintAll(); if (mode === 'room') recentre(); else dirty = true; refresh(); draw(); });
+  $('.h-reset').addEventListener('click', () => { const d = defaults(); for (const f of current.fields) S[keyOf(current, f)] = d[keyOf(current, f)]; for (const k of [...skip]) if (k.startsWith(`${current.id}-`)) skip.delete(k); fix(S); paintAll(); if (mode === 'room') recentre(); else dirty = true; refresh(); draw(); });
   $('.h-fold').addEventListener('click', (e) => { const open = root.dataset.panel !== 'open'; root.dataset.panel = open ? 'open' : 'closed'; e.currentTarget.setAttribute('aria-expanded', String(open)); inset(); fly({ ...cam }, { time: 350 }); });
   $('.h-time input').addEventListener('input', (e) => { time = +e.target.value / 100; lights(); draw(); });
 

@@ -180,3 +180,6 @@ textarea { min-height: 9rem; resize: vertical; }
   .bar a:first-child { background: var(--navy-2); color: #fff; }
 }
 .keep { display: inline-block; }
+
+.prices { margin: 0; } .prices div { display: grid; grid-template-columns: 1fr auto; gap: .2rem 1.5rem; padding: .9rem 0; border-bottom: 1px solid var(--line); } .prices dt { font-weight: 600; } .prices dt span { display: block; font-weight: 400; font-size: .92rem; color: var(--grey); } .prices dd { margin: 0; font: 700 1rem/1.5 var(--head); text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 520px) { .prices div { grid-template-columns: 1fr; } .prices dd { text-align: left; } }

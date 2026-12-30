@@ -23,7 +23,7 @@ import services from '../data/services.mjs';
     <div id="quote" style="scroll-margin-top:90px">
       <h2>Or use the form</h2>
       <div class="alert" id="problem" role="alert" hidden></div>
-      <div class="design" id="design" hidden><p><b>Your design from the 3D house is added below.</b> You can add notes to it.</p><a href="/">Open it again</a></div>
+      <div class="design" id="design" data-prices={site.showPrices ? 'yes' : 'no'} hidden><p><b>Your design from the 3D house is added below.</b> You can add notes to it.</p><a href="/">Open it again</a></div>
       <form action="/send.php" method="post">
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
         <div class="row">
@@ -58,11 +58,12 @@ import services from '../data/services.mjs';
   </script>
   <script>
     import { decode, summary } from '../house/options.js';
-    const code = new URLSearchParams(location.search).get('design') || '', design = code && decode(code), box = document.getElementById('design')!, note = document.querySelector<HTMLTextAreaElement>('textarea[name=message]')!;
+    import { priceText, readSkip } from '../house/price.js';
+    const q = new URLSearchParams(location.search), code = q.get('design') || '', skip = readSkip(q.get('skip')), design = code && decode(code), box = document.getElementById('design')!, note = document.querySelector<HTMLTextAreaElement>('textarea[name=message]')!;
     if (design) {
-      const text = summary(design);
-      note.value = `${text ? `My design from the 3D house:\n${text}` : 'I like the 3D house as it is.'}\n\nDesign code: ${code}\n\nNotes: `;
-      note.style.minHeight = '18rem'; box.hidden = false; box.querySelector('a')!.href = `/?design=${code}`;
+      const text = summary(design), prices = box.dataset.prices === 'yes' && priceText(design, q.get('room') || '', skip), left = [...skip].join('.');
+      note.value = `${text ? `My design from the 3D house:\n${text}` : 'I like the 3D house as it is.'}${prices ? `\n\nGuide prices shown on the website:\n${prices}` : ''}\n\nDesign code: ${code}\n\nNotes: `;
+      note.style.minHeight = '18rem'; box.hidden = false; box.querySelector('a')!.href = `/?design=${code}${left ? `&skip=${left}` : ''}`;
     }
   </script>
 </Base>

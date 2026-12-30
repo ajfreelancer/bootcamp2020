@@ -1,8 +1,9 @@
 // Every service page is built from this list. "room" opens that room in the 3D house.
-// To show a guide price on a page, add for example: from: '£1,800', fromNote: 'Two-door wardrobe, painted.'
+// "price" names a line in prices.mjs. "per" and "priceNote" are the words after it.
 export default [
   {
     slug: 'fitted-wardrobes', name: 'Fitted wardrobes', image: 'fitted-wardrobes', room: 'bed',
+    price: 'wardrobe', per: 'a metre', priceNote: 'Painted doors, floor to ceiling.',
     alt: 'Bedroom in the 3D house with cream fitted wardrobes to the ceiling and an oak dressing table in the middle',
     title: 'Fitted Wardrobes in Brent & North West London',
     description: 'Fitted wardrobes and walk-in dressing rooms made to your wall, in Brent, Harrow, Ealing, Barnet and Camden. Design yours in 3D, then book a free visit.',
@@ -23,6 +24,7 @@ export default [
   },
   {
     slug: 'kitchen-fitting', name: 'Kitchen fitting', image: 'kitchen-fitting', room: 'kitchen',
+    price: 'cabinets', per: 'a metre', priceNote: 'Cabinets we make and paint, without the worktop and the appliances.',
     alt: 'Kitchen in the 3D house with sage shaker cabinets, oak shelves and an oak island with a white worktop',
     title: 'Kitchen Fitting in Brent & North West London',
     description: 'Kitchen fitting in Brent, Harrow, Ealing, Barnet and Camden. Cabinets, islands, worktops and bench seats. Try colours and door styles in our 3D house first.',
@@ -43,6 +45,7 @@ export default [
   },
   {
     slug: 'staircases', name: 'Staircases', image: 'staircases', room: 'hall',
+    price: 'spindles', per: '', priceNote: 'A new oak handrail, posts and painted spindles on one flight.',
     alt: 'Hall in the 3D house with oak stair treads, painted spindles and pull-out drawers under the stairs',
     title: 'Staircases & Balustrades in North West London',
     description: 'New stairs, oak treads, glass and timber balustrades and storage under the stairs. Carpenters covering Brent, Harrow, Ealing, Barnet and Camden.',
@@ -63,6 +66,7 @@ export default [
   },
   {
     slug: 'alcove-units', name: 'Alcove units and media walls', image: 'alcove-units', room: 'living',
+    price: 'alcove', per: 'a metre', priceNote: 'Painted cupboards with shelves above.',
     alt: 'Living room in the 3D house with dark green alcove cupboards and oak shelves on both sides of a fireplace',
     title: 'Alcove Units & Media Walls in North West London',
     description: 'Alcove cupboards, bookcases and media walls made for Victorian, Edwardian and 1930s homes in Brent, Harrow, Ealing, Barnet and Camden. Try yours in 3D.',
@@ -83,6 +87,7 @@ export default [
   },
   {
     slug: 'wall-panelling', name: 'Wall panelling', image: 'wall-panelling', room: 'hall',
+    price: 'panelHalf', per: 'a square metre', priceNote: 'Half-height panels, painted.',
     alt: 'Hall in the 3D house with full-height panelling painted sage green',
     title: 'Wall Panelling in Brent & North West London',
     description: 'Shaker, half-height and full-height wall panelling and oak slat walls for halls, bedrooms and living rooms in Brent, Harrow, Ealing, Barnet and Camden.',
@@ -103,6 +108,7 @@ export default [
   },
   {
     slug: 'doors-and-skirting', name: 'Doors and skirting', image: 'doors-and-skirting', room: 'out',
+    price: 'frontDoor', per: '', priceNote: 'A solid timber front door, painted and fitted.',
     alt: 'Front of the 3D house with a dark green panelled door under an oak porch',
     title: 'Door Hanging, Skirting & Oak Porches in NW London',
     description: 'Internal doors, fire doors, front doors, skirting, architrave and oak porches fitted in Brent, Harrow, Ealing, Barnet and Camden. Free visit and written quote.',
@@ -123,6 +129,7 @@ export default [
   },
   {
     slug: 'wood-floors', name: 'Wood floors', image: 'wood-floors', room: 'living',
+    price: 'floorOak', per: 'a square metre', priceNote: 'Engineered oak planks on a sound, level base. Herringbone costs more.',
     alt: 'Living room in the 3D house with an oak herringbone floor',
     title: 'Wood Floor Fitting in Brent & North West London',
     description: 'Herringbone, engineered oak, walnut and laminate floors fitted in Brent, Harrow, Ealing, Barnet and Camden, with the floor underneath made level first.',
@@ -143,6 +150,7 @@ export default [
   },
   {
     slug: 'loft-storage', name: 'Loft and eaves storage', image: 'loft-storage', room: 'loft',
+    price: 'eaves', per: 'a metre', priceNote: 'Low painted cupboards and drawers along the eaves.',
     alt: 'Loft room in the 3D house with low white cupboards along the eaves and a full-height oak bookcase',
     title: 'Loft & Eaves Storage in North West London',
     description: 'Eaves cupboards, drawers, desks and bookcases made for sloping ceilings in Brent, Harrow, Ealing, Barnet and Camden. See the loft room in our 3D house.',
@@ -163,6 +171,7 @@ export default [
   },
   {
     slug: 'bathroom-joinery', name: 'Bathroom joinery', image: 'bathroom-joinery', room: 'bath',
+    price: 'vanity', per: 'a metre', priceNote: 'A painted vanity unit, without the basin, the taps and the stone top.',
     alt: 'Bathroom in the 3D house with a fluted oak vanity unit, two round mirrors and sage green tiles',
     title: 'Bathroom Joinery & Vanity Units in NW London',
     description: 'Vanity units, boxing-in, bath panels and bathroom cupboards in moisture-resistant board or oak. Fitted in Brent, Harrow, Ealing, Barnet and Camden.',
