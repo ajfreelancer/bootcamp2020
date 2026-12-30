@@ -6,12 +6,13 @@ import Prices from '../components/Prices.astro';
 import Cta from '../components/Cta.astro';
 import site from '../../site.config.mjs';
 import areas from '../data/areas.mjs';
+const Owner = site.owner[0].toUpperCase() + site.owner.slice(1);
 ---
 <Base title="Builders in Brent & North West London" description="Family-run builders in Brent. Extensions, lofts, kitchens, bathrooms, roofing and full refurbishments across North West London. Our own team, one itemised price.">
   <section class="hero"><div class="hero-grid">
     <div class="hero-text">
       <h1>Builders in <span class="keep">North West London</span></h1>
-      <p class="lead" style="color:#c3ccd5">Extensions, lofts, kitchens, bathrooms, roofs and full refurbishments. We are a family-run company in Brent with our own team, and Omar personally oversees every job.</p>
+      <p class="lead" style="color:#c3ccd5">Extensions, lofts, kitchens, bathrooms, roofs and full refurbishments. We are a family-run company in Brent with our own team, and {site.owner} personally oversees every job.</p>
       <div class="btns"><a class="btn" href="/contact/#quote">Get a quote</a><a class="btn line" href={`https://wa.me/${site.whatsapp}`}>WhatsApp us</a></div>
     </div>
     <div class="hero-pic"><Pic name="hero" alt="Illustration of a brick rear extension and a loft dormer on a white London house in the evening" sizes="(max-width: 860px) 100vw, 55vw" eager /></div>
@@ -35,21 +36,21 @@ import areas from '../data/areas.mjs';
   <section class="band"><div class="wrap two">
     <div>
       <h2>Your job is run by the owner</h2>
-      <p class="lead">Managing Director Omar Alosh visits your home, writes the quote and oversees the work until it is finished.</p>
+      <p class="lead">{site.ownerFull} visits your home, writes the quote and oversees the work until it is finished.</p>
       <p>The electrician, plumber, carpenter and tiler are part of our own team. When one trade depends on another, they sort it out on site the same day.</p>
       <div class="btns"><a class="btn line" href="/about/">See how a job runs</a></div>
     </div>
     <ol class="steps" style="list-style:none;margin:0;padding:0">
       <li><div><h3>Send photos</h3><p>Use WhatsApp, email or the form. Add your postcode and a short note about what you want.</p></div></li>
-      <li><div><h3>Free visit</h3><p>Omar measures up, checks access and tells you if you need planning, Building Regs or a party wall notice.</p></div></li>
+      <li><div><h3>Free visit</h3><p>{Owner} measures up, checks access and tells you if you need planning, Building Regs or a party wall notice.</p></div></li>
       <li><div><h3>Itemised quote</h3><p>You get one price in writing, split into stages, with inclusions and exclusions.</p></div></li>
-      <li><div><h3>The work</h3><p>Our team does the job. You message Omar directly if you have a question.</p></div></li>
+      <li><div><h3>The work</h3><p>Our team does the job. You message {site.owner} directly if you have a question.</p></div></li>
     </ol>
   </div></section>
 
   <section class="band paper"><div class="wrap">
     <h2>Where we work</h2>
-    <p class="lead">We are based in Willesden and cover five North West London boroughs.</p>
+    <p class="lead">We {site.base && `are based in ${site.base} and `}cover five North West London boroughs.</p>
     <div class="know" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
       {areas.map((a) => <div><h3><a href={`/areas/#${a.id}`}>{a.name}</a></h3><p>{a.codes}</p></div>)}
     </div>

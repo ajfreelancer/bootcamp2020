@@ -8,17 +8,21 @@ import hero from '../images/hero.webp';
 const { title, description, schema = [], noStickyBar = false } = Astro.props;
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site).href;
-const fullTitle = `${title} | ${site.brand}`;
+const fullTitle = `${title} | ${site.titleName}`;
 const og = await getImage({ src: hero, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 const wa = `https://wa.me/${site.whatsapp}`;
 const nav = [['/services/', 'Services'], ['/areas/', 'Areas'], ['/about/', 'How we work'], ['/contact/', 'Contact']];
 const business = {
   '@type': 'GeneralContractor', '@id': `https://${site.domain}/#business`, name: site.brand, legalName: site.legalName,
-  url: `https://${site.domain}/`, email: site.email, telephone: `+${site.whatsapp}`,
+  url: `https://${site.domain}/`,
   image: new URL(og.src, Astro.site).href,
-  address: { '@type': 'PostalAddress', streetAddress: site.address.street, addressLocality: site.address.town, postalCode: site.address.postcode, addressCountry: 'GB' },
+  // Made-up contact details are kept out of the data that search engines read.
+  ...(!site.useTestBusiness && {
+    email: site.email, telephone: `+${site.whatsapp}`,
+    address: { '@type': 'PostalAddress', streetAddress: site.address.street, addressLocality: site.address.town, postalCode: site.address.postcode, addressCountry: 'GB' },
+  }),
   areaServed: areas.map((a) => ({ '@type': 'AdministrativeArea', name: `London Borough of ${a.name}` })),
-  sameAs: [`https://www.instagram.com/${site.instagram}/`, `https://www.facebook.com/${site.instagram}`],
+  ...(site.instagram && { sameAs: [`https://www.instagram.com/${site.instagram}/`, `https://www.facebook.com/${site.instagram}`] }),
 };
 const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [business, ...schema] }).replace(/</g, '\\u003c');
 ---
@@ -45,8 +49,9 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [busines
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+{site.useTestBusiness && <p class="test-note">Test website. The business name, address and phone number are made up. Please don’t send a real enquiry.</p>}
 <header class="top"><div class="wrap">
-  <a class="mark" href="/">{site.brand.split(' ')[0]} <span>{site.brand.split(' ').slice(1).join(' ')}</span></a>
+  <a class:list={['mark', site.mark.join(' ').length > 18 && 'long']} href="/">{site.mark[0]} <span>{site.mark[1]}</span></a>
   <nav class="nav" aria-label="Main">
     {nav.map(([h, t]) => <a href={h} aria-current={path.startsWith(h) ? 'page' : undefined}>{t}</a>)}
     <a class="btn" href="/contact/#quote">Get a quote</a>
@@ -66,7 +71,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [busines
       <p>Family-run builders in Brent, working across North West London.</p>
       <p>{site.address.street}<br>{site.address.town} {site.address.postcode}</p>
       <p><a href={`mailto:${site.email}`}>{site.email}</a><br><a href={wa}>WhatsApp {site.whatsappShown}</a></p>
-      <p><a href={`https://www.instagram.com/${site.instagram}/`}>Instagram</a> &nbsp; <a href={`https://www.facebook.com/${site.instagram}`}>Facebook</a></p>
+      {site.instagram && <p><a href={`https://www.instagram.com/${site.instagram}/`}>Instagram</a> &nbsp; <a href={`https://www.facebook.com/${site.instagram}`}>Facebook</a></p>}
     </div>
     <div><h2>Services</h2><ul>{services.map((s) => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}</ul></div>
     <div><h2>Areas</h2><ul>{areas.map((a) => <li><a href={`/areas/#${a.id}`}>{a.name}</a></li>)}<li><a href="/privacy/">Privacy</a></li></ul></div>

@@ -2,12 +2,14 @@
 import Base from '../layouts/Base.astro';
 import Pic from '../components/Pic.astro';
 import Cta from '../components/Cta.astro';
+import site from '../../site.config.mjs';
+const Owner = site.owner[0].toUpperCase() + site.owner.slice(1);
 ---
 <Base title="How We Work: Family-Run Builders in Brent" description="A family-run building company in Brent with its own electrician, plumber, carpenter and tiler. See how a job runs, from the first photos to the final walk-round.">
   <section class="dark"><div class="wrap pagehead">
     <p class="crumbs"><a href="/">Home</a> / How we work</p>
     <h1>A small team, run by the owner</h1>
-    <p class="lead">We are a family-run construction and renovation company in Brent. Omar Alosh is the Managing Director and personally oversees every job.</p>
+    <p class="lead">We are a family-run construction and renovation company in Brent. {site.ownerFull} personally oversees every job.</p>
   </div></section>
   <section class="band"><div class="wrap two half">
     <div>
@@ -21,7 +23,7 @@ import Cta from '../components/Cta.astro';
     <div><h2>How a job runs</h2><p class="lead">Everything that affects the price or the date is put in writing.</p></div>
     <ol class="steps" style="list-style:none;margin:0;padding:0">
       <li><div><h3>Photos and postcode</h3><p>Send them by WhatsApp, email or the form. We reply within one working day.</p></div></li>
-      <li><div><h3>Free visit</h3><p>Omar measures up and looks for what can change the price: access, drains, old wiring, damp and walls that hold up the house.</p></div></li>
+      <li><div><h3>Free visit</h3><p>{Owner} measures up and looks for what can change the price: access, drains, old wiring, damp and walls that hold up the house.</p></div></li>
       <li><div><h3>Itemised quote</h3><p>One price in writing, split into stages, with what is included and what is not.</p></div></li>
       <li><div><h3>Approvals</h3><p>If the job needs planning, Building Regs or party wall notices, we tell you which ones and who applies for them.</p></div></li>
       <li><div><h3>The work</h3><p>Our team works through the stages. If you want a change, you get the cost in writing before we do it.</p></div></li>

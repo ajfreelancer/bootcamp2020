@@ -5,6 +5,7 @@ import site from '../../site.config.mjs';
 <Base title="Privacy" description="What we do with the details you send us, how long we keep them, and your rights.">
   <section class="dark"><div class="wrap pagehead"><p class="crumbs"><a href="/">Home</a> / Privacy</p><h1>Privacy</h1></div></section>
   <section class="band" style="padding-top:1.5rem"><div class="wrap prose">
+    {site.useTestBusiness && <p><b>This is a test website with made-up business details. Please don’t send personal information through it.</b></p>}
     <h2>Who we are</h2>
     <p>{site.legalName}, {site.address.street}, {site.address.town} {site.address.postcode}. For anything about your data, email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
     <h2>What we collect</h2>
