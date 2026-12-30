@@ -1,5 +1,5 @@
 """Strong-motion reels: the camera flies inside real photos (3D from a depth map) and the rooms break up and rebuild.
-motion.py <name> <pics> <voice.wav> <logo.png> <font> <out.mp4> [--at t,t,.. | --part i/n | --audio]     shots are in reels.py"""
+motion.py <name> <pics> <voice.wav> <logo.png> <font> <out.mp4> [--at t,t,.. | --part i/n | --join n | --sound]     shots are in reels.py"""
 import sys,os,re,json,subprocess,math
 from scipy.ndimage import map_coordinates
 here=os.path.dirname(os.path.abspath(__file__));av=sys.argv
@@ -263,7 +263,9 @@ def sound():
         for v in s.get('labels',{}).values():q_=ar(.09);add(fx,np.sin(2*np.pi*1250*q_)*np.exp(-45*q_),when(v[0],s['b'],s['e']),.10)
     bed/=np.abs(bed).max();env=np.convolve(np.abs(vo),np.ones(4800)/4800,'same');dk=1-.60*np.clip(env/.05,0,1)
     ir=np.zeros(int(.22*SR));ir[0]=1;q=np.arange(len(ir))/SR;ir+=rg.normal(0,.016,len(ir))*np.exp(-26*q)*(q>.008);v=np.convolve(vo,ir)[:n];v+=.18*filt(v,90,220);v/=np.abs(v).max();t=np.arange(n)/SR
-    mix=v*.84+(bed*.34+fx)*dk*np.clip((T-t)/1.0,0,1);sf.write(OUTF[:-4]+'.wav',mix/np.abs(mix).max()*.9,SR)
+    # deep hits stay strong under the voice; everything that sits where speech sits steps well back
+    k=np.convolve(np.abs(v),np.ones(2400)/2400,'same');v=v/np.maximum(k/k.max(),.22)**.35;v/=np.abs(v).max();m=bed*.34+fx;lo=filt(m,14,240);d2=1-.80*np.clip(env/.03,0,1)
+    mix=np.tanh((v*.95+(lo*dk+(m-lo)*d2)*np.clip((T-t)/1.0,0,1))*1.5);sf.write(OUTF[:-4]+'.wav',mix/np.abs(mix).max()*.9,SR)
 if '--at' in av:
     z=av[av.index('--at')+1].split(',');cv2.imwrite(OUTF,cv2.cvtColor(np.hstack([cv2.resize(frame(float(x),1),(360,640),interpolation=cv2.INTER_AREA) for x in z]),cv2.COLOR_RGB2BGR));sys.exit()
 if '--part' in av:
@@ -271,6 +273,8 @@ if '--part' in av:
     p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','30','-i','-','-c:v','libx264','-threads','1','-preset','veryfast','-crf','9','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709',f'{OUTF[:-4]}-p{i:02d}.mp4'],stdin=subprocess.PIPE)
     for k in range(a,b):p.stdin.write(frame(k/30,k).tobytes())
     p.stdin.close();print(i,p.wait());sys.exit()
+if '--sound' in av: # new sound on a finished video
+    sound();os.replace(OUTF,OUTF+'.old.mp4');print(subprocess.call(['ffmpeg','-v','error','-y','-i',OUTF+'.old.mp4','-i',OUTF[:-4]+'.wav','-map','0:v','-map','1:a','-c:v','copy','-af','loudnorm=I=-14:TP=-1.5:LRA=11','-ar','48000','-c:a','aac','-b:a','256k','-movflags','+faststart',OUTF]));os.remove(OUTF+'.old.mp4');sys.exit()
 if __name__=='__main__':
     sound();n=int(av[av.index('--join')+1]);open(OUTF[:-4]+'.txt','w').write(''.join(f"file '{os.path.abspath(OUTF[:-4])}-p{i:02d}.mp4'\n" for i in range(n)))
     print(OUTF,round(T,1),subprocess.call(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',OUTF[:-4]+'.txt','-i',OUTF[:-4]+'.wav','-af','loudnorm=I=-14:TP=-1.5:LRA=11','-ar','48000','-c:v','libx264','-preset','slow','-crf','18','-maxrate','14M','-bufsize','28M','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','256k','-movflags','+faststart','-shortest',OUTF]))

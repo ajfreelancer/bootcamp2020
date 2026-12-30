@@ -35,6 +35,6 @@ The camera flies inside real photos, and the rooms break up and rebuild. Two ree
 
 - `prep.py` enlarges the photos and measures depth (`depth_anything_v2_vitb_indoor_dynamic.onnx`, same releases as above). `motion.py` draws in OpenGL without a graphics card: `pip install moderngl scipy`, `apt-get install libegl1 libegl-mesa0 libgl1-mesa-dri`.
 - `reels.py` holds the shots: camera moves, breaks (`explode`, `flip`, `planks`), x-ray circle, flash prints and labels, all tied to words in the voice. `PAIRS` lines up a before photo with its after photo.
-- Preview with `--at 1.2,3.4`. Render with `--part 0/4` to `3/4` together, then `--join 4`.
+- Preview with `--at 1.2,3.4`. Render with `--part 0/4` to `3/4` together, then `--join 4`. `--sound` puts new sound on a finished video. Check the words in the final mix, not only in the voice file: effects once covered "cistern".
 - Depth is smoothed on purpose (`SOFT`). Without it, studs and spindles get jagged edges when the camera moves. Raise it if long straight lines bend.
 - Client and developer names on the floor or on boards are cleaned off the photos before use.
