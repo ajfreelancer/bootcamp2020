@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>A roof for every sky</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Marcellus";src:url("assets/Marcellus.ttf")}
+@font-face{font-family:"Montserrat";src:url("assets/Montserrat.ttf");font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0a1424}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;color:#fff;font-family:"Marcellus",serif;background:#0a1424}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover}
+.fill{position:absolute;inset:0}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,36,.42) 0,rgba(10,20,36,0) 24%),radial-gradient(ellipse 620px 400px at 540px 990px,rgba(10,16,28,.62) 0,rgba(10,16,28,.44) 48%,rgba(10,16,28,0) 100%),linear-gradient(180deg,rgba(10,20,36,0) 66%,rgba(10,20,36,.72) 100%)}
+#mark{position:absolute;left:370px;top:165px;width:340px}
+.t{position:absolute;left:0;top:850px;width:1080px;text-align:center;text-shadow:0 3px 26px rgba(0,0,0,.5)}
+.a{font-size:52px;letter-spacing:.26em;margin-right:-.26em;line-height:1.2;white-space:nowrap}
+.b{font-size:140px;letter-spacing:.05em;margin-right:-.05em;line-height:1.14;white-space:nowrap}
+#final{top:715px}
+#rule{width:150px;height:3px;background:#f5b21b;margin:28px auto 26px}
+.s{font-family:"Montserrat",sans-serif;font-weight:500;font-size:38px;line-height:1.42}
+#wa{font-family:"Montserrat",sans-serif;font-weight:600;font-size:42px;margin-top:32px}
+#wa b{color:#f5b21b;font-weight:700}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="14" data-width="1080" data-height="1920">
+  <video id="bg" src="assets/bg.mp4" muted playsinline data-start="0" data-duration="14" data-track-index="0"></video>
+  <div id="over" class="clip fill" data-start="0" data-duration="14" data-track-index="1" style="z-index:2">
+    <div id="shade"></div>
+    <img id="mark" src="assets/logo.svg" alt="Arkivon Group" />
+  </div>
+  <div id="w1" class="clip fill" data-start="0" data-duration="3.3" data-track-index="2" style="z-index:3"><div class="t"><div class="a">MORNING</div><div class="b">CLOUD</div></div></div>
+  <div id="w2" class="clip fill" data-start="3.3" data-duration="2.95" data-track-index="2" style="z-index:3"><div class="t"><div class="a">EVENING</div><div class="b">WIND</div></div></div>
+  <div id="w3" class="clip fill" data-start="6.25" data-duration="2.95" data-track-index="2" style="z-index:3"><div class="t"><div class="a">A COLD LONDON</div><div class="b">NIGHT</div></div></div>
+  <div id="w4" class="clip fill" data-start="9.2" data-duration="4.8" data-track-index="2" style="z-index:3"><div class="t" id="final"><div class="a">A ROOF FOR</div><div class="b">EVERY SKY</div><div id="rule"></div><div class="s">Slate, tile and flat roofs<br />across North West London</div><div id="wa">WhatsApp <b>07754 690740</b></div></div></div>
+  <audio id="voice" src="assets/voice.wav" data-start="0" data-duration="14" data-track-index="10" data-volume="1"></audio>
+  <audio id="music" src="assets/music.wav" data-start="0" data-duration="14" data-track-index="11" data-volume="0.5"></audio>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+tl.fromTo("#shade",{opacity:1},{opacity:.62,duration:3,ease:"none"},6.8);
+tl.fromTo("#mark",{opacity:0,y:14},{opacity:1,y:0,duration:1,ease:"power2.out"},.1);
+function word(id,a,z,first){
+  tl.fromTo(`${id} .a`,{opacity:0,scaleX:1.14},{opacity:1,scaleX:1,duration:1.3,ease:"power3.out"},a);
+  tl.fromTo(`${id} .b`,{opacity:0,y:34,filter:"blur(10px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.95,ease:"power3.out"},a+.1);
+  if(z)tl.to(`${id} .t`,{opacity:0,y:-18,duration:.4,ease:"power2.in"},z-.42)}
+word("#w1",0,3.3,1);word("#w2",3.35,6.25);word("#w3",6.3,9.2);word("#w4",9.25,0);
+tl.fromTo("#rule",{scaleX:0},{scaleX:1,duration:.8,ease:"power3.inOut"},9.9);
+tl.fromTo("#w4 .s",{opacity:0,y:18},{opacity:1,y:0,duration:.8,ease:"power2.out"},10.3);
+tl.fromTo("#wa",{opacity:0,y:18},{opacity:1,y:0,duration:.8,ease:"power2.out"},11.2);
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;tl.seek(0);
+</script>
+</body>
+</html>
