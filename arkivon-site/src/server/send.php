@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 const FORM_TO   = '%%FORM_TO%%';
+const FORM_COPY = '%%FORM_COPY%%';
 const FORM_FROM = '%%FORM_FROM%%';
 const BRAND     = '%%BRAND%%';
 const DOMAIN    = '%%DOMAIN%%';
@@ -72,9 +73,14 @@ $headers = [
     'Content-Type' => 'text/plain; charset=UTF-8',
     'Content-Transfer-Encoding' => '8bit',
 ];
-$subject = mb_encode_mimeheader("Enquiry: $service, $postcode", 'UTF-8');
+$subject = mb_encode_mimeheader("Enquiry: $service, $postcode, $name", 'UTF-8');
 
-if (!@mail(FORM_TO, $subject, $body, $headers, '-f' . FORM_FROM)) {
+// Two separate emails, so a problem with one inbox does not lose the enquiry.
+$sentTo = 0;
+foreach (array_filter([FORM_TO, FORM_COPY]) as $to) {
+    if (@mail($to, $subject, $body, $headers, '-f' . FORM_FROM)) { $sentTo++; }
+}
+if ($sentTo === 0) {
     go('/contact/?problem=send#quote');
 }
 @file_put_contents($log, implode("\n", [...$sent, $now]), LOCK_EX);

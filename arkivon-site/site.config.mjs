@@ -60,6 +60,10 @@ export default {
   // own domain, or the emails can go to spam.
   formFrom: 'info@eaglebuildgroup.co.uk',
 
+  // Every enquiry also leaves a copy here, in case the main inbox blocks or loses one.
+  // Leave it empty to keep no copy.
+  formCopy: 'info@eaglebuildgroup.co.uk',
+
   // Guide prices in the 3D house and on the service pages. The numbers are in
   // src/data/prices.mjs. Set to false to hide every price.
   showPrices: true,

@@ -60,7 +60,7 @@ const serverFiles = {
       const out = fileURLToPath(dir);
       let form = await readFile(new URL('./src/server/send.php', import.meta.url), 'utf8');
       const list = [...services.map((s) => s.name), 'Not sure yet'].map((n) => `'${php(n)}'`).join(', ');
-      form = form.replace('%%FORM_TO%%', () => php(formTo)).replace('%%FORM_FROM%%', () => php(site.formFrom))
+      form = form.replace('%%FORM_TO%%', () => php(formTo)).replace('%%FORM_COPY%%', () => php(site.formCopy === formTo ? '' : site.formCopy)).replace('%%FORM_FROM%%', () => php(site.formFrom))
         .replace('%%BRAND%%', () => php(site.brand)).replace('%%DOMAIN%%', () => php(site.domain)).replace('%%SERVICES%%', () => list);
       await writeFile(out + 'send.php', form);
       await writeFile(out + '.htaccess', htaccess);
