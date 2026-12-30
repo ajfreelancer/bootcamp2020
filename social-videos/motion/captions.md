@@ -1,4 +1,4 @@
-# Captions (not posted yet, waiting for Omar's yes)
+# Captions (trial videos only: Omar said on 30 Dec 2026 not to publish them)
 
 ## behind-your-walls.mp4
 
