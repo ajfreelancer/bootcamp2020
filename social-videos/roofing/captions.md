@@ -18,7 +18,7 @@ One slipped slate can soak your whole loft. 🌧️
 
 After every storm, stand on the pavement, take a photo of your roof and zoom in. Look for a gap, or a slate out of line.
 
-Never climb up to check. Save this for the next storm.
+Never climb up to check. Save this for the next storm, and send it to someone with an old roof.
 
 Follow @arkivongroupltd for one roof tip a day.
 
@@ -31,6 +31,8 @@ It needs a gentle slope so the rain runs off. If a puddle is still there two day
 
 Planning an extension? Ask your builder: which way does the water run?
 
+Send this to someone who is planning one.
+
 Follow @arkivongroupltd for one roof tip a day.
 
 #flatroof #houseextension #londonextension #homeownertips #nwlondon
@@ -40,7 +42,7 @@ Damp wall? Look up. 🍂
 
 A gutter full of leaves pours rain down your bricks. Next time it rains, go outside and look. If water spills over the front, have it cleared.
 
-When were yours last cleared? Tell us below.
+When were yours last cleared? Tell us below, or send this to a neighbour with full gutters.
 
 Follow @arkivongroupltd for one roof tip a day.
 
@@ -51,7 +53,7 @@ Never let anyone jet wash your roof.
 
 It looks clean, but it strips the surface off old tiles and can push water into your loft. Have the moss scraped off gently, by hand.
 
-Save this before you book anyone.
+Save this before you book anyone, and send it to a neighbour with a mossy roof.
 
 Follow @arkivongroupltd for one roof tip a day.
 

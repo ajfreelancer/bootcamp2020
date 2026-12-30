@@ -1,4 +1,4 @@
-"""Arkivon voiced reels. usage: make.py <index|all> <photos> <models> <font> <outdir> [--still]"""
+"""Arkivon voiced reels. usage: [VOICE=dir] make.py <index|all> <photos> <models> <font> <outdir> [--still]"""
 import sys,json,os,subprocess,re
 import numpy as np,cv2,soundfile as sf
 from PIL import Image,ImageDraw,ImageFont
@@ -69,11 +69,16 @@ def capl(ws,hi):
         for k,w in l:text(d,(x,1350+r*94),w,f,GOLD if k==hi else (255,255,255),'lm');x+=d.textlength(w,font=f)+sp
     return arr(im)
 def build(v,seed):
-    from kokoro_onnx import Kokoro
-    k=Kokoro(MD+'/kokoro-v1.0.onnx',MD+'/voices-v1.0.bin')
+    vd=os.environ.get('VOICE')
+    if vd:
+        # natural narration made by cinematic/voice.py: <VOICE>/v_<id>.wav and .json
+        vw,_=sf.read(f"{vd}/v_{v['id']}.wav");vs=json.load(open(f"{vd}/v_{v['id']}.json"))['seg'];say=lambda j,l:vw[int(vs[j][0]*SR):int(vs[j][1]*SR)]
+    else:
+        from kokoro_onnx import Kokoro
+        k=Kokoro(MD+'/kokoro-v1.0.onnx',MD+'/voices-v1.0.bin');say=lambda j,l:trim(k.create(l,voice='bm_george',speed=1.02,lang='en-gb')[0])
     segs=[(s[1]) for s in v['scenes']]+[v['cta']];au=[];caps=[];cuts=[0];pos=int(.25*SR);au.append(np.zeros(pos))
     for j,l in enumerate(segs):
-        a=trim(k.create(l,voice='bm_george',speed=1.02,lang='en-gb')[0]);dur=len(a)/SR;t0=pos/SR
+        a=say(j,l);dur=len(a)/SR;t0=pos/SR
         ws=l.split();wt=[len(re.sub(r'\W','',w))+1.5+(3.5 if w[-1] in '.?!' else 2 if w[-1]==',' else 0) for w in ws];wt[-1]-=3 if ws[-1][-1] in '.?!' else 0
         e=np.cumsum([0]+wt)/sum(wt)*(dur-.08)+t0;q=0
         for c in chunks(l):
