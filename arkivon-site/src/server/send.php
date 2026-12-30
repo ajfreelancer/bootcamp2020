@@ -60,8 +60,7 @@ $now = time();
 $sent = array_filter(array_map('intval', @file($log, FILE_IGNORE_NEW_LINES) ?: []), fn ($t) => $t > $now - 3600);
 if (count($sent) >= 5) { go('/contact/?problem=many#quote'); }
 
-$body = "New enquiry from " . DOMAIN . "\n\n"
-      . "Name: $name\n"
+$body = "Name: $name\n"
       . "Email: $email\n"
       . "Phone or WhatsApp: " . ($phone !== '' ? $phone : 'not given') . "\n"
       . "Postcode: $postcode\n"

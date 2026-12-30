@@ -57,9 +57,9 @@ export default {
   useTestBusiness,
   ...(useTestBusiness ? testBusiness : realBusiness),
 
-  // The address the contact form sends from. It must be on the site's own domain,
-  // or the emails can go to spam.
-  formFrom: 'website@eaglebuildgroup.co.uk',
+  // The address the contact form sends from. It must be a real mailbox on the site's
+  // own domain, or the emails can go to spam.
+  formFrom: 'info@eaglebuildgroup.co.uk',
 
   // The pictures are computer-made. Set to false once they are real job photos.
   illustrations: true,
