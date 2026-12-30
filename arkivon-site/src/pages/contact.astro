@@ -3,25 +3,15 @@ import Base from '../layouts/Base.astro';
 import site from '../../site.config.mjs';
 import services from '../data/services.mjs';
 ---
-<Base title="Get a Quote from a Carpenter in Brent & NW London" description="Send your 3D design or photos and your postcode by WhatsApp, email or the form. We reply within one working day and visit for free in Brent, Harrow, Ealing, Barnet and Camden." noStickyBar>
+<Base title="Send a Carpentry Enquiry in Brent & NW London" description="Send your 3D design or room details with the enquiry form, or email photos. Reply within one working day and free visits in Brent, Harrow, Ealing, Barnet and Camden." noStickyBar>
   <section class="dark"><div class="wrap pagehead">
     <p class="crumbs"><a href="/">Home</a> / Contact</p>
-    <h1>Get a quote</h1>
-    <p class="lead">Tell us what you want to make or change. We reply within one working day.</p>
+    <h1>Send an enquiry</h1>
+    <p class="lead">Tell us what you want to make or change. We reply by email within one working day.</p>
   </div></section>
-  <section class="band"><div class="wrap two">
-    <div>
-      <h2>Send photos</h2>
-      <p>WhatsApp is the quickest way. Three or four photos of the room and your postcode are enough to start.</p>
-      <ul class="contact-list">
-        <li><b>WhatsApp</b><a href={`https://wa.me/${site.whatsapp}`}>{site.whatsappShown}</a></li>
-        <li><b>Email</b><a href={`mailto:${site.email}`}>{site.email}</a></li>
-        <li><b>Address</b>{site.address.street}, {site.address.town} {site.address.postcode}</li>
-      </ul>
-      <form class="code" action="/" method="get"><label>Have a design code? <input name="design" required maxlength="120" autocomplete="off"></label><button class="btn line" type="submit">Open the design</button></form>
-    </div>
+  <section class="band"><div class="wrap two wide-first">
     <div id="quote" style="scroll-margin-top:90px">
-      <h2>Or use the form</h2>
+      <h2>Enquiry form</h2>
       <div class="alert" id="problem" role="alert" hidden></div>
       <div class="design" id="design" data-prices={site.showPrices ? 'yes' : 'no'} hidden><p><b>Your design from the 3D house is added below.</b> You can add notes to it.</p><a href="/">Open it again</a></div>
       <form action="/send.php" method="post">
@@ -30,10 +20,7 @@ import services from '../data/services.mjs';
           <label>Name<input name="name" required maxlength="100" autocomplete="name"></label>
           <label>Postcode<input name="postcode" required maxlength="10" autocomplete="postal-code"></label>
         </div>
-        <div class="row">
-          <label>Email<input type="email" name="email" required maxlength="200" autocomplete="email"></label>
-          <label><span>WhatsApp <small>(optional)</small></span><input type="tel" name="phone" maxlength="40" autocomplete="tel"></label>
-        </div>
+        <label>Email<input type="email" name="email" required maxlength="200" autocomplete="email"></label>
         <label>What do you need?
           <select name="service"><option>Not sure yet</option>{services.map((s) => <option>{s.name}</option>)}</select>
         </label>
@@ -42,14 +29,23 @@ import services from '../data/services.mjs';
         <p class="small">We use your details only to answer your enquiry. See our <a href="/privacy/">privacy page</a>.</p>
       </form>
     </div>
+    <div>
+      <h2>Email photos</h2>
+      <p>Three or four photos of the room and your postcode are enough to start.</p>
+      <ul class="contact-list">
+        <li><b>Email</b><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><b>Address</b>{site.address.street}, {site.address.town} {site.address.postcode}</li>
+      </ul>
+      <form class="code" action="/" method="get"><label>Have a design code? <input name="design" required maxlength="120" autocomplete="off"></label><button class="btn line" type="submit">Open the design</button></form>
+    </div>
   </div></section>
   <script is:inline>
     (function () {
       var q = new URLSearchParams(location.search), box = document.getElementById('problem');
       var text = {
         fields: 'Something is missing. Please check your name, email, postcode and message, then send it again.',
-        many: 'You have sent several enquiries in the last hour. Please message us on WhatsApp instead.',
-        send: 'Sorry, the form could not send your message. Please use WhatsApp or email instead.'
+        many: 'You have sent several enquiries in the last hour. Please email us instead.',
+        send: 'Sorry, the form could not send your message. Please email us instead.'
       }[q.get('problem')];
       if (text) { box.textContent = text; box.hidden = false; }
       var select = document.querySelector('select[name=service]'), want = q.get('service');

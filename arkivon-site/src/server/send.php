@@ -44,7 +44,6 @@ if (line('website', 200) !== '') { go('/thank-you/'); }
 
 $name     = line('name', 100);
 $email    = line('email', 200);
-$phone    = line('phone', 40);
 $postcode = strtoupper(line('postcode', 10));
 $service  = line('service', 60);
 $message  = field('message', 4000);
@@ -62,7 +61,6 @@ if (count($sent) >= 5) { go('/contact/?problem=many#quote'); }
 
 $body = "Name: $name\n"
       . "Email: $email\n"
-      . "Phone or WhatsApp: " . ($phone !== '' ? $phone : 'not given') . "\n"
       . "Postcode: $postcode\n"
       . "Service: $service\n\n"
       . $message . "\n";

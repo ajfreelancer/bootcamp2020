@@ -1,8 +1,15 @@
 import { defineConfig } from 'astro/config';
 import { readFile, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import site from './site.config.mjs';
 import services from './src/data/services.mjs';
+
+// The inbox for enquiries is private, so it comes from .env and is only written into send.php.
+const env = fileURLToPath(new URL('./.env', import.meta.url));
+if (existsSync(env)) process.loadEnvFile(env);
+const formTo = process.env.FORM_TO || site.formTo;
+if (!process.env.FORM_TO) console.warn(`FORM_TO is not set in .env. Enquiries will go to ${site.formTo}.`);
 
 const php = (s) => String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
@@ -53,7 +60,7 @@ const serverFiles = {
       const out = fileURLToPath(dir);
       let form = await readFile(new URL('./src/server/send.php', import.meta.url), 'utf8');
       const list = [...services.map((s) => s.name), 'Not sure yet'].map((n) => `'${php(n)}'`).join(', ');
-      form = form.replace('%%FORM_TO%%', () => php(site.formTo)).replace('%%FORM_FROM%%', () => php(site.formFrom))
+      form = form.replace('%%FORM_TO%%', () => php(formTo)).replace('%%FORM_FROM%%', () => php(site.formFrom))
         .replace('%%BRAND%%', () => php(site.brand)).replace('%%DOMAIN%%', () => php(site.domain)).replace('%%SERVICES%%', () => list);
       await writeFile(out + 'send.php', form);
       await writeFile(out + '.htaccess', htaccess);

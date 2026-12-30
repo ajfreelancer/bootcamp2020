@@ -10,7 +10,6 @@ const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site).href;
 const fullTitle = `${title} | ${site.titleName}`;
 const og = await getImage({ src: hero, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
-const wa = `https://wa.me/${site.whatsapp}`;
 const nav = [['/services/', 'Services'], ['/areas/', 'Areas'], ['/about/', 'How we work'], ['/contact/', 'Contact']];
 const business = {
   '@type': 'HomeAndConstructionBusiness', '@id': `https://${site.domain}/#business`, name: site.brand, legalName: site.legalName,
@@ -18,7 +17,7 @@ const business = {
   image: new URL(og.src, Astro.site).href,
   // Made-up contact details are kept out of the data that search engines read.
   ...(!site.useTestBusiness && {
-    email: site.email, telephone: `+${site.whatsapp}`,
+    email: site.email,
     address: { '@type': 'PostalAddress', streetAddress: site.address.street, addressLocality: site.address.town, postalCode: site.address.postcode, addressCountry: 'GB' },
   }),
   areaServed: areas.map((a) => ({ '@type': 'AdministrativeArea', name: `London Borough of ${a.name}` })),
@@ -49,17 +48,17 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [busines
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-{site.useTestBusiness && <p class="test-note">Test website. The business name, address and phone number are made up. Please don’t send a real enquiry.</p>}
+{site.useTestBusiness && <p class="test-note">Test website. The business name and address are made up. Please don’t send a real enquiry.</p>}
 <header class="top"><div class="wrap">
   <a class:list={['mark', site.mark.join(' ').length > 18 && 'long']} href="/">{site.mark[0]} <span>{site.mark[1]}</span></a>
   <nav class="nav" aria-label="Main">
     {nav.map(([h, t]) => <a href={h} aria-current={path.startsWith(h) ? 'page' : undefined}>{t}</a>)}
-    <a class="btn" href="/contact/#quote">Get a quote</a>
+    <a class="btn" href="/contact/#quote">Send an enquiry</a>
   </nav>
   <details class="menu"><summary>Menu</summary>
     <nav class="nav" aria-label="Mobile">
       {nav.map(([h, t]) => <a href={h} aria-current={path.startsWith(h) ? 'page' : undefined}>{t}</a>)}
-      <a class="btn" href="/contact/#quote">Get a quote</a>
+      <a class="btn" href="/contact/#quote">Send an enquiry</a>
     </nav>
   </details>
 </div></header>
@@ -70,7 +69,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [busines
       <h2>{site.brand}</h2>
       <p>Carpenters and joiners working across North West London.</p>
       <p>{site.address.street}<br>{site.address.town} {site.address.postcode}</p>
-      <p><a href={`mailto:${site.email}`}>{site.email}</a><br><a href={wa}>WhatsApp {site.whatsappShown}</a></p>
+      <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
       {site.instagram && <p><a href={`https://www.instagram.com/${site.instagram}/`}>Instagram</a> &nbsp; <a href={`https://www.facebook.com/${site.instagram}`}>Facebook</a></p>}
     </div>
     <div><h2>Services</h2><ul>{services.map((s) => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}</ul></div>
@@ -81,6 +80,6 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [busines
     <p>© {new Date().getFullYear()} {site.legalName}.{site.companyNumber && ` Registered in England and Wales, company number ${site.companyNumber}.`}{site.registeredOffice && ` Registered office: ${site.registeredOffice}.`}{site.vatNumber && ` VAT number ${site.vatNumber}.`}</p>
   </div>
 </div></footer>
-{!noStickyBar && <div class="bar"><a href={wa}>WhatsApp</a><a href="/contact/#quote">Get a quote</a></div>}
+{!noStickyBar && <div class="bar"><a href={`mailto:${site.email}`}>Email</a><a href="/contact/#quote">Send an enquiry</a></div>}
 </body>
 </html>

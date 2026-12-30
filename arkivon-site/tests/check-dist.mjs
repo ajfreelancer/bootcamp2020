@@ -23,6 +23,7 @@ for (const [name, h] of html) {
   if (site.useTestBusiness && /arkivon|omar\b|alosh|willesden, nw10|136 high|690740/i.test(h)) bad('shows real business details in test mode');
   if (site.useTestBusiness !== h.includes('class="test-note"')) bad('test line is wrong');
   if (/href="tel:/.test(h)) bad('has a call link');
+  if (/whatsapp|wa\.me/i.test(h)) bad('still mentions WhatsApp');
   if (/%%|undefined|\[object|\bTODO\b|lorem/i.test(h.replace(/<style[\s\S]*?<\/style>/g, ''))) bad('leftover placeholder');
   for (const m of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { try { JSON.parse(m[1]); } catch { bad('broken JSON-LD'); } }
   const refs = [...h.matchAll(/(?:href|src|action)="(\/[^"]*)"/g)].map((m) => m[1]);
@@ -41,6 +42,10 @@ if (/^Disallow:\s*\S/m.test(robotsTxt)) errors.push('robots.txt blocks pages');
 if (site.noindex && await exists(`${dist}sitemap.xml`)) errors.push('sitemap made in test mode');
 const php = await readFile(`${dist}send.php`, 'utf8');
 if (/%%/.test(php)) errors.push('send.php has unfilled settings');
+// The enquiry inbox may appear in send.php only, because visitors can read every other file.
+const inbox = php.match(/FORM_TO\s*=\s*'([^']+)'/)?.[1] || '';
+if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inbox)) errors.push('send.php has no inbox for enquiries');
+if (inbox !== site.email) for (const f of files) if (/\.(html|js|css|xml|txt|svg)$/.test(f) && (await readFile(f, 'utf8')).toLowerCase().includes(inbox.toLowerCase())) errors.push(`${f.slice(dist.length)} shows the private inbox`);
 if (site.useTestBusiness && /arkivon/i.test(php)) errors.push('send.php still uses the real business');
 if (!(await exists(`${dist}.htaccess`))) errors.push('.htaccess is missing');
 const size = (await Promise.all(files.map((f) => stat(f)))).reduce((a, s) => a + s.size, 0);

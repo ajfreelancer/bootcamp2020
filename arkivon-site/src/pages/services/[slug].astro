@@ -24,7 +24,7 @@ const schema = [
       <h1 style="font-size:clamp(2rem,4.4vw,3rem)">{s.name} in <span class="keep">North West London</span></h1>
       <p class="lead" style="color:#d8c9b3">{s.intro}</p>
       <p class="from">{site.showPrices ? <>Guide price {range(PRICES[s.price])}{s.per && ` ${s.per}`}<span>{s.priceNote} Materials, fitting and any VAT are included. You get a fixed price after a free visit.</span></> : 'Priced after a free visit'}</p>
-      <div class="btns"><a class="btn" href={`/contact/?service=${encodeURIComponent(s.name)}#quote`}>Get a quote</a><a class="btn line" href={`/?room=${s.room}`}>Try it in 3D</a></div>
+      <div class="btns"><a class="btn" href={`/contact/?service=${encodeURIComponent(s.name)}#quote`}>Send an enquiry</a><a class="btn line" href={`/?room=${s.room}`}>Try it in 3D</a></div>
     </div>
     <div class="hero-pic"><Pic name={s.image} alt={s.alt} sizes="(max-width: 860px) 100vw, 55vw" eager /></div>
   </div></section>

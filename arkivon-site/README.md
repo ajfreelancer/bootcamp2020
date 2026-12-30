@@ -3,6 +3,7 @@
 Static site made with Astro. One contact form in PHP, no database, no cookies.
 
 - **Change the name, domain, contact details or test mode:** `site.config.mjs`
+- **Change where enquiries go:** put `FORM_TO=name@example.com` in a file called `.env` next to `package.json`, then build again. This file is private and never goes to GitHub.
 - **Switch between the made-up test business and the real one:** `useTestBusiness` in `site.config.mjs`
 - **Change the services and questions:** `src/data/services.mjs`
 - **Change what visitors can choose in the 3D house (colours, sizes, walls):** `src/house/options.js`. Codes in old emails stop working if you change the order or the number of options, so add new ones at the end.

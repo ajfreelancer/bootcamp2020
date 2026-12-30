@@ -14,8 +14,6 @@ const realBusiness = {
   ownerFull: 'Managing Director Omar Alosh',
   base: 'Willesden', // leave empty to say nothing about where the office is
   email: 'info@arkivongroup.co.uk',
-  whatsapp: '447754690740', // digits only, with 44
-  whatsappShown: '07754 690740',
   instagram: 'arkivongroupltd',
   address: { street: '136 High Rd', town: 'London', postcode: 'NW10 2PJ' },
   formTo: 'info@arkivongroup.co.uk',
@@ -27,7 +25,7 @@ const realBusiness = {
 };
 
 // Nothing here is real, except the email inbox on the test domain. NW99 is not a real
-// postcode area, and 07700 900000 to 900999 are numbers Ofcom keeps free for made-up use.
+// postcode area.
 const testBusiness = {
   brand: 'Daraa London Carpenter Expert',
   titleName: 'Daraa London',
@@ -37,8 +35,6 @@ const testBusiness = {
   ownerFull: 'The owner',
   base: '',
   email: 'info@eaglebuildgroup.co.uk',
-  whatsapp: '447700900123',
-  whatsappShown: '07700 900123',
   instagram: '',
   address: { street: '12 Sample Street', town: 'London', postcode: 'NW99 9ZZ' },
   formTo: 'info@eaglebuildgroup.co.uk',
@@ -56,6 +52,9 @@ export default {
 
   useTestBusiness,
   ...(useTestBusiness ? testBusiness : realBusiness),
+
+  // Enquiries go to FORM_TO in the .env file, which stays out of GitHub. If that file is
+  // missing, they go to formTo above.
 
   // The address the contact form sends from. It must be a real mailbox on the site's
   // own domain, or the emails can go to spam.
