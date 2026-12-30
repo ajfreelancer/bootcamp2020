@@ -2,7 +2,7 @@
 export default [
   {
     slug: 'house-extensions', name: 'House extensions', image: 'extension',
-    alt: 'Illustration of an extension with a rooflight, a brick side wall and black-framed garden doors',
+    alt: 'Illustration of a dining room extension with a rooflight, brick side walls and black-framed garden doors',
     title: 'House Extensions in Brent & North West London',
     description: 'Rear, side return and two-storey extensions in Brent, Harrow, Ealing, Barnet and Camden. One team from the foundations to the paint. Free visit and a fixed written price.',
     short: 'Rear, side return and two-storey extensions, from foundations to paint.',
@@ -23,7 +23,7 @@ export default [
   },
   {
     slug: 'loft-conversions', name: 'Loft conversions', image: 'loft',
-    alt: 'Illustration of a loft bedroom with a rooflight in each slope and an oak floor',
+    alt: 'Illustration of a loft bedroom with two roof windows and low cupboards built into the eaves',
     title: 'Loft Conversions in Brent & North West London',
     description: 'Rooflight, dormer and hip-to-gable loft conversions in Brent, Harrow, Ealing, Barnet and Camden. Structure, stairs, en-suite and finish by one team.',
     short: 'Rooflight, dormer and hip-to-gable lofts, with stairs and en-suite.',
@@ -44,7 +44,7 @@ export default [
   },
   {
     slug: 'kitchens', name: 'Kitchens', image: 'kitchen',
-    alt: 'Illustration of a green shaker kitchen with a pale worktop and a sash window over the sink',
+    alt: 'Illustration of a green shaker kitchen with a pale worktop, brass tap and sash window',
     title: 'Kitchen Fitting & Renovation in North West London',
     description: 'Kitchen renovation in Brent, Harrow, Ealing, Barnet and Camden. Strip-out, walls, electrics, plumbing, units, worktops and tiling by one team.',
     short: 'Strip-out, electrics, plumbing, units, worktops and tiling.',
@@ -65,7 +65,7 @@ export default [
   },
   {
     slug: 'bathrooms', name: 'Bathrooms', image: 'bathroom',
-    alt: 'Illustration of a bathroom with a glass shower, stone-effect tiles and a wall-hung basin',
+    alt: 'Illustration of a small bathroom with a shower over the bath, a glass screen and pale wall tiles',
     title: 'Bathroom Renovation in Brent & North West London',
     description: 'Bathrooms, en-suites and wet rooms in Brent, Harrow, Ealing, Barnet and Camden. Our own plumber, electrician and tiler. Fixed written price after a free visit.',
     short: 'Bathrooms, en-suites and wet rooms, with proper waterproofing.',
@@ -86,7 +86,7 @@ export default [
   },
   {
     slug: 'refurbishments', name: 'Full refurbishments', image: 'refurbishment',
-    alt: 'Illustration of a refurbished living room with a parquet floor, fireplace and sash windows',
+    alt: 'Illustration of a refurbished living room with a bay window, fireplace and oak herringbone floor',
     title: 'House & Flat Refurbishment in North West London',
     description: 'Full house and flat refurbishment for homeowners and landlords in Brent, Harrow, Ealing, Barnet and Camden. Every trade under one manager, one itemised price.',
     short: 'Whole houses and flats, with every trade under one manager.',
@@ -107,7 +107,7 @@ export default [
   },
   {
     slug: 'roofing', name: 'Roofing', image: 'roofing',
-    alt: 'Illustration of a slate roof with a brick chimney and lead flashing',
+    alt: 'Illustration of a slate roof with a roof window, red ridge tiles and a brick chimney',
     title: 'Roofing & EPDM Flat Roofs in Brent & NW London',
     description: 'Slate and tile roofs, EPDM rubber flat roofs, leadwork and repairs in Brent, Harrow, Ealing, Barnet and Camden. Photos of the problem before you pay for the fix.',
     short: 'Slate, tile and EPDM flat roofs, leadwork and leak repairs.',
@@ -128,7 +128,7 @@ export default [
   },
   {
     slug: 'groundwork', name: 'Groundwork', image: 'groundwork',
-    alt: 'Illustration of a new concrete base with timber edging in a narrow back garden',
+    alt: 'Illustration of a new concrete base with timber edging against the back wall of a brick house',
     title: 'Groundwork, Drainage & Foundations in NW London',
     description: 'Foundations, drainage, slabs, patios and driveways in Brent, Harrow, Ealing, Barnet and Camden. Priced with soil removal and access worked out first.',
     short: 'Foundations, drains, slabs, patios and driveways.',
@@ -149,7 +149,7 @@ export default [
   },
   {
     slug: 'decorating', name: 'Decorating', image: 'decorating',
-    alt: 'Illustration of a freshly painted room with green wall panelling and white woodwork',
+    alt: 'Illustration of a freshly painted room with blue-green wall panelling and white woodwork',
     title: 'Painters & Decorators in Brent & North West London',
     description: 'Interior and exterior painting, wallpaper and panelling in Brent, Harrow, Ealing, Barnet and Camden. Walls filled and sanded before any paint goes on.',
     short: 'Interior and exterior painting, wallpaper and panelling.',
@@ -170,7 +170,7 @@ export default [
   },
   {
     slug: 'commercial-fit-out', name: 'Commercial fit-out', image: 'commercial',
-    alt: 'Illustration of an office with black-framed glass meeting rooms',
+    alt: 'Illustration of an office with black-framed glass meeting rooms and a small kitchen area',
     title: 'Office & Shop Fit-Out in North West London',
     description: 'Office, shop and café fit-out in Brent, Harrow, Ealing, Barnet and Camden. Partitions, ceilings, electrics and flooring, planned around your trading hours.',
     short: 'Offices, shops and cafés: partitions, ceilings, power and floors.',
