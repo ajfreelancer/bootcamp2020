@@ -46,7 +46,8 @@ const testBusiness = {
 export default {
   // TEST MODE. true = every page tells Google not to list it (noindex).
   // Set to false only when Omar says the site can go live on Google.
-  noindex: true,
+  // Turned off on 30 December 2026 at the owner's request. The test line at the top of every page stays while the business is made up.
+  noindex: false,
 
   domain: 'eaglebuildgroup.co.uk',
 

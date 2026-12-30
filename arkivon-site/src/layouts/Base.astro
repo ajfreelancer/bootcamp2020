@@ -5,8 +5,9 @@ import site from '../../site.config.mjs';
 import services from '../data/services.mjs';
 import areas from '../data/areas.mjs';
 import west from '../data/west.mjs';
+// hide: never list this page (the thank-you and error pages).
 // image: the share picture, by name. trail: the steps after Home, as [name, path], for the breadcrumb data.
-const { title, description, schema = [], noStickyBar = false, image = 'house-wide', trail = [] } = Astro.props;
+const { title, description, schema = [], noStickyBar = false, image = 'house-wide', trail = [], hide = false } = Astro.props;
 const pictures = import.meta.glob('../images/*.webp', { eager: true });
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site).href;
@@ -14,10 +15,11 @@ const fullTitle = `${title} | ${site.titleName}`;
 const og = await getImage({ src: pictures[`../images/${image}.webp`].default, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 const nav = [['/services/', 'Services'], ['/west-london/', 'West London'], ['/areas/', 'Areas'], ['/about/', 'How we work'], ['/contact/', 'Contact']];
 const business = {
-  '@type': 'HomeAndConstructionBusiness', '@id': `https://${site.domain}/#business`, name: site.brand, legalName: site.legalName,
+  '@type': site.useTestBusiness ? 'Organization' : 'HomeAndConstructionBusiness', '@id': `https://${site.domain}/#business`, name: site.brand, legalName: site.legalName,
   url: `https://${site.domain}/`,
   image: new URL(og.src, Astro.site).href,
-  // Made-up contact details are kept out of the data that search engines read.
+  // Search engines are told plainly that a made-up business is made up, and get none of its contact details.
+  ...(site.useTestBusiness && { description: 'A made-up business on a test website.' }),
   ...(!site.useTestBusiness && {
     email: site.email,
     address: { '@type': 'PostalAddress', streetAddress: site.address.street, addressLocality: site.address.town, postalCode: site.address.postcode, addressCountry: 'GB' },
@@ -36,7 +38,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [busines
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{fullTitle}</title>
 <meta name="description" content={description}>
-{site.noindex && <meta name="robots" content="noindex">}
+{(site.noindex || hide) && <meta name="robots" content="noindex">}
 <link rel="canonical" href={canonical}>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#1c130d">

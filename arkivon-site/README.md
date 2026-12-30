@@ -20,4 +20,4 @@ npm run build
 npm test
 ```
 
-The finished site is in `dist/`. While `noindex` is `true`, every page tells Google not to list it. `robots.txt` stays open so Google can read that.
+The finished site is in `dist/`. `noindex` in `site.config.mjs` is `false`, so Google may list the pages and `sitemap.xml` is made. Set it to `true` to hide the whole site again. `robots.txt` stays open so Google can read that.

@@ -10,7 +10,8 @@ const exists = async (p) => stat(p).then((s) => s.isFile(), () => false);
 for (const [name, h] of html) {
   const bad = (m) => errors.push(`${name}: ${m}`);
   const robots = /<meta name="robots" content="noindex">/.test(h);
-  if (robots !== site.noindex) bad(`noindex is ${robots}, setting is ${site.noindex}`);
+  const hidden = site.noindex || /^(404|thank-you\/index)\.html$/.test(name);
+  if (robots !== hidden) bad(`noindex is ${robots}, it should be ${hidden}`);
   const title = h.match(/<title>(.*?)<\/title>/)?.[1], desc = h.match(/<meta name="description" content="(.*?)"/)?.[1];
   if (!title) bad('no title'); if (!desc) bad('no description');
   if (titles.has(title)) bad(`same title as ${titles.get(title)}`); titles.set(title, name);
@@ -49,10 +50,16 @@ for (const [name, h] of html) {
   if (![...html].some(([n, o]) => n !== name && o.match(/<main[\s\S]*<\/main>/)?.[0].includes(`href="${path}`)) && name !== 'privacy/index.html') errors.push(`${name}: no page links to it in its text`);
   if (!h.includes('"BreadcrumbList"')) errors.push(`${name}: no breadcrumb data`);
 }
-if (site.useTestBusiness && !site.noindex) errors.push('a made-up business must not be shown to Google');
+if (site.useTestBusiness && [...html.values()].some((h) => h.includes('HomeAndConstructionBusiness'))) errors.push('a made-up business is described to Google as a real one');
 const robotsTxt = await readFile(`${dist}robots.txt`, 'utf8');
-if (/^Disallow:\s*\S/m.test(robotsTxt)) errors.push('robots.txt blocks pages');
-if (site.noindex && await exists(`${dist}sitemap.xml`)) errors.push('sitemap made in test mode');
+if (/^Disallow:[ \t]*\S/m.test(robotsTxt)) errors.push('robots.txt blocks pages');
+if (site.noindex) { if (await exists(`${dist}sitemap.xml`)) errors.push('sitemap made in test mode'); } else {
+  const listed = [...(await readFile(`${dist}sitemap.xml`, 'utf8')).matchAll(/<loc>https:\/\/([^/]+)\/(.*?)<\/loc>/g)].map(([, d, p]) => { if (d !== site.domain) errors.push(`sitemap has the wrong domain ${d}`); return `${p}index.html`; });
+  for (const [name, h] of html) if (listed.includes(name) === h.includes('content="noindex"')) errors.push(`${name}: sitemap and noindex do not agree`);
+  if (!robotsTxt.includes(`Sitemap: https://${site.domain}/sitemap.xml`)) errors.push('robots.txt does not name the sitemap');
+  if (/X-Robots-Tag/.test(await readFile(`${dist}.htaccess`, 'utf8'))) errors.push('.htaccess still hides the site');
+  console.log(`${listed.length} pages in the sitemap`);
+}
 const php = await readFile(`${dist}send.php`, 'utf8');
 if (/%%/.test(php)) errors.push('send.php has unfilled settings');
 // The enquiry inbox may appear in send.php only, because visitors can read every other file.
