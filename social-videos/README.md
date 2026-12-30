@@ -28,3 +28,13 @@ Six reels, one roof tip each. `lines.json` holds the words, `roof.json` the shot
 - Every picture must show what the voice is saying at that moment. No filler shots.
 - No "made with AI" text on the video (Omar's choice). Turn on the platform's AI label when posting.
 - "Joins" and a sentence starting with "Moss" were misheard by the speech check, so the scripts say "joints" and "Have the moss scraped off".
+
+## Strong motion (`motion/`)
+
+The camera flies inside real photos, and the rooms break up and rebuild. Two reels: `walls` (behind the walls of a new home) and `stripes` (the Notting Hill shower).
+
+- `prep.py` enlarges the photos and measures depth (`depth_anything_v2_vitb_indoor_dynamic.onnx`, same releases as above). `motion.py` draws in OpenGL without a graphics card: `pip install moderngl scipy`, `apt-get install libegl1 libegl-mesa0 libgl1-mesa-dri`.
+- `reels.py` holds the shots: camera moves, breaks (`explode`, `flip`, `planks`), x-ray circle, flash prints and labels, all tied to words in the voice. `PAIRS` lines up a before photo with its after photo.
+- Preview with `--at 1.2,3.4`. Render with `--part 0/4` to `3/4` together, then `--join 4`.
+- Depth is smoothed on purpose (`SOFT`). Without it, studs and spindles get jagged edges when the camera moves. Raise it if long straight lines bend.
+- Client and developer names on the floor or on boards are cleaned off the photos before use.
