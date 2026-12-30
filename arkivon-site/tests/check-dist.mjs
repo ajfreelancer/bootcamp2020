@@ -36,6 +36,19 @@ for (const [name, h] of html) {
     else if (hash && !new RegExp(`id="${hash}"`).test(html.get(target) || '')) bad(`missing section ${r}`);
   }
 }
+// Search engines treat near-copies as spam, so every area page needs its own text.
+const plain = (h) => h.match(/<main[\s\S]*<\/main>/)[0].replace(/<(script|style|dl)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&#?\w+;/g, ' ').toLowerCase().match(/[a-z0-9]+/g);
+const west = [...html].filter(([n]) => /^west-london\/.+\/index\.html$/.test(n)).map(([n, h]) => { const w = plain(h); return { n, words: w.length, set: new Set(w.map((_, i) => w.slice(i, i + 5).join(' '))) }; });
+let most = 0;
+for (const a of west) { if (a.words < 500) errors.push(`${a.n}: only ${a.words} words`); for (const b of west) if (a.n < b.n) { const same = [...a.set].filter((x) => b.set.has(x)).length / Math.min(a.set.size, b.set.size); most = Math.max(most, same); if (same > 0.35) errors.push(`${a.n} and ${b.n} share ${Math.round(same * 100)}% of their text`); } }
+console.log(`${west.length} West London pages, ${Math.min(...west.map((a) => a.words))} to ${Math.max(...west.map((a) => a.words))} words, at most ${Math.round(most * 100)}% shared text`);
+// Every page needs a link from another page, and every page below Home needs breadcrumb data.
+for (const [name, h] of html) {
+  if (/^(index|404|thank-you\/index)\.html$/.test(name)) continue;
+  const path = `/${name.replace(/index\.html$/, '')}`;
+  if (![...html].some(([n, o]) => n !== name && o.match(/<main[\s\S]*<\/main>/)?.[0].includes(`href="${path}`)) && name !== 'privacy/index.html') errors.push(`${name}: no page links to it in its text`);
+  if (!h.includes('"BreadcrumbList"')) errors.push(`${name}: no breadcrumb data`);
+}
 if (site.useTestBusiness && !site.noindex) errors.push('a made-up business must not be shown to Google');
 const robotsTxt = await readFile(`${dist}robots.txt`, 'utf8');
 if (/^Disallow:\s*\S/m.test(robotsTxt)) errors.push('robots.txt blocks pages');

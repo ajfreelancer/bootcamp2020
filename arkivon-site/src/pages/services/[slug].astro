@@ -4,24 +4,25 @@ import Pic from '../../components/Pic.astro';
 import Cta from '../../components/Cta.astro';
 import site from '../../../site.config.mjs';
 import services from '../../data/services.mjs';
+import west from '../../data/west.mjs';
 import { PRICES, range } from '../../data/prices.mjs';
 export function getStaticPaths() { return services.map((s) => ({ params: { slug: s.slug }, props: { s } })); }
 const { s } = Astro.props;
 const root = `https://${site.domain}`;
 const url = `${root}/services/${s.slug}/`;
 const i = services.indexOf(services.find((x) => x.slug === s.slug));
+const local = west.flatMap((a) => a.focus.filter(([slug]) => slug === s.slug).map(([, t]) => [a, t])).slice(0, 6);
 const others = [1, 2, 3].map((n) => services[(i + n) % services.length]);
 const schema = [
-  { '@type': 'Service', '@id': `${url}#service`, name: s.name, description: s.description, url, serviceType: 'Carpentry', provider: { '@id': `${root}/#business` }, areaServed: ['Brent', 'Harrow', 'Ealing', 'Barnet', 'Camden'] },
-  { '@type': 'BreadcrumbList', itemListElement: [['Home', `${root}/`], ['Services', `${root}/services/`], [s.name, url]].map(([name, item], n) => ({ '@type': 'ListItem', position: n + 1, name, item })) },
+  { '@type': 'Service', '@id': `${url}#service`, name: s.name, description: s.description, url, serviceType: 'Carpentry', provider: { '@id': `${root}/#business` }, areaServed: ['West London', 'North West London'] },
   { '@type': 'FAQPage', mainEntity: s.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ];
 ---
-<Base title={s.title} description={s.description} schema={schema}>
+<Base title={s.title} description={s.description} schema={schema} image={s.image} trail={[['Services', '/services/'], [s.name, `/services/${s.slug}/`]]}>
   <section class="hero"><div class="hero-grid" style="min-height:min(520px,70vh)">
     <div class="hero-text" style="padding-block:2rem 3rem">
       <p class="crumbs" style="padding-top:0;color:#d8c9b3"><a href="/">Home</a> / <a href="/services/">Services</a> / {s.name}</p>
-      <h1 style="font-size:clamp(2rem,4.4vw,3rem)">{s.name} in <span class="keep">North West London</span></h1>
+      <h1 style="font-size:clamp(2rem,4.4vw,3rem)">{s.name} in West and <span class="keep">North West London</span></h1>
       <p class="lead" style="color:#d8c9b3">{s.intro}</p>
       <p class="from">{site.showPrices ? <>Guide price {range(PRICES[s.price])}{s.per && ` ${s.per}`}<span>{s.priceNote} Materials, fitting and any VAT are included. You get a fixed price after a free visit.</span></> : 'Priced after a free visit'}</p>
       <div class="btns"><a class="btn" href={`/contact/?service=${encodeURIComponent(s.name)}#quote`}>Send an enquiry</a><a class="btn line" href={`/?room=${s.room}`}>Try it in 3D</a></div>
@@ -41,6 +42,11 @@ const schema = [
     <div class="faq">{s.faqs.map(([q, a], n) => <details open={n === 0}><summary>{q}</summary><p>{a}</p></details>)}</div>
   </div></section>
   <section class="band paper"><div class="wrap">
+    <h2>{s.name} in West London</h2>
+    <div class="know">{local.map(([a, t]) => <div><h3><a href={`/west-london/${a.slug}/`}>{a.name}</a></h3><p>{t}</p></div>)}</div>
+    <p style="margin-top:1.6rem"><a href="/west-london/">See all ten West London areas</a></p>
+  </div></section>
+  <section class="band"><div class="wrap">
     <h2>Other services</h2>
     <div class="know">{others.map((o) => <div><h3><a href={`/services/${o.slug}/`}>{o.name}</a></h3><p>{o.short}</p></div>)}</div>
   </div></section>

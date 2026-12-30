@@ -5,8 +5,9 @@ import ServiceCards from '../components/ServiceCards.astro';
 import Cta from '../components/Cta.astro';
 import site from '../../site.config.mjs';
 import areas from '../data/areas.mjs';
+import west from '../data/west.mjs';
 ---
-<Base title="Carpenters in Brent & North West London" description="Design your wardrobes, kitchen, stairs and walls in a 3D house, then send us the design. Carpenters covering Brent, Harrow, Ealing, Barnet and Camden.">
+<Base title="Carpenters in West & North West London" description="Design your wardrobes, kitchen, stairs and walls in a 3D house, then send us the design. Carpenters covering Ealing, Chiswick, Hammersmith, Fulham, Brent and more.">
   <House />
 
   <section class="band"><div class="wrap">
@@ -19,7 +20,7 @@ import areas from '../data/areas.mjs';
     <div>
       <h2>From the 3D house to your house</h2>
       <p class="lead">The 3D house helps you decide what you like. Your real walls decide the final sizes, so we measure them before we give you a price.</p>
-      <div class="btns"><a class="btn" href="#house">Go back to the house</a></div>
+      <div class="btns"><a class="btn" href="#house">Go back to the house</a><a class="btn line" href="/about/">How we work</a></div>
     </div>
     <ol class="steps on-dark">
       <li><div><h3>Design it</h3><p>Open a room. Change the colours, the door style, the room size and the walls.{site.showPrices && ' The guide price changes with you.'}</p></div></li>
@@ -32,10 +33,11 @@ import areas from '../data/areas.mjs';
 
   <section class="band paper"><div class="wrap">
     <h2>Where we work</h2>
-    <p class="lead">We {site.base && `are based in ${site.base} and `}cover five North West London boroughs.</p>
-    <div class="know" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
-      {areas.map((a) => <div><h3><a href={`/areas/#${a.id}`}>{a.name}</a></h3><p>{a.codes}</p></div>)}
-    </div>
+    <p class="lead">We {site.base && `are based in ${site.base} and `}work across West and North West London. Each West London page has a designed room and the local points to check.</p>
+    <h3 class="where"><a href="/west-london/">West London</a></h3>
+    <ul class="places">{west.map((a) => <li><a href={`/west-london/${a.slug}/`}>{a.name}</a><span>{a.codes}</span></li>)}</ul>
+    <h3 class="where"><a href="/areas/">North West London</a></h3>
+    <ul class="places">{areas.map((a) => <li><a href={`/areas/#${a.id}`}>{a.name}</a><span>{a.codes}</span></li>)}</ul>
   </div></section>
   <Cta />
 </Base>

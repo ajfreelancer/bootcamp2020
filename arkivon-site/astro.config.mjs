@@ -46,6 +46,7 @@ Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 ${site.noindex ? 'Header always set X-Robots-Tag "noindex"\n' : ''}<FilesMatch "\\.html$">
 Header set Cache-Control "no-cache"
 </FilesMatch>
+AddType image/avif .avif
 <FilesMatch "\\.(webp|avif|jpg|woff2|js|css)$">
 Header set Cache-Control "public, max-age=31536000, immutable"
 </FilesMatch>

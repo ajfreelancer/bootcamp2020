@@ -10,7 +10,8 @@ Static site made with Astro. One contact form in PHP, no database, no cookies.
 - **Change the shape of the house or the furniture:** `src/house/model.js`. Light, camera and buttons: `src/house/main.js`.
 - **Open a design a customer sent:** paste the design code from the email on the contact page.
 - **Change the guide prices:** `src/data/prices.mjs`. To hide every price, set `showPrices: false` in `site.config.mjs`.
-- **Change the areas:** `src/data/areas.mjs`
+- **Change the North West London areas:** `src/data/areas.mjs`
+- **Change or add a West London page:** `src/data/west.mjs`. Each area needs its own text, picture and design. `npm test` stops you if two pages are too alike. Check the council facts once a year.
 - **Change a picture:** replace the file in `src/images/` and keep the same name. When they are all real job photos, update the `alt` text and set `illustrations: false` in `site.config.mjs`.
 
 ```bash

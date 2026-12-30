@@ -78,33 +78,34 @@ function tiles(cols, rows, joint, base, vary, grout, seed, { stagger = 0, speck 
   if (speck) for (let i = 0; i < 9000; i++) { x.fillStyle = r() > 0.5 ? `rgba(0,0,0,${r() * speck})` : `rgba(255,255,255,${r() * speck * 0.7})`; const s = 1 + r() * 4; x.fillRect(r() * S, r() * S, s, s); }
   return [c, b];
 }
-export function makeTextures() {
+// rest() gives the page a moment between two textures.
+export async function makeTextures(rest) {
   const oak = grain('#d6b27e', '#8f6335', 11), walnut = grain('#8a6040', '#38200f', 29);
   const T = {}, set = (k, c, w, h, o) => { T[k] = tex(c, w, h, o); }, two = (k, [c, b], w, h, o) => { set(k, c, w, h, o); set(`${k}B`, b, w, h, { ...o, colour: false }); };
-  set('oak', oak, 0.75, 1.5); set('walnut', walnut, 0.75, 1.5);
-  two('floor.oak', planks(oak, 8, 1, 3), 1.52, 1.9); two('floor.walnut', planks(walnut, 8, 1, 5), 1.52, 1.9);
-  two('floor.herring', herringbone(oak, 5, 7), 0.95, 0.95, { rot: Math.PI / 4 });
-  two('floor.tile', tiles(2, 2, 7, '#d8d1c4', 10, '#a59c8d', 13, { speck: 0.05 }), 1.6, 1.6); two('floor.slate', tiles(2, 2, 7, '#5a5d5f', 16, '#3a3c3d', 17, { speck: 0.09 }), 1.6, 1.6);
-  two('brick.stock', tiles(6, 18, 9, '#ab8c5f', 60, '#b3a890', 19, { stagger: 0.5, speck: 0.16 }), 1.35, 1.35);
-  two('brick.red', tiles(6, 18, 9, '#93503b', 52, '#a99c8a', 23, { stagger: 0.5, speck: 0.16 }), 1.35, 1.35);
-  two('brick.paint', tiles(6, 18, 9, '#ebe8e1', 7, '#dedad1', 31, { stagger: 0.5, speck: 0.03 }), 1.35, 1.35);
-  two('roof', tiles(5, 8, 6, '#4c5157', 30, '#25282c', 37, { stagger: 0.5, speck: 0.1 }), 1.5, 1.6);
-  two('wallTile', tiles(5, 5, 9, '#ffffff', 16, '#e2ddd3', 41), 0.6, 0.6);
-  two('paving', tiles(3, 5, 10, '#a49a8a', 26, '#6f675b', 43, { stagger: 0.5, speck: 0.08 }), 2.1, 2.1);
+  await rest(); set('oak', oak, 0.75, 1.5); await rest(); set('walnut', walnut, 0.75, 1.5);
+  await rest(); two('floor.oak', planks(oak, 8, 1, 3), 1.52, 1.9); await rest(); two('floor.walnut', planks(walnut, 8, 1, 5), 1.52, 1.9);
+  await rest(); two('floor.herring', herringbone(oak, 5, 7), 0.95, 0.95, { rot: Math.PI / 4 });
+  await rest(); two('floor.tile', tiles(2, 2, 7, '#d8d1c4', 10, '#a59c8d', 13, { speck: 0.05 }), 1.6, 1.6); await rest(); two('floor.slate', tiles(2, 2, 7, '#5a5d5f', 16, '#3a3c3d', 17, { speck: 0.09 }), 1.6, 1.6);
+  await rest(); two('brick.stock', tiles(6, 18, 9, '#ab8c5f', 60, '#b3a890', 19, { stagger: 0.5, speck: 0.16 }), 1.35, 1.35);
+  await rest(); two('brick.red', tiles(6, 18, 9, '#93503b', 52, '#a99c8a', 23, { stagger: 0.5, speck: 0.16 }), 1.35, 1.35);
+  await rest(); two('brick.paint', tiles(6, 18, 9, '#ebe8e1', 7, '#dedad1', 31, { stagger: 0.5, speck: 0.03 }), 1.35, 1.35);
+  await rest(); two('roof', tiles(5, 8, 6, '#4c5157', 30, '#25282c', 37, { stagger: 0.5, speck: 0.1 }), 1.5, 1.6);
+  await rest(); two('wallTile', tiles(5, 5, 9, '#ffffff', 16, '#e2ddd3', 41), 0.6, 0.6);
+  await rest(); two('paving', tiles(3, 5, 10, '#a49a8a', 26, '#6f675b', 43, { stagger: 0.5, speck: 0.08 }), 2.1, 2.1);
   const n1 = noise(51, 5, 5), n2 = noise(52, 11, 11), n3 = noise(53, 64, 64), n4 = noise(54, 200, 200);
-  set('marble', pixels(512, 512, (u, v) => {
+  await rest(); set('marble', pixels(512, 512, (u, v) => {
     const w = n1(u * 5, v * 5) * 0.55 + n2(u * 11, v * 11) * 0.2, vein = (k, o) => Math.pow(1 - Math.abs(Math.sin(Math.PI * (k * u + 2 * v + w * 1.5 + o))), 22), t = (vein(1, 0.2) * 62 + vein(3, 0.7) * 26) * (0.25 + n1(u * 5 + 2, v * 5) * 1.1) + n1(u * 5 + 3, v * 5 + 1) * 12;
     return [240 - t, 238 - t, 233 - t * 0.92];
   }), 1.6, 1.6);
-  set('fabric', pixels(256, 256, (u, v) => { const t = 205 + n4(u * 200, v * 200) * 50 + ((Math.floor(u * 128) + Math.floor(v * 128)) % 2) * -14; return [t, t, t]; }), 0.35, 0.35);
-  set('plaster', pixels(256, 256, (u, v) => { const t = 170 + n3(u * 64, v * 64) * 60 + n2(u * 11, v * 11) * 25; return [t, t, t]; }), 1.2, 1.2, { colour: false });
-  set('grass', pixels(512, 512, (u, v) => { const t = n4(u * 200, v * 200) * 46 + n2(u * 11, v * 11) * 26; return [44 + t * 0.7, 62 + t, 32 + t * 0.4]; }), 3, 3);
-  set('road', pixels(256, 256, (u, v) => { const t = 50 + n4(u * 200, v * 200) * 26; return [t, t, t + 3]; }), 2, 2);
+  await rest(); set('fabric', pixels(256, 256, (u, v) => { const t = 205 + n4(u * 200, v * 200) * 50 + ((Math.floor(u * 128) + Math.floor(v * 128)) % 2) * -14; return [t, t, t]; }), 0.35, 0.35);
+  await rest(); set('plaster', pixels(256, 256, (u, v) => { const t = 170 + n3(u * 64, v * 64) * 60 + n2(u * 11, v * 11) * 25; return [t, t, t]; }), 1.2, 1.2, { colour: false });
+  await rest(); set('grass', pixels(512, 512, (u, v) => { const t = n4(u * 200, v * 200) * 46 + n2(u * 11, v * 11) * 26; return [44 + t * 0.7, 62 + t, 32 + t * 0.4]; }), 3, 3);
+  await rest(); set('road', pixels(256, 256, (u, v) => { const t = 50 + n4(u * 200, v * 200) * 26; return [t, t, t + 3]; }), 2, 2);
   // Soft shading for corners and under furniture
   const g = canvas(4, 64), gx = g.getContext('2d'), gr = gx.createLinearGradient(0, 0, 0, 64); gr.addColorStop(0, '#fff'); gr.addColorStop(0.35, '#6a6a6a'); gr.addColorStop(1, '#000'); gx.fillStyle = gr; gx.fillRect(0, 0, 4, 64);
   T.edge = new THREE.CanvasTexture(g);
   const soft = (a) => { const k = Math.min(1, Math.max(0, (0.5 - Math.abs(a - 0.5)) / 0.42)); return k * k * (3 - 2 * k); };
   T.blob = new THREE.CanvasTexture(pixels(128, 128, (u, v) => { const t = soft(u) * soft(v) * 255; return [t, t, t]; }));
-  set('foliage', pixels(256, 256, (u, v) => { const t = 105 + n3(u * 64, v * 64) * 110 + n2(u * 11, v * 11) * 60; return [t, t, t * 0.9]; }), 0.35, 0.35);
+  await rest(); set('foliage', pixels(256, 256, (u, v) => { const t = 105 + n3(u * 64, v * 64) * 110 + n2(u * 11, v * 11) * 60; return [t, t, t * 0.9]; }), 0.35, 0.35);
   return T;
 }

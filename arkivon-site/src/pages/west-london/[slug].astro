@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
+import Cta from '../../components/Cta.astro';
+import site from '../../../site.config.mjs';
+import west, { COUNCILS } from '../../data/west.mjs';
+import services from '../../data/services.mjs';
+import { PRICES, range } from '../../data/prices.mjs';
+import { price } from '../../house/price.js';
+import { defaults, fix, encode, roomSize } from '../../house/options.js';
+export function getStaticPaths() { return west.map((a) => ({ params: { slug: a.slug }, props: { a } })); }
+const { a } = Astro.props;
+const url = `https://${site.domain}/west-london/${a.slug}/`;
+const design = fix({ ...defaults(), ...a.design }), guide = price(a.room, design), size = roomSize(a.room, design);
+const open = `/?room=${a.room}&design=${encode(design)}`;
+const service = (slug) => services.find((s) => s.slug === slug);
+const [heading, ...text] = a.homes;
+const schema = [
+  { '@type': 'Service', '@id': `${url}#service`, name: `Carpentry and joinery in ${a.name}`, description: a.description, url, serviceType: 'Carpentry', provider: { '@id': `https://${site.domain}/#business` }, areaServed: { '@type': 'Place', name: `${a.name}, London` },
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: `Carpentry in ${a.name}`, itemListElement: a.focus.map(([slug]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: service(slug).name, url: `https://${site.domain}/services/${slug}/` } })) } },
+  { '@type': 'FAQPage', mainEntity: a.faqs.map(([q, x]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: x } })) },
+];
+---
+<Base title={a.title} description={a.description} schema={schema} image={a.image} trail={[['West London', '/west-london/'], [a.name, `/west-london/${a.slug}/`]]}>
+  <section class="hero"><div class="hero-grid" style="min-height:min(520px,70vh)">
+    <div class="hero-text" style="padding-block:2rem 3rem">
+      <p class="crumbs" style="padding-top:0;color:#d8c9b3"><a href="/">Home</a> / <a href="/west-london/">West London</a> / {a.name}</p>
+      <h1 style="font-size:clamp(2rem,4.4vw,3rem)">Carpenters in {a.name}</h1>
+      <p class="lead" style="color:#d8c9b3">{a.intro}</p>
+      <div class="btns"><a class="btn" href="/contact/#quote">Send an enquiry</a><a class="btn line" href={open}>Open this room in 3D</a></div>
+    </div>
+    <div class="hero-pic"><Pic name={a.image} alt={a.alt} sizes="(max-width: 860px) 100vw, 55vw" eager /></div>
+  </div></section>
+  <section class="band"><div class="wrap two">
+    <div><h2>{heading}</h2></div>
+    <div>
+      {text.map((t) => <p>{t}</p>)}
+      <dl class="facts"><div><dt>Postcodes</dt><dd>{a.codes}</dd></div><div><dt>We go to</dt><dd>{a.places}</dd></div><div><dt>Council</dt><dd>{a.council}</dd></div></dl>
+    </div>
+  </div></section>
+  <section class="band paper"><div class="wrap two half">
+    <div>
+      <h2>{a.designName}</h2>
+      <p class="lead">This is the room in the picture. It measures {size[0].toFixed(1)} by {size[1].toFixed(1)} metres. Your room will be different, so change the size and the colours in 3D.</p>
+      {site.showPrices && <p class="total"><span>Guide price</span> {guide.text}</p>}
+      <div class="btns"><a class="btn" href={open}>Change this design</a></div>
+    </div>
+    {site.showPrices && <div>
+      <dl class="prices">{guide.lines.map((l) => <div><dt>{l.name}</dt><dd>{l.text}</dd></div>)}</dl>
+      <p class="small">Materials, fitting and any VAT are included. Not included: {guide.not.map((x) => x[0].toLowerCase() + x.slice(1)).join(', ').replace(/\btv\b/g, 'TV')}. You get a fixed price after a free visit.</p>
+    </div>}
+  </div></section>
+  <section class="band"><div class="wrap">
+    <h2>What we do most in {a.name}</h2>
+    <div class="know">{a.focus.map(([slug, t]) => { const s = service(slug); return <div><h3><a href={`/services/${slug}/`}>{s.name}</a></h3><p>{t}</p>{site.showPrices && <p class="guide">{range(PRICES[s.price])}{s.per && ` ${s.per}`}</p>}</div>; })}</div>
+  </div></section>
+  <section class="band paper"><div class="wrap">
+    <h2>Check before you start in {a.name}</h2>
+    <div class="know">{a.check.map(([h, t]) => <div><h3>{h}</h3><p>{t}</p></div>)}</div>
+    <p class="official">Look up your address: {a.links.map((k, n) => <>{n > 0 && ' and '}<a href={COUNCILS[k][1]} rel="noopener">{COUNCILS[k][0]}</a></>)}. Council rules change, so use their page as the final word.</p>
+  </div></section>
+  <section class="band"><div class="wrap two">
+    <h2>Questions from {a.name} homes</h2>
+    <div class="faq">{a.faqs.map(([q, x], n) => <details open={n === 0}><summary>{q}</summary><p>{x}</p></details>)}</div>
+  </div></section>
+  <section class="band paper"><div class="wrap">
+    <h2>Near {a.name}</h2>
+    <div class="know">{a.near.map((n) => { const o = west.find((x) => x.slug === n); return <div><h3><a href={`/west-london/${o.slug}/`}>Carpenters in {o.name}</a></h3><p>{o.codes}. {o.designName}.</p></div>; })}</div>
+  </div></section>
+  <Cta heading={`Planning work in ${a.name}?`} />
+</Base>

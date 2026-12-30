@@ -9,15 +9,18 @@ import { price, readSkip } from './price.js';
 const C = (h) => new THREE.Color(h), lerp = (a, b, k) => a + (b - a) * k, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const LEVELS = ['Ground floor', 'First floor', 'Loft'];
 
-export function start(root) {
+// A short rest between steps, so the page still answers taps and scrolling during the set-up.
+const rest = () => globalThis.scheduler?.yield?.() ?? new Promise((r) => setTimeout(r));
+
+export async function start(root) {
   const $ = (q) => root.querySelector(q), canvas = $('canvas'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const small = () => innerWidth < 861;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false; renderer.toneMapping = THREE.ACESFilmicToneMapping;
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(35, 1, 0.05, 400), house = new THREE.Group(); scene.add(house);
-  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose();
+  await rest(); const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose();
   const cube = new THREE.WebGLCubeRenderTarget(256, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }), eyes = new THREE.CubeCamera(0.1, 60, cube); scene.add(eyes);
-  const TX = makeTextures(), groups = Object.fromEntries(GROUPS.map((g) => { const o = new THREE.Group(); house.add(o); return [g, o]; }));
+  const TX = await makeTextures(rest), groups = Object.fromEntries(GROUPS.map((g) => { const o = new THREE.Group(); house.add(o); return [g, o]; }));
 
   // ---- what the visitor has chosen
   let mode = 'outside', level = -1, active = null, move = null;
@@ -70,7 +73,7 @@ export function start(root) {
   function place(shadows = true) { for (const g of GROUPS) { const up = level >= 0 && over[g] > level ? lift : 0; groups[g].position.y = base(g) + up * (9 + over[g] * 1.5); groups[g].visible = up < 0.98 && !(hide[mode === 'room' && !move ? active : mode] || '').includes(g); } if (shadows) renderer.shadowMap.needsUpdate = true; }
 
   // ---- light
-  const sun = new THREE.DirectionalLight('#fff', 2); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -15, right: 15, top: 15, bottom: -15, near: 1, far: 70 }); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03; scene.add(sun, sun.target);
+  const sun = new THREE.DirectionalLight('#fff', 2); sun.castShadow = true; sun.shadow.mapSize.setScalar(small() ? 1024 : 2048); Object.assign(sun.shadow.camera, { left: -15, right: 15, top: 15, bottom: -15, near: 1, far: 70 }); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03; scene.add(sun, sun.target);
   const hemi = new THREE.HemisphereLight('#fff', '#fff', 1); scene.add(hemi);
   const names = ['living', 'hall', 'kitchen', 'bed', 'dress', 'bath', 'loft', 'land'], bulbs = names.map(() => { const p = new THREE.PointLight('#ffd6a6', 0, 9, 1.7); scene.add(p); return p; });
   const key = new THREE.PointLight('#ffdfbb', 0, 13, 1.35); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.camera.near = 0.08; key.shadow.camera.far = 13; key.shadow.bias = -0.003; key.shadow.normalBias = 0.03; key.shadow.radius = 4; scene.add(key);
@@ -121,7 +124,7 @@ export function start(root) {
 
   // ---- drawing only when something changes
   let glassy = false; function reflect() { if (active !== 'bed' && active !== 'bath') return; const [x, y, d] = spot(cam), r = L.rooms[active]; M.mirror.visible = false; eyes.position.set(lerp(x, (r.x0 + r.x1) / 2, 0.5) + house.position.x, y, house.position.z - lerp(d, (r.d0 + r.d1) / 2, 0.5)); eyes.update(renderer, scene); M.mirror.visible = true; }
-  let queued = false, shown = true, dirty = false; const draw = () => { if (!queued && shown) { queued = true; requestAnimationFrame(frame); } };
+  let queued = true, shown = true, dirty = false; const draw = () => { if (!queued && shown) { queued = true; requestAnimationFrame(frame); } };
   function frame(now) {
     queued = false;
     if (dirty) { dirty = false; rebuild(); lights(); }
@@ -217,8 +220,8 @@ export function start(root) {
   $('.h-time input').addEventListener('input', (e) => { time = +e.target.value / 100; lights(); draw(); });
 
   // ---- first picture
-  paintAll(); rebuild(); mark(); panel(null); refresh(); lights(); resize(); new ResizeObserver(resize).observe($('.h-stage'));
-  const go = new URLSearchParams(location.search).get('room'); renderer.compile(scene, camera); frame(performance.now()); root.dataset.ready = 'yes'; $('.h-enter').disabled = false;
+  paintAll(); await rest(); rebuild(); await rest(); mark(); panel(null); refresh(); lights(); resize(); new ResizeObserver(resize).observe($('.h-stage'));
+  const go = new URLSearchParams(location.search).get('room'); await renderer.compileAsync(scene, camera); await rest(); frame(performance.now()); root.dataset.ready = 'yes';
   if (new URLSearchParams(location.search).get('design')) $('.h-enter .go').textContent = 'Open the saved design';
   if (ROOMS.some((r) => r.id === go)) openRoom(go); else if (go === 'out') openOutside(); else if (!still) { const to = { ...cam }; cam.yaw += 0.22; draw(); setTimeout(() => { if (root.dataset.in === 'no' && !move) fly(to, { time: 4200 }); }, 700); }
   root.house = { turn: (a) => { cam.yaw += a; draw(); }, look: (e, t, f) => { cam = look(e, t, f); off = offNow = [0, 0]; aim(); glassy = true; draw(); }, rooms: () => L, openRoom, openLevel, openOutside, set: (k, v) => { const q = FIELDS.find((x) => x.key === k); set(k, v, q.f); }, time: (v) => { time = v; lights(); draw(); }, state: () => ({ mode, level, active, moving: !!move, cam: { ...cam }, S }), info: () => renderer.info.render };

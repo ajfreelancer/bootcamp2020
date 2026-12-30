@@ -4,13 +4,15 @@ import { getImage } from 'astro:assets';
 import site from '../../site.config.mjs';
 import services from '../data/services.mjs';
 import areas from '../data/areas.mjs';
-import hero from '../images/house-wide.webp';
-const { title, description, schema = [], noStickyBar = false } = Astro.props;
+import west from '../data/west.mjs';
+// image: the share picture, by name. trail: the steps after Home, as [name, path], for the breadcrumb data.
+const { title, description, schema = [], noStickyBar = false, image = 'house-wide', trail = [] } = Astro.props;
+const pictures = import.meta.glob('../images/*.webp', { eager: true });
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site).href;
 const fullTitle = `${title} | ${site.titleName}`;
-const og = await getImage({ src: hero, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
-const nav = [['/services/', 'Services'], ['/areas/', 'Areas'], ['/about/', 'How we work'], ['/contact/', 'Contact']];
+const og = await getImage({ src: pictures[`../images/${image}.webp`].default, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const nav = [['/services/', 'Services'], ['/west-london/', 'West London'], ['/areas/', 'Areas'], ['/about/', 'How we work'], ['/contact/', 'Contact']];
 const business = {
   '@type': 'HomeAndConstructionBusiness', '@id': `https://${site.domain}/#business`, name: site.brand, legalName: site.legalName,
   url: `https://${site.domain}/`,
@@ -20,10 +22,12 @@ const business = {
     email: site.email,
     address: { '@type': 'PostalAddress', streetAddress: site.address.street, addressLocality: site.address.town, postalCode: site.address.postcode, addressCountry: 'GB' },
   }),
-  areaServed: areas.map((a) => ({ '@type': 'AdministrativeArea', name: `London Borough of ${a.name}` })),
+  areaServed: [...areas.map((a) => a.name), 'Hounslow', 'Hammersmith and Fulham', 'Kensington and Chelsea'].map((n) => ({ '@type': 'AdministrativeArea', name: `${n.startsWith('Kensington') ? 'Royal' : 'London'} Borough of ${n}` })),
   ...(site.instagram && { sameAs: [`https://www.instagram.com/${site.instagram}/`, `https://www.facebook.com/${site.instagram}`] }),
 };
-const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [business, ...schema] }).replace(/</g, '\\u003c');
+const website = { '@type': 'WebSite', '@id': `https://${site.domain}/#website`, url: `https://${site.domain}/`, name: site.brand, inLanguage: 'en-GB', publisher: { '@id': business['@id'] } };
+const crumbs = trail.length ? [{ '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ...trail].map(([name, p], n) => ({ '@type': 'ListItem', position: n + 1, name, item: `https://${site.domain}${p}` })) }] : [];
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [business, website, ...crumbs, ...schema] }).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -67,13 +71,14 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [busines
   <div class="foot-grid">
     <div>
       <h2>{site.brand}</h2>
-      <p>Carpenters and joiners working across North West London.</p>
+      <p>Carpenters and joiners working across West and North West London.</p>
       <p>{site.address.street}<br>{site.address.town} {site.address.postcode}</p>
       <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
       {site.instagram && <p><a href={`https://www.instagram.com/${site.instagram}/`}>Instagram</a> &nbsp; <a href={`https://www.facebook.com/${site.instagram}`}>Facebook</a></p>}
     </div>
     <div><h2>Services</h2><ul>{services.map((s) => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}</ul></div>
-    <div><h2>Areas</h2><ul>{areas.map((a) => <li><a href={`/areas/#${a.id}`}>{a.name}</a></li>)}<li><a href="/privacy/">Privacy</a></li></ul></div>
+    <div><h2><a href="/west-london/">West London</a></h2><ul>{west.map((a) => <li><a href={`/west-london/${a.slug}/`}>{a.name}</a></li>)}</ul></div>
+    <div><h2><a href="/areas/">North West London</a></h2><ul>{areas.map((a) => <li><a href={`/areas/#${a.id}`}>{a.name}</a></li>)}<li><a href="/privacy/">Privacy</a></li></ul></div>
   </div>
   <div class="legal">
     {site.illustrations && <p>The pictures and the 3D house on this site are computer-made. They are not photos of our finished jobs.</p>}

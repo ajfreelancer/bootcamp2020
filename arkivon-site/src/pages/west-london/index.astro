@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
+import Cta from '../../components/Cta.astro';
+import site from '../../../site.config.mjs';
+import west, { COUNCILS } from '../../data/west.mjs';
+import { price } from '../../house/price.js';
+import { defaults, fix } from '../../house/options.js';
+const root = `https://${site.domain}`;
+const guide = (a) => price(a.room, fix({ ...defaults(), ...a.design })).text;
+const faqs = [
+  ['Do you charge more in some parts of West London?', 'The furniture costs the same everywhere. Parking, a long carry from the van, stairs without a lift and booked delivery times add labour. We list them as separate lines in the quote.'],
+  ['My street is not on the list. Can you still come?', 'Often, yes. Send the postcode with your enquiry and we will tell you before anyone travels.'],
+  ['Who should I ask about planning permission?', 'Your council. We can tell you which parts of the job may need it, but only the council can give you a firm answer. Homes near a borough boundary should check which council they pay council tax to.'],
+];
+const schema = [
+  { '@type': 'ItemList', itemListElement: west.map((a, n) => ({ '@type': 'ListItem', position: n + 1, name: `Carpenters in ${a.name}`, url: `${root}/west-london/${a.slug}/` })) },
+  { '@type': 'FAQPage', mainEntity: faqs.map(([q, x]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: x } })) },
+];
+---
+<Base title="Carpenters in West London: 10 Areas, W3 to TW8" description="Carpenters for Ealing, Acton, Chiswick, Hanwell, Hammersmith, Shepherd’s Bush, Fulham, Kensington, Notting Hill and Hounslow, with a priced design for each." schema={schema} image="west-kensington" trail={[['West London', '/west-london/']]}>
+  <section class="dark"><div class="wrap pagehead">
+    <p class="crumbs"><a href="/">Home</a> / West London</p>
+    <h1>Carpenters in West London</h1>
+    <p class="lead">Pick your area. Each page has one designed room{site.showPrices && ' with a guide price'}, the council points to check and answers to the questions that fit the homes there.</p>
+  </div></section>
+  <section class="band" style="padding-top:2rem"><div class="wrap">
+    <ul class="cards five">{west.map((a, n) => <li><a href={`/west-london/${a.slug}/`}><Pic name={a.image} alt="" sizes="(max-width: 520px) 104px, (max-width: 860px) 50vw, 230px" eager={n < 2} /><div><h2>{a.name}</h2><p>{a.codes}. {a.designName}.</p></div></a></li>)}</ul>
+  </div></section>
+  {site.showPrices && <section class="band paper"><div class="wrap two half">
+    <div><h2>What the ten rooms cost</h2><p class="lead">The prices differ because the rooms and the materials differ. The postcode does not change them. Every price includes materials, fitting and any VAT.</p><div class="btns"><a class="btn" href="/#house">Price your own room</a></div></div>
+    <dl class="prices">{west.map((a) => <div><dt><a href={`/west-london/${a.slug}/`}>{a.name}</a><span>{a.designName}</span></dt><dd>{guide(a)}</dd></div>)}</dl>
+  </div></section>}
+  <section class="band"><div class="wrap two">
+    <div><h2>Four councils, four sets of rules</h2></div>
+    <div>
+      <p>Most furniture inside a home needs no permission. A new front door, a window, a porch or any change to a listed building can need it, and the answer depends on the council and the street.</p>
+      <ul class="ticks">{Object.values(COUNCILS).map(([t, u]) => <li><a href={u} rel="noopener">{t}</a></li>)}</ul>
+    </div>
+  </div></section>
+  <section class="band paper"><div class="wrap two">
+    <h2>Questions about West London jobs</h2>
+    <div class="faq">{faqs.map(([q, x], n) => <details open={n === 0}><summary>{q}</summary><p>{x}</p></details>)}</div>
+  </div></section>
+  <Cta />
+</Base>
