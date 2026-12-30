@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../../site.config.mjs';
+---
+<Base title="Privacy" description="What we do with the details you send us, how long we keep them, and your rights.">
+  <section class="dark"><div class="wrap pagehead"><p class="crumbs"><a href="/">Home</a> / Privacy</p><h1>Privacy</h1></div></section>
+  <section class="band" style="padding-top:1.5rem"><div class="wrap prose">
+    <h2>Who we are</h2>
+    <p>{site.legalName}, {site.address.street}, {site.address.town} {site.address.postcode}. For anything about your data, email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    <h2>What we collect</h2>
+    <p>If you use the form, we get your name, email, postcode, message and, if you add it, your WhatsApp number. The form sends them to our email inbox. To block spam, it also keeps a scrambled record of your internet address for a short time.</p>
+    <p>If you message us on WhatsApp, WhatsApp handles your data under its own policy too.</p>
+    <h2>Why we use it</h2>
+    <p>We use your details to answer you, visit and quote. The legal basis is that you asked us to take steps before a contract. We don’t sell your details or add you to a mailing list.</p>
+    <h2>Who else sees it</h2>
+    <p>Hostinger hosts this website. Our email provider stores our messages. We share your address with a tradesperson, supplier or building control only when your job needs it.</p>
+    <h2>How long we keep it</h2>
+    <p>If we don’t do the job, we keep your enquiry only as long as we need it to deal with your request. If we do the job, we keep the records for at least six years, because tax law requires it.</p>
+    <h2>Cookies</h2>
+    <p>This site doesn’t set cookies and has no tracking or adverts.</p>
+    <h2>Your rights</h2>
+    <p>You can ask to see, correct or delete your data, or ask us to stop using it. If you are unhappy with our answer, you can complain to the <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner’s Office</a>.</p>
+  </div></section>
+</Base>

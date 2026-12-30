@@ -1,0 +1,14 @@
+---
+import Pic from './Pic.astro';
+import services from '../data/services.mjs';
+const { skip = '', level = 'h3' } = Astro.props;
+const H = level;
+---
+<ul class="cards">
+  {services.filter((s) => s.slug !== skip).map((s) => (
+    <li><a href={`/services/${s.slug}/`}>
+      <Pic name={s.image} alt="" sizes="(max-width: 520px) 104px, (max-width: 860px) 50vw, 380px" />
+      <div><H>{s.name}</H><p>{s.short}</p></div>
+    </a></li>
+  ))}
+</ul>

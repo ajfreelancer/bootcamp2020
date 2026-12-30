@@ -1,0 +1,9 @@
+---
+import { Image } from 'astro:assets';
+const { name, alt, sizes = '(max-width: 860px) 100vw, 560px', eager = false } = Astro.props;
+const files = import.meta.glob('../images/*.webp', { eager: true });
+const src = files[`../images/${name}.webp`]?.default;
+if (!src) throw new Error(`Missing picture: ${name}`);
+const widths = [320, 480, 768, 1100, 1500].filter((w) => w <= src.width);
+---
+<Image src={src} alt={alt} widths={widths} sizes={sizes} quality={72} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />

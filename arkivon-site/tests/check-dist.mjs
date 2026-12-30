@@ -1,0 +1,45 @@
+// Checks the finished build: noindex, titles, headings, links, pictures, JSON-LD and settings.
+import { readdir, readFile, stat } from 'node:fs/promises';
+import site from '../site.config.mjs';
+const dist = new URL('../dist/', import.meta.url).pathname;
+const files = (await readdir(dist, { recursive: true, withFileTypes: true })).filter((f) => f.isFile()).map((f) => `${f.parentPath}/${f.name}`.replace(/\/+/g, '/'));
+const pages = files.filter((f) => f.endsWith('.html'));
+const errors = [], titles = new Map(), descs = new Map(), html = new Map();
+for (const p of pages) html.set(p.slice(dist.length), await readFile(p, 'utf8'));
+const exists = async (p) => stat(p).then((s) => s.isFile(), () => false);
+for (const [name, h] of html) {
+  const bad = (m) => errors.push(`${name}: ${m}`);
+  const robots = /<meta name="robots" content="noindex">/.test(h);
+  if (robots !== site.noindex) bad(`noindex is ${robots}, setting is ${site.noindex}`);
+  const title = h.match(/<title>(.*?)<\/title>/)?.[1], desc = h.match(/<meta name="description" content="(.*?)"/)?.[1];
+  if (!title) bad('no title'); if (!desc) bad('no description');
+  if (titles.has(title)) bad(`same title as ${titles.get(title)}`); titles.set(title, name);
+  if (descs.has(desc)) bad(`same description as ${descs.get(desc)}`); descs.set(desc, name);
+  if (title?.replace(/&amp;/g, '&').length > 70) bad(`title is ${title.length} characters`);
+  if (desc?.replace(/&#?\w+;/g, "'").length > 175) bad(`description is ${desc.length} characters`);
+  if ((h.match(/<h1[\s>]/g) || []).length !== 1) bad('needs exactly one h1');
+  if (/<img(?![^>]*\salt)/.test(h)) bad('picture without alt');
+  if (/arkivongroup\.co\.uk(?!["<])/.test(h.replace(/info@arkivongroup\.co\.uk/g, '')) || /href="https?:\/\/(www\.)?arkivongroup/.test(h)) bad('links to the live business site');
+  if (/href="tel:/.test(h)) bad('has a call link');
+  if (/%%|undefined|\[object|\bTODO\b|lorem/i.test(h.replace(/<style[\s\S]*?<\/style>/g, ''))) bad('leftover placeholder');
+  for (const m of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { try { JSON.parse(m[1]); } catch { bad('broken JSON-LD'); } }
+  const refs = [...h.matchAll(/(?:href|src|action)="(\/[^"]*)"/g)].map((m) => m[1]);
+  for (const m of h.matchAll(/srcset="([^"]*)"/g)) refs.push(...m[1].split(',').map((x) => x.trim().split(' ')[0]));
+  for (const r of new Set(refs)) {
+    const [path, hash] = r.replace(/&#38;|&amp;/g, '&').split('#');
+    const clean = decodeURI(path.split('?')[0]);
+    const target = clean.endsWith('/') ? `${clean.slice(1)}index.html` : clean.slice(1);
+    if (!(await exists(dist + target))) bad(`broken link ${r}`);
+    else if (hash && !new RegExp(`id="${hash}"`).test(html.get(target) || '')) bad(`missing section ${r}`);
+  }
+}
+const robotsTxt = await readFile(`${dist}robots.txt`, 'utf8');
+if (/^Disallow:\s*\S/m.test(robotsTxt)) errors.push('robots.txt blocks pages');
+if (site.noindex && await exists(`${dist}sitemap.xml`)) errors.push('sitemap made in test mode');
+const php = await readFile(`${dist}send.php`, 'utf8');
+if (/%%/.test(php)) errors.push('send.php has unfilled settings');
+if (!(await exists(`${dist}.htaccess`))) errors.push('.htaccess is missing');
+const size = (await Promise.all(files.map((f) => stat(f)))).reduce((a, s) => a + s.size, 0);
+console.log(`${pages.length} pages, ${files.length} files, ${(size / 1e6).toFixed(1)} MB`);
+if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
+console.log('All checks passed');

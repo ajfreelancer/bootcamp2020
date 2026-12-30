@@ -1,0 +1,81 @@
+---
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import site from '../../site.config.mjs';
+import services from '../data/services.mjs';
+import areas from '../data/areas.mjs';
+import hero from '../images/hero.webp';
+const { title, description, schema = [], noStickyBar = false } = Astro.props;
+const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site).href;
+const fullTitle = `${title} | ${site.brand}`;
+const og = await getImage({ src: hero, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const wa = `https://wa.me/${site.whatsapp}`;
+const nav = [['/services/', 'Services'], ['/areas/', 'Areas'], ['/about/', 'How we work'], ['/contact/', 'Contact']];
+const business = {
+  '@type': 'GeneralContractor', '@id': `https://${site.domain}/#business`, name: site.brand, legalName: site.legalName,
+  url: `https://${site.domain}/`, email: site.email, telephone: `+${site.whatsapp}`,
+  image: new URL(og.src, Astro.site).href,
+  address: { '@type': 'PostalAddress', streetAddress: site.address.street, addressLocality: site.address.town, postalCode: site.address.postcode, addressCountry: 'GB' },
+  areaServed: areas.map((a) => ({ '@type': 'AdministrativeArea', name: `London Borough of ${a.name}` })),
+  sameAs: [`https://www.instagram.com/${site.instagram}/`, `https://www.facebook.com/${site.instagram}`],
+};
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [business, ...schema] }).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{fullTitle}</title>
+<meta name="description" content={description}>
+{site.noindex && <meta name="robots" content="noindex">}
+<link rel="canonical" href={canonical}>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#001528">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content={site.brand}>
+<meta property="og:title" content={fullTitle}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content={new URL(og.src, Astro.site).href}>
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" is:inline set:html={ld} />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="mark" href="/">{site.brand.split(' ')[0]} <span>{site.brand.split(' ').slice(1).join(' ')}</span></a>
+  <nav class="nav" aria-label="Main">
+    {nav.map(([h, t]) => <a href={h} aria-current={path.startsWith(h) ? 'page' : undefined}>{t}</a>)}
+    <a class="btn" href="/contact/#quote">Get a quote</a>
+  </nav>
+  <details class="menu"><summary>Menu</summary>
+    <nav class="nav" aria-label="Mobile">
+      {nav.map(([h, t]) => <a href={h} aria-current={path.startsWith(h) ? 'page' : undefined}>{t}</a>)}
+      <a class="btn" href="/contact/#quote">Get a quote</a>
+    </nav>
+  </details>
+</div></header>
+<main id="main"><slot /></main>
+<footer class="foot"><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <h2>{site.brand}</h2>
+      <p>Family-run builders in Brent, working across North West London.</p>
+      <p>{site.address.street}<br>{site.address.town} {site.address.postcode}</p>
+      <p><a href={`mailto:${site.email}`}>{site.email}</a><br><a href={wa}>WhatsApp {site.whatsappShown}</a></p>
+      <p><a href={`https://www.instagram.com/${site.instagram}/`}>Instagram</a> &nbsp; <a href={`https://www.facebook.com/${site.instagram}`}>Facebook</a></p>
+    </div>
+    <div><h2>Services</h2><ul>{services.map((s) => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}</ul></div>
+    <div><h2>Areas</h2><ul>{areas.map((a) => <li><a href={`/areas/#${a.id}`}>{a.name}</a></li>)}<li><a href="/privacy/">Privacy</a></li></ul></div>
+  </div>
+  <div class="legal">
+    {site.illustrations && <p>The pictures on this site are computer-made illustrations. They are not photos of our finished jobs.</p>}
+    <p>© {new Date().getFullYear()} {site.legalName}.{site.companyNumber && ` Registered in England and Wales, company number ${site.companyNumber}.`}{site.registeredOffice && ` Registered office: ${site.registeredOffice}.`}{site.vatNumber && ` VAT number ${site.vatNumber}.`}</p>
+  </div>
+</div></footer>
+{!noStickyBar && <div class="bar"><a href={wa}>WhatsApp</a><a href="/contact/#quote">Get a quote</a></div>}
+</body>
+</html>

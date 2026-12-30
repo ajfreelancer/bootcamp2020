@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import areas from '../data/areas.mjs';
+---
+<Base title="Areas We Cover: Brent, Harrow, Ealing, Barnet, Camden" description="Builders based in Willesden, NW10. We work in Brent, Harrow, Ealing, Barnet and Camden. See the postcodes we cover and the local planning points to check.">
+  <section class="dark"><div class="wrap pagehead">
+    <p class="crumbs"><a href="/">Home</a> / Areas</p>
+    <h1>Areas we cover in North West London</h1>
+    <p class="lead">Our address is on the High Road in Willesden. These are the five boroughs we work in most, with one local point to check for each.</p>
+  </div></section>
+  <section class="band" style="padding-top:1.5rem"><div class="wrap">
+    {areas.map((a) => <div class="area" id={a.id}><h2>{a.name}</h2><div><p class="codes">{a.codes}</p><p>{a.places}.</p><p>{a.note}</p></div></div>)}
+    <p style="margin-top:2rem">Just outside these boroughs? <a href="/contact/#quote">Send us the postcode</a> and we will tell you if we can do it.</p>
+  </div></section>
+  <Cta />
+</Base>

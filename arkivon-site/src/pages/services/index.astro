@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import ServiceCards from '../../components/ServiceCards.astro';
+import Prices from '../../components/Prices.astro';
+import Cta from '../../components/Cta.astro';
+---
+<Base title="Building Services & Prices in North West London" description="See everything we build in Brent, Harrow, Ealing, Barnet and Camden, with starting prices for extensions, lofts, bathrooms, roofing and refurbishments.">
+  <section class="dark"><div class="wrap pagehead">
+    <p class="crumbs"><a href="/">Home</a> / Services</p>
+    <h1>Services</h1>
+    <p class="lead">Nine services, one team. Each page says what is included, what is not, and what to check before you start.</p>
+  </div></section>
+  <section class="band" style="padding-top:2rem"><div class="wrap"><ServiceCards level="h2" /></div></section>
+  <section class="band paper"><div class="wrap two">
+    <div><h2>What it costs</h2><p class="lead">Use these figures to plan a budget. Kitchens, groundwork, decorating and fit-outs vary too much for a fair starting price, so we price those after a visit.</p></div>
+    <Prices />
+  </div></section>
+  <Cta />
+</Base>

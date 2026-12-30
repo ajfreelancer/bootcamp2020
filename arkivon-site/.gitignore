@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.hostinger/
+*.sql
+*.sql.gz
+*.tar.gz
+*.zip
+.env*
