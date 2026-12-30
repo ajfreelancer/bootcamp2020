@@ -1,10 +1,13 @@
-# Building company website
+# Carpentry website with a 3D house
 
 Static site made with Astro. One contact form in PHP, no database, no cookies.
 
 - **Change the name, domain, contact details or test mode:** `site.config.mjs`
 - **Switch between the made-up test business and the real one:** `useTestBusiness` in `site.config.mjs`
-- **Change the services, prices and questions:** `src/data/services.mjs`
+- **Change the services and questions (and guide prices, once you have them):** `src/data/services.mjs`
+- **Change what visitors can choose in the 3D house (colours, sizes, walls):** `src/house/options.js`. Codes in old emails stop working if you change the order or the number of options, so add new ones at the end.
+- **Change the shape of the house or the furniture:** `src/house/model.js`. Light, camera and buttons: `src/house/main.js`.
+- **Open a design a customer sent:** paste the design code from the email on the contact page.
 - **Change the areas:** `src/data/areas.mjs`
 - **Change a picture:** replace the file in `src/images/` and keep the same name. When they are all real job photos, update the `alt` text and set `illustrations: false` in `site.config.mjs`.
 

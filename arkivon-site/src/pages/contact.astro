@@ -3,25 +3,27 @@ import Base from '../layouts/Base.astro';
 import site from '../../site.config.mjs';
 import services from '../data/services.mjs';
 ---
-<Base title="Get a Quote from a Builder in Brent, NW10" description="Send photos and your postcode by WhatsApp, email or the form. We reply within one working day and visit for free in Brent, Harrow, Ealing, Barnet and Camden." noStickyBar>
+<Base title="Get a Quote from a Carpenter in Brent & NW London" description="Send your 3D design or photos and your postcode by WhatsApp, email or the form. We reply within one working day and visit for free in Brent, Harrow, Ealing, Barnet and Camden." noStickyBar>
   <section class="dark"><div class="wrap pagehead">
     <p class="crumbs"><a href="/">Home</a> / Contact</p>
     <h1>Get a quote</h1>
-    <p class="lead">Tell us what you want to build. We reply within one working day.</p>
+    <p class="lead">Tell us what you want to make or change. We reply within one working day.</p>
   </div></section>
   <section class="band"><div class="wrap two">
     <div>
       <h2>Send photos</h2>
-      <p>WhatsApp is the quickest way. Three or four photos and your postcode are enough to start.</p>
+      <p>WhatsApp is the quickest way. Three or four photos of the room and your postcode are enough to start.</p>
       <ul class="contact-list">
         <li><b>WhatsApp</b><a href={`https://wa.me/${site.whatsapp}`}>{site.whatsappShown}</a></li>
         <li><b>Email</b><a href={`mailto:${site.email}`}>{site.email}</a></li>
         <li><b>Address</b>{site.address.street}, {site.address.town} {site.address.postcode}</li>
       </ul>
+      <form class="code" action="/" method="get"><label>Have a design code? <input name="design" required maxlength="120" autocomplete="off"></label><button class="btn line" type="submit">Open the design</button></form>
     </div>
     <div id="quote" style="scroll-margin-top:90px">
       <h2>Or use the form</h2>
       <div class="alert" id="problem" role="alert" hidden></div>
+      <div class="design" id="design" hidden><p><b>Your design from the 3D house is added below.</b> You can add notes to it.</p><a href="/">Open it again</a></div>
       <form action="/send.php" method="post">
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
         <div class="row">
@@ -35,7 +37,7 @@ import services from '../data/services.mjs';
         <label>What do you need?
           <select name="service"><option>Not sure yet</option>{services.map((s) => <option>{s.name}</option>)}</select>
         </label>
-        <label><span>About the job <small>(size, drawings if you have them, when you want to start)</small></span><textarea name="message" required minlength="10" maxlength="4000"></textarea></label>
+        <label><span>About the job <small>(sizes, drawings if you have them, when you want to start)</small></span><textarea name="message" required minlength="10" maxlength="4000"></textarea></label>
         <div><button class="btn" type="submit">Send enquiry</button></div>
         <p class="small">We use your details only to answer your enquiry. See our <a href="/privacy/">privacy page</a>.</p>
       </form>
@@ -53,5 +55,14 @@ import services from '../data/services.mjs';
       var select = document.querySelector('select[name=service]'), want = q.get('service');
       if (want) Array.prototype.forEach.call(select.options, function (o) { if (o.text === want) select.value = o.value; });
     })();
+  </script>
+  <script>
+    import { decode, summary } from '../house/options.js';
+    const code = new URLSearchParams(location.search).get('design') || '', design = code && decode(code), box = document.getElementById('design')!, note = document.querySelector<HTMLTextAreaElement>('textarea[name=message]')!;
+    if (design) {
+      const text = summary(design);
+      note.value = `${text ? `My design from the 3D house:\n${text}` : 'I like the 3D house as it is.'}\n\nDesign code: ${code}\n\nNotes: `;
+      note.style.minHeight = '18rem'; box.hidden = false; box.querySelector('a')!.href = `/?design=${code}`;
+    }
   </script>
 </Base>

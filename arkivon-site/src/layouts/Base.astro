@@ -4,7 +4,7 @@ import { getImage } from 'astro:assets';
 import site from '../../site.config.mjs';
 import services from '../data/services.mjs';
 import areas from '../data/areas.mjs';
-import hero from '../images/hero.webp';
+import hero from '../images/house-wide.webp';
 const { title, description, schema = [], noStickyBar = false } = Astro.props;
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site).href;
@@ -13,7 +13,7 @@ const og = await getImage({ src: hero, width: 1200, height: 630, fit: 'cover', f
 const wa = `https://wa.me/${site.whatsapp}`;
 const nav = [['/services/', 'Services'], ['/areas/', 'Areas'], ['/about/', 'How we work'], ['/contact/', 'Contact']];
 const business = {
-  '@type': 'GeneralContractor', '@id': `https://${site.domain}/#business`, name: site.brand, legalName: site.legalName,
+  '@type': 'HomeAndConstructionBusiness', '@id': `https://${site.domain}/#business`, name: site.brand, legalName: site.legalName,
   url: `https://${site.domain}/`,
   image: new URL(og.src, Astro.site).href,
   // Made-up contact details are kept out of the data that search engines read.
@@ -36,7 +36,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [busines
 {site.noindex && <meta name="robots" content="noindex">}
 <link rel="canonical" href={canonical}>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#001528">
+<meta name="theme-color" content="#1c130d">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
 <meta property="og:site_name" content={site.brand}>
@@ -68,7 +68,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [busines
   <div class="foot-grid">
     <div>
       <h2>{site.brand}</h2>
-      <p>Family-run builders in Brent, working across North West London.</p>
+      <p>Carpenters and joiners working across North West London.</p>
       <p>{site.address.street}<br>{site.address.town} {site.address.postcode}</p>
       <p><a href={`mailto:${site.email}`}>{site.email}</a><br><a href={wa}>WhatsApp {site.whatsappShown}</a></p>
       {site.instagram && <p><a href={`https://www.instagram.com/${site.instagram}/`}>Instagram</a> &nbsp; <a href={`https://www.facebook.com/${site.instagram}`}>Facebook</a></p>}
@@ -77,7 +77,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [busines
     <div><h2>Areas</h2><ul>{areas.map((a) => <li><a href={`/areas/#${a.id}`}>{a.name}</a></li>)}<li><a href="/privacy/">Privacy</a></li></ul></div>
   </div>
   <div class="legal">
-    {site.illustrations && <p>The pictures on this site are computer-made illustrations. They are not photos of our finished jobs.</p>}
+    {site.illustrations && <p>The pictures and the 3D house on this site are computer-made. They are not photos of our finished jobs.</p>}
     <p>© {new Date().getFullYear()} {site.legalName}.{site.companyNumber && ` Registered in England and Wales, company number ${site.companyNumber}.`}{site.registeredOffice && ` Registered office: ${site.registeredOffice}.`}{site.vatNumber && ` VAT number ${site.vatNumber}.`}</p>
   </div>
 </div></footer>

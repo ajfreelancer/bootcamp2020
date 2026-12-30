@@ -3,41 +3,40 @@ import Base from '../layouts/Base.astro';
 import Pic from '../components/Pic.astro';
 import Cta from '../components/Cta.astro';
 import site from '../../site.config.mjs';
-const Owner = site.owner[0].toUpperCase() + site.owner.slice(1);
 ---
-<Base title="How We Work: Family-Run Builders in Brent" description="A family-run building company in Brent with its own electrician, plumber, carpenter and tiler. See how a job runs, from the first photos to the final walk-round.">
+<Base title="How We Work: Carpenters in North West London" description="See how a carpentry job runs, from your 3D design and the free visit to the drawing, the fitting and the final check. Covering Brent, Harrow, Ealing, Barnet and Camden.">
   <section class="dark"><div class="wrap pagehead">
     <p class="crumbs"><a href="/">Home</a> / How we work</p>
-    <h1>A small team, run by the owner</h1>
-    <p class="lead">We are a family-run construction and renovation company in Brent. {site.ownerFull} personally oversees every job.</p>
+    <h1>Carpentry, run by the owner</h1>
+    <p class="lead">{site.ownerFull} visits your home, writes the quote and oversees the work until it is finished.</p>
   </div></section>
   <section class="band"><div class="wrap two half">
     <div>
       <h2>Who does the work</h2>
-      <p>We have our own electrician, plumber, carpenter and tiler. They plan the job together, so the plumber doesn’t cover what the electrician still needs to reach.</p>
-      <p>We work for homeowners, landlords, property managers and architects. A landlord with one flat gets the same written quote as an architect with a full set of drawings.</p>
+      <p>Carpentry is our main trade. Some jobs also need an electrician, a plumber or a tiler. They are part of our own team, so you deal with one person.</p>
+      <p>We work for homeowners, landlords, property managers and architects. A landlord with one door to hang gets the same written quote as an architect with a full set of drawings.</p>
     </div>
-    <Pic name="tools" alt="Illustration of building drawings, a tape measure and a spirit level on a workbench" />
+    <Pic name="tools" alt="Illustration of drawings, a tape measure and a spirit level on a workbench" />
   </div></section>
   <section class="band paper"><div class="wrap two">
     <div><h2>How a job runs</h2><p class="lead">Everything that affects the price or the date is put in writing.</p></div>
-    <ol class="steps" style="list-style:none;margin:0;padding:0">
-      <li><div><h3>Photos and postcode</h3><p>Send them by WhatsApp, email or the form. We reply within one working day.</p></div></li>
-      <li><div><h3>Free visit</h3><p>{Owner} measures up and looks for what can change the price: access, drains, old wiring, damp and walls that hold up the house.</p></div></li>
+    <ol class="steps">
+      <li><div><h3>Your design or your photos</h3><p>Send a design from the 3D house, or send photos and your postcode. We reply within one working day.</p></div></li>
+      <li><div><h3>Free visit</h3><p>We measure up and look for what can change the price: walls that lean, damp, hidden pipes, sockets and access for long boards.</p></div></li>
       <li><div><h3>Itemised quote</h3><p>One price in writing, split into stages, with what is included and what is not.</p></div></li>
-      <li><div><h3>Approvals</h3><p>If the job needs planning, Building Regs or party wall notices, we tell you which ones and who applies for them.</p></div></li>
-      <li><div><h3>The work</h3><p>Our team works through the stages. If you want a change, you get the cost in writing before we do it.</p></div></li>
-      <li><div><h3>Final walk-round</h3><p>We go through the job with you, write down anything that needs fixing, and fix it.</p></div></li>
+      <li><div><h3>Drawing and samples</h3><p>You approve a drawing with sizes, and choose the colour, the timber and the handles.</p></div></li>
+      <li><div><h3>Making and fitting</h3><p>We make the parts, then fit them in your home. If you want a change, you get the cost in writing before we do it.</p></div></li>
+      <li><div><h3>Final check</h3><p>We open every door and drawer with you, write down anything that needs adjusting, and adjust it.</p></div></li>
     </ol>
   </div></section>
   <section class="band"><div class="wrap two">
-    <h2>Before you hire any builder</h2>
+    <h2>Before you hire any carpenter</h2>
     <ul class="ticks">
-      <li>Ask who will be on site every day, and who you message if there is a problem.</li>
+      <li>Ask who will be in your home each day, and who you message if there is a problem.</li>
       <li>Ask for the insurance certificate and check the dates on it.</li>
+      <li>Ask what the units are made of, how thick the board is and who paints it.</li>
       <li>Compare what each quote leaves out, as well as the total.</li>
-      <li>Pay by stage, for work that is finished. Be careful with a large deposit.</li>
-      <li>Check that building control will inspect the work, if the job needs it.</li>
+      <li>Pay by stage. A deposit for materials is normal; the full price before fitting is not.</li>
     </ul>
   </div></section>
   <Cta />

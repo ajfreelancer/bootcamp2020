@@ -1,50 +1,32 @@
 ---
 import Base from '../layouts/Base.astro';
-import Pic from '../components/Pic.astro';
+import House from '../components/House.astro';
 import ServiceCards from '../components/ServiceCards.astro';
-import Prices from '../components/Prices.astro';
 import Cta from '../components/Cta.astro';
 import site from '../../site.config.mjs';
 import areas from '../data/areas.mjs';
-const Owner = site.owner[0].toUpperCase() + site.owner.slice(1);
 ---
-<Base title="Builders in Brent & North West London" description="Family-run builders in Brent. Extensions, lofts, kitchens, bathrooms, roofing and full refurbishments across North West London. Our own team, one itemised price.">
-  <section class="hero"><div class="hero-grid">
-    <div class="hero-text">
-      <h1>Builders in <span class="keep">North West London</span></h1>
-      <p class="lead" style="color:#c3ccd5">Extensions, lofts, kitchens, bathrooms, roofs and full refurbishments. We are a family-run company in Brent with our own team, and {site.owner} personally oversees every job.</p>
-      <div class="btns"><a class="btn" href="/contact/#quote">Get a quote</a><a class="btn line" href={`https://wa.me/${site.whatsapp}`}>WhatsApp us</a></div>
-    </div>
-    <div class="hero-pic"><Pic name="hero" alt="Illustration of a brick rear extension and a loft dormer on a white London house in the evening" sizes="(max-width: 860px) 100vw, 55vw" eager /></div>
-  </div></section>
+<Base title="Carpenters in Brent & North West London" description="Design your wardrobes, kitchen, stairs and walls in a 3D house, then send us the design. Carpenters covering Brent, Harrow, Ealing, Barnet and Camden.">
+  <House />
 
   <section class="band"><div class="wrap">
-    <h2>What we build</h2>
-    <p class="lead">Take one trade or the whole job.</p>
+    <h2>What we make and fit</h2>
+    <p class="lead">Each page says what is included, what is extra and what to check first.</p>
     <ServiceCards />
   </div></section>
 
   <section class="band dark"><div class="wrap two">
     <div>
-      <h2>One written price, stage by stage</h2>
-      <p class="lead">We visit, measure and talk through the work. Then you get an itemised quote you can compare line by line with any other builder’s.</p>
-      <p class="lead">If something is not included, such as an engineer’s fee or the tiles, the quote says so.</p>
+      <h2>From the 3D house to your house</h2>
+      <p class="lead">The 3D house helps you decide what you like. Your real walls decide the final sizes, so we measure them before we give you a price.</p>
+      <div class="btns"><a class="btn" href="#house">Go back to the house</a></div>
     </div>
-    <Prices />
-  </div></section>
-
-  <section class="band"><div class="wrap two">
-    <div>
-      <h2>Your job is run by the owner</h2>
-      <p class="lead">{site.ownerFull} visits your home, writes the quote and oversees the work until it is finished.</p>
-      <p>The electrician, plumber, carpenter and tiler are part of our own team. When one trade depends on another, they sort it out on site the same day.</p>
-      <div class="btns"><a class="btn line" href="/about/">See how a job runs</a></div>
-    </div>
-    <ol class="steps" style="list-style:none;margin:0;padding:0">
-      <li><div><h3>Send photos</h3><p>Use WhatsApp, email or the form. Add your postcode and a short note about what you want.</p></div></li>
-      <li><div><h3>Free visit</h3><p>{Owner} measures up, checks access and tells you if you need planning, Building Regs or a party wall notice.</p></div></li>
-      <li><div><h3>Itemised quote</h3><p>You get one price in writing, split into stages, with inclusions and exclusions.</p></div></li>
-      <li><div><h3>The work</h3><p>Our team does the job. You message {site.owner} directly if you have a question.</p></div></li>
+    <ol class="steps on-dark">
+      <li><div><h3>Design it</h3><p>Open a room. Change the colours, the door style, the room size and the walls.</p></div></li>
+      <li><div><h3>Send it</h3><p>Press “Send this design”. We get your choices with your name and postcode.</p></div></li>
+      <li><div><h3>Free visit</h3><p>We measure the room and check the walls, the floor, the sockets and the pipes.</p></div></li>
+      <li><div><h3>Written quote</h3><p>You get one price split into stages, with a list of what is included and what is not.</p></div></li>
+      <li><div><h3>Making and fitting</h3><p>You approve the drawing. Then we make it, fit it and clear up.</p></div></li>
     </ol>
   </div></section>
 

@@ -11,7 +11,7 @@ const url = `${root}/services/${s.slug}/`;
 const i = services.indexOf(services.find((x) => x.slug === s.slug));
 const others = [1, 2, 3].map((n) => services[(i + n) % services.length]);
 const schema = [
-  { '@type': 'Service', '@id': `${url}#service`, name: s.name, description: s.description, url, provider: { '@id': `${root}/#business` }, areaServed: ['Brent', 'Harrow', 'Ealing', 'Barnet', 'Camden'] },
+  { '@type': 'Service', '@id': `${url}#service`, name: s.name, description: s.description, url, serviceType: 'Carpentry', provider: { '@id': `${root}/#business` }, areaServed: ['Brent', 'Harrow', 'Ealing', 'Barnet', 'Camden'] },
   { '@type': 'BreadcrumbList', itemListElement: [['Home', `${root}/`], ['Services', `${root}/services/`], [s.name, url]].map(([name, item], n) => ({ '@type': 'ListItem', position: n + 1, name, item })) },
   { '@type': 'FAQPage', mainEntity: s.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ];
@@ -19,11 +19,11 @@ const schema = [
 <Base title={s.title} description={s.description} schema={schema}>
   <section class="hero"><div class="hero-grid" style="min-height:min(520px,70vh)">
     <div class="hero-text" style="padding-block:2rem 3rem">
-      <p class="crumbs" style="padding-top:0;color:#c3ccd5"><a href="/">Home</a> / <a href="/services/">Services</a> / {s.name}</p>
+      <p class="crumbs" style="padding-top:0;color:#d8c9b3"><a href="/">Home</a> / <a href="/services/">Services</a> / {s.name}</p>
       <h1 style="font-size:clamp(2rem,4.4vw,3rem)">{s.name} in <span class="keep">North West London</span></h1>
-      <p class="lead" style="color:#c3ccd5">{s.intro}</p>
+      <p class="lead" style="color:#d8c9b3">{s.intro}</p>
       <p class="from">{s.from ? `From ${s.from}` : 'Priced after a free visit'}<span>{s.fromNote}</span></p>
-      <div class="btns"><a class="btn" href={`/contact/?service=${encodeURIComponent(s.name)}#quote`}>Get a quote</a><a class="btn line" href={`https://wa.me/${site.whatsapp}`}>WhatsApp us</a></div>
+      <div class="btns"><a class="btn" href={`/contact/?service=${encodeURIComponent(s.name)}#quote`}>Get a quote</a><a class="btn line" href={`/?room=${s.room}`}>Try it in 3D</a></div>
     </div>
     <div class="hero-pic"><Pic name={s.image} alt={s.alt} sizes="(max-width: 860px) 100vw, 55vw" eager /></div>
   </div></section>

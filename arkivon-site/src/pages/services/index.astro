@@ -1,19 +1,24 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ServiceCards from '../../components/ServiceCards.astro';
-import Prices from '../../components/Prices.astro';
 import Cta from '../../components/Cta.astro';
 ---
-<Base title="Building Services & Prices in North West London" description="See everything we build in Brent, Harrow, Ealing, Barnet and Camden, with starting prices for extensions, lofts, bathrooms, roofing and refurbishments.">
+<Base title="Carpentry & Joinery Services in North West London" description="Wardrobes, kitchens, staircases, alcove units, panelling, doors, wood floors, loft storage and bathroom joinery in Brent, Harrow, Ealing, Barnet and Camden.">
   <section class="dark"><div class="wrap pagehead">
     <p class="crumbs"><a href="/">Home</a> / Services</p>
-    <h1>Services</h1>
-    <p class="lead">Nine services, one team. Each page says what is included, what is not, and what to check before you start.</p>
+    <h1>Carpentry and joinery</h1>
+    <p class="lead">Nine kinds of work. Each page says what is included, what is extra and what to check before you start.</p>
   </div></section>
   <section class="band" style="padding-top:2rem"><div class="wrap"><ServiceCards level="h2" /></div></section>
-  <section class="band paper"><div class="wrap two">
-    <div><h2>What it costs</h2><p class="lead">Use these figures to plan a budget. Kitchens, groundwork, decorating and fit-outs vary too much for a fair starting price, so we price those after a visit.</p></div>
-    <Prices />
+  <section class="band paper"><div class="wrap two half">
+    <div><h2>What changes the price</h2><p class="lead">Every piece is made to size, so we price it after a free visit.</p></div>
+    <ul class="ticks">
+      <li>The size, and how many doors and drawers it has. Drawers cost more than shelves.</li>
+      <li>The material: painted board, veneered board or solid timber.</li>
+      <li>The finish: primed for you to paint, hand-painted or sprayed.</li>
+      <li>The walls and floor, and how much we need to straighten first.</li>
+      <li>Parking, stairs and lifts, and how far we carry the boards.</li>
+    </ul>
   </div></section>
   <Cta />
 </Base>
