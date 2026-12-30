@@ -1,0 +1,58 @@
+[
+{"id":"1-striped-shower-notting-hill","p":"striped-tile-bathroom-notting-hill","place":"NOTTING HILL, W11","move":"stripes","bg":0,"hook":["WOULD YOU","DARE TO GO","*STRIPED?*"],
+ "lines":[
+ {"say":"Would you dare to put *stripes* in your shower?","shots":[[7,[0.5,0.3,1.0],[0.5,0.3,1.14],1]]},
+ {"lab":"HEXAGON FLOOR","say":"This shower room in *Notting Hill* started with one bold idea, and *hexagon tiles* on the floor.","shots":[[2,[0.8,0.45,1.3],[0.7,0.5,1.05],0.5],[1,[0.5,0.75,1.15],[0.5,0.6,1.0],0.5,[0.42,0.6,"HEXAGON TILES"]]]},
+ {"lab":"THE CURVE","say":"The hard part? This *curve.* The tiles had to be *cut to follow it.*","shots":[[3,[0.4,0.3,1.0],[0.4,0.25,1.22],1,[0.553,0.3,"CUT TO FIT"]]]},
+ {"lab":"THE NICHE","say":"The stripes run right into the *shower niche,* so the lines stay true.","shots":[[2,[0.7,0.45,1.0],[0.62,0.45,1.3],1,[0.49,0.43,"NICHE"]]]},
+ {"lab":"BRUSHED BRASS","say":"Then we added *brushed brass,* to warm it all up.","shots":[[4,[0.9,0.1,1.3],[0.85,0.1,1.45],1]]}],
+ "cta":"Bold, or too much? Tell us in the comments.","end":["BOLD,","OR TOO","*MUCH?*"],"post":"Tell us in the comments"},
+{"id":"2-large-tiles-battersea","p":"bathroom-retile-battersea","place":"BATTERSEA, SW11","move":"tiles","bg":0,"hook":["WHAT ARE","THE YELLOW","*CLIPS FOR?*"],
+ "lines":[
+ {"say":"See these *yellow clips?* They are the secret to a *flat tiled wall.*","shots":[[2,[0.5,0.5,1.0],[0.55,0.35,1.2],1]]},
+ {"lab":"LARGE TILES","say":"Large tiles look calm and modern. But they show *every lip and dip.*","shots":[[1,[0.6,0.35,1.15],[0.5,0.5,1.0],1]]},
+ {"lab":"THE CLIPS","say":"The clips hold each tile *level* with the next one, while the *adhesive sets.*","shots":[[2,[0.6,0.3,1.35],[0.6,0.32,1.5],0.52,[0.645,0.285,"LEVELLING CLIP"]],[4,[0.5,0.3,1.0],[0.55,0.35,1.14],0.48]]},
+ {"lab":"CLIPS OFF","say":"Then the clips *come off,* and the joints are *grouted.*","shots":[[6,[0.3,0.3,1.2],[0.5,0.4,1.0],1]]},
+ {"lab":"FINISHED","say":"And this is the *finished bathroom,* in Battersea.","shots":[[8,[0.5,0.5,1.0],[0.5,0.5,1.12],1]]}],
+ "cta":"Getting a tiling quote? Ask if they use levelling clips.","pre":"Getting a tiling quote?","end":["ASK ABOUT","*LEVELLING*","*CLIPS.*"]},
+{"id":"3-slat-wall-acton","p":"acoustic-slat-wall-acton","place":"ACTON, W3","move":"slats","hook":["DOES YOUR","ROOM","*ECHO?*"],
+ "lines":[
+ {"say":"Does your room *echo?* This wall can help.","shots":[[6,[0.3,0.5,1.0],[0.55,0.5,1.04],1]]},
+ {"lab":"SLAT PANELS","say":"These are *acoustic slat panels.* They look like timber, but the *felt behind them* absorbs sound.","shots":[[2,[0.25,0.5,1.0],[0.5,0.5,1.04],0.42],[2,[0.1,0.45,1.75],[0.14,0.45,1.95],0.58,[0.1152,0.4,"FELT BEHIND"]]]},
+ {"lab":"HIDDEN DOORS","say":"In this *Acton* home, we wrapped them right around the *doors.*","shots":[[4,[0.35,0.5,1.0],[0.68,0.5,1.04],1]]},
+ {"lab":"ONE LONG WALL","say":"Close the doors, and it reads as *one long wall.*","shots":[[5,[0.78,0.5,1.0],[0.42,0.5,1.0],1]]},
+ {"lab":"HERRINGBONE FLOOR","say":"In the hallway, we laid a *herringbone floor.*","shots":[[8,[0.4,0.75,1.2],[0.5,0.55,1.0],1]]}],
+ "cta":"Would you have this wall at home? Tell us below.","end":["WOULD YOU","HAVE IT","*AT HOME?*"],"post":"Tell us below"},
+{"id":"4-shower-bath-maida-vale","p":"bathroom-refit-maida-vale","place":"MAIDA VALE, W9","move":"slide","bg":1,"hook":["BATH OR","SHOWER?","*HAVE BOTH.*"],
+ "lines":[
+ {"say":"Bath or shower? In a small London flat, you can have *both.*","shots":[[1,[0.7,0.3,1.25],[0.72,0.35,1.35],1]]},
+ {"lab":"SHOWER BATH","say":"This is a *shower bath.* It is *wider at one end,* so you have room to stand.","shots":[[5,[0.65,0.65,1.25],[0.55,0.55,1.05],1,[0.6,0.62,"SHOWER BATH"]]]},
+ {"lab":"TWO IN ONE","say":"You get a *full length bath,* and a *proper shower,* in the same space.","shots":[[2,[0.75,0.75,1.45],[0.75,0.62,1.45],0.48],[2,[0.72,0.2,1.45],[0.7,0.24,1.55],0.52]]},
+ {"lab":"STORAGE","say":"The *drawers* under the basin help with storage.","shots":[[3,[0.62,1.0,1.85],[0.62,1.0,1.95],1]]},
+ {"lab":"GREY TILES","say":"*Large grey tiles* keep the room simple and calm.","shots":[[1,[0.95,0.15,1.35],[0.8,0.25,1.2],1]]}],
+ "cta":"Bath, shower, or both? Tell us what you would choose.","end":["BATH,","SHOWER,","*OR BOTH?*"],"post":"What would you choose?"},
+{"id":"5-slate-roof-details","p":"arched-brick-dormer-slate-roof","place":"ROMFORD","move":"courses","hook":["WHERE DO","MOST ROOF","*LEAKS START?*"],
+ "lines":[
+ {"say":"Where do most roof leaks *start?* Usually, it is *not the slates.*","shots":[[6,[0.5,0.5,1.0],[0.55,0.4,1.14],1]]},
+ {"lab":"THE JOINTS","say":"It is the *joints.* The places where one part of the roof *meets another.*","shots":[[5,[0.38,0.5,1.0],[0.56,0.5,1.08],1,[0.589,0.635,"JOINT"]]]},
+ {"lab":"MEMBRANE FIRST","say":"On this roof, the *membrane and battens* went on first.","shots":[[3,[0.45,0.5,1.0],[0.58,0.5,1.06],1,[0.6,0.443,"MEMBRANE"],[0.6,0.602,"BATTEN"]]]},
+ {"lab":"NEW DORMERS","say":"Then new *timber dormers,* with slates *cut to fit* around them.","shots":[[4,[0.45,0.5,1.0],[0.52,0.5,1.12],1]]},
+ {"lab":"BRICK ARCH","say":"And this *brick arch,* with a *stone surround.*","shots":[[7,[0.5,0.3,1.0],[0.5,0.25,1.18],1,[0.648,0.36,"STONE SURROUND"]]]}],
+ "cta":"Got a leak? Send us a photo on WhatsApp.","end":["GOT A","*LEAK?*"],"post":"Send us a photo on WhatsApp"},
+{"id":"6-patterned-floor-notting-hill","p":"patterned-floor-bathroom-notting-hill","place":"NOTTING HILL, W11","move":"tiles","hook":["DON'T TILE","STRAIGHT ONTO","*FLOORBOARDS*"],
+ "lines":[
+ {"say":"Love this floor? The most important part is the part you *can't see.*","shots":[[7,[0.5,0.6,1.0],[0.5,0.6,1.14],1]]},
+ {"lab":"OLD FLOORS MOVE","say":"Old timber floors *move.* If you tile straight on top, the tiles can *crack.*","shots":[[5,[0.35,0.5,1.0],[0.3,0.45,1.18],1,[0.13,0.47,"OLD FLOORBOARDS"]]]},
+ {"lab":"THE ORANGE MAT","say":"So first, we *prepare the floor,* and lay this *orange mat.*","shots":[[1,[0.5,0.7,1.12],[0.5,0.5,1.0],0.5],[4,[0.5,0.75,1.12],[0.5,0.6,1.0],0.5,[0.42,0.66,"DECOUPLING MAT"]]]},
+ {"lab":"IT PROTECTS TILES","say":"It helps *protect the tiles* from small movements underneath.","shots":[[9,[0.35,0.5,1.0],[0.62,0.5,1.0],1]]},
+ {"lab":"TILES GO LAST","say":"Only then do the *patterned tiles* go down. This one is in *Notting Hill.*","shots":[[10,[0.68,0.5,1.0],[0.35,0.5,1.0],1]]}],
+ "cta":"Save this one, before you tile your bathroom.","end":["*SAVE*","THIS ONE."],"post":"Before you tile your bathroom"},
+{"id":"7-office-new-rooms","p":"office-refurbishment-partitions","place":"LONDON OFFICE","move":"studs","hook":["ONE BIG","ROOM INTO","*NEW ROOMS*"],
+ "lines":[
+ {"say":"Need more rooms in your office? You *may not need to move.*","shots":[[5,[0.5,0.45,1.0],[0.5,0.4,1.14],1]]},
+ {"lab":"NEW FRAMES","say":"On this job, we built *new rooms* inside the old space, with *timber and metal* frames.","shots":[[4,[0.5,0.45,1.0],[0.55,0.45,1.12],0.6,[0.366,0.42,"TIMBER FRAME"]],[7,[0.5,0.45,1.0],[0.5,0.42,1.12],0.4,[0.632,0.4,"METAL FRAME"]]]},
+ {"lab":"CEILING FRAME","say":"A new *ceiling frame* goes up, ready for *boards.*","shots":[[2,[0.5,0.5,1.12],[0.5,0.4,1.0],1]]},
+ {"lab":"OUR TIP","say":"Our tip? Put *insulation* inside the new walls. It helps keep *meetings private.*","shots":[[8,[0.33,0.2,1.6],[0.33,0.25,1.72],1,[0.27,0.24,"INSULATION"]]]},
+ {"lab":"FINISHED","say":"And here is the *finished corridor,* with new flooring.","shots":[[10,[0.5,0.7,1.0],[0.5,0.5,1.12],1]]}],
+ "cta":"Planning an office refit? Send us a message.","end":["PLANNING","AN OFFICE","*REFIT?*"],"post":"Send us a message"}
+]

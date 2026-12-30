@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>What is under your slates</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Montserrat";src:url("assets/Montserrat.ttf");font-weight:100 900}
+:root{--navy:#0E2338;--gold:#F5B21B;--ink:#fff}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--navy)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Montserrat",sans-serif;color:var(--ink);background:var(--navy)}
+#frame{position:absolute;left:0;top:0;width:1080px;height:1440px;overflow:hidden}
+#stack{position:absolute;inset:0;transform-origin:52% 62%}
+.lay{position:absolute;inset:0;width:1080px;height:1440px}
+.lay img{position:absolute;inset:0;width:1080px;height:1440px;display:block}
+.band{position:absolute;left:0;width:1080px;height:145px;background-size:1080px 1440px}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,35,56,.3) 0,rgba(14,35,56,0) 34%,rgba(14,35,56,0) 62%,rgba(14,35,56,.85) 100%)}
+.sweep{position:absolute;left:0;width:1080px;height:7px;top:0;background:var(--gold);opacity:0}
+.fill{position:absolute;inset:0}
+#hook{position:absolute;left:120px;top:300px;width:770px;font-weight:900;font-size:104px;line-height:1.0;letter-spacing:-.03em;text-shadow:0 6px 30px rgba(0,0,0,.55)}
+#hs{position:absolute;left:0;top:0;width:1080px;height:1440px;background:linear-gradient(180deg,rgba(14,35,56,.25) 0,rgba(14,35,56,.72) 24%,rgba(14,35,56,.6) 40%,rgba(14,35,56,0) 62%)}
+#hook span{display:block}
+#hook .g{color:var(--gold)}
+.step{position:absolute;left:120px;top:300px;display:flex;align-items:stretch;height:104px}
+.num{width:104px;background:var(--gold);color:var(--navy);font-weight:900;font-size:66px;display:flex;align-items:center;justify-content:center}
+.lab{background:var(--navy);overflow:hidden;display:flex;align-items:center}
+.lab b{display:block;padding:0 34px;font-weight:800;font-size:46px;letter-spacing:-.01em;white-space:nowrap}
+.call{position:absolute;display:flex;align-items:center;white-space:nowrap;font-weight:800;font-size:34px;height:70px}
+.call i{display:block;width:26px;height:26px;border-radius:50%;background:var(--gold);border:6px solid #fff;flex:none}
+.call u{display:block;height:5px;width:90px;background:var(--gold);transform-origin:0 50%}
+.call em{font-style:normal;background:#fff;color:var(--navy);padding:12px 22px}
+.cap{position:absolute;left:0;top:1120px;width:1080px;text-align:center;font-weight:800;font-size:58px;line-height:1.12;letter-spacing:-.015em}
+.cap span{display:inline-block;white-space:nowrap;background:rgba(14,35,56,.86);padding:14px 28px}
+.cap b{color:var(--gold);font-weight:800}
+#prog{position:absolute;left:0;top:1440px;width:1080px;height:12px;background:#1d3854}
+#prog div{width:1080px;height:12px;background:var(--gold);transform-origin:0 50%}
+#mark{position:absolute;left:340px;top:1545px;width:400px}
+#end{position:absolute;inset:0;background:var(--navy)}
+#eb{position:absolute;left:0;top:480px;width:1080px;height:1440px}
+#ev{position:absolute;inset:0;background:linear-gradient(180deg,#0E2338 30%,rgba(14,35,56,.9) 55%,rgba(14,35,56,.55) 100%)}
+#end .bar{position:absolute;left:0;top:0;width:1080px;height:14px;background:var(--gold)}
+#e1{position:absolute;left:120px;top:420px;width:768px;font-weight:700;font-size:52px;letter-spacing:-.01em}
+#e2{position:absolute;left:120px;top:510px;width:800px;font-weight:900;font-size:100px;line-height:1.04;letter-spacing:-.03em}
+#e2 span{display:block}#e2 .g{color:var(--gold)}
+#e3{position:absolute;left:120px;top:890px;width:430px}
+#e4{position:absolute;left:120px;top:1080px;font-weight:800;font-size:50px;white-space:nowrap}#e4 b{color:var(--gold);font-weight:900}
+#e5{position:absolute;left:120px;top:1156px;font-weight:700;font-size:38px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="18.6" data-width="1080" data-height="1920">
+  <div id="scene" class="clip fill" data-start="0" data-duration="18.6" data-track-index="0" data-track-kind="graphics" style="z-index:1">
+    <div id="frame"><div id="stack">
+      <div class="lay"><img id="base" src="assets/s8.jpg" alt="" /></div>
+      <div class="lay" id="L5" data-src="s5"></div>
+      <div class="lay" id="L6" data-src="s6"></div>
+      <div class="lay" id="L7" data-src="s7"></div>
+      <div class="lay" id="L8" data-src="s8"></div>
+      <div class="call" id="k1" style="left:317px;top:583px"><i></i><u></u><em>MEMBRANE</em></div>
+      <div class="call" id="k2" style="left:387px;top:762px"><i></i><u></u><em>BATTEN</em></div>
+    </div><div id="shade" data-layout-allow-occlusion></div><div class="sweep" id="sweep"></div></div>
+    <div id="prog"><div id="bar"></div></div>
+    <img id="mark" src="assets/logo.svg" alt="Arkivon Group" />
+  </div>
+
+  <div id="c-hook" class="clip fill" data-start="0" data-duration="1.75" data-track-index="1" style="z-index:3"><div id="hs"></div><div id="hook"><span>WHAT IS</span><span>UNDER YOUR</span><span class="g">SLATES?</span></div></div>
+  <div id="c-s1" class="clip fill" data-start="1.8" data-duration="2.65" data-track-index="1" style="z-index:3"><div class="step"><div class="num">1</div><div class="lab"><b>THE OLD ROOF</b></div></div></div>
+  <div id="c-s2" class="clip fill" data-start="4.55" data-duration="1.95" data-track-index="1" style="z-index:3"><div class="step"><div class="num">2</div><div class="lab"><b>BACK TO RAFTERS</b></div></div></div>
+  <div id="c-s3" class="clip fill" data-start="6.6" data-duration="5.7" data-track-index="1" style="z-index:3"><div class="step"><div class="num">3</div><div class="lab"><b>THE HIDDEN LAYER</b></div></div></div>
+  <div id="c-s4" class="clip fill" data-start="12.5" data-duration="1.95" data-track-index="1" style="z-index:3"><div class="step"><div class="num">4</div><div class="lab"><b>NEW SLATES</b></div></div></div>
+
+
+  <div id="caps" class="clip fill" data-start="0" data-duration="14.4" data-track-index="3" data-track-kind="captions" style="z-index:4"></div>
+
+  <div id="c-end" class="clip fill" data-start="14.3" data-duration="4.3" data-track-index="4" style="z-index:6"><div id="end"><img id="eb" src="assets/s8.jpg" alt="" /><div id="ev"></div><div class="bar"></div>
+    <div id="e1">Getting a roof quote?</div>
+    <div id="e2"><span>ASK WHAT</span><span>GOES <span class="g" style="display:inline">UNDER</span></span><span>THE SLATES.</span></div>
+    <img id="e3" src="assets/logo.svg" alt="Arkivon Group" />
+    <div id="e4">WhatsApp <b>07754 690740</b></div>
+    <div id="e5">@arkivongroupltd</div>
+  </div></div>
+
+  <audio id="voice" src="assets/voice.wav" data-start="0" data-duration="17.5" data-track-index="10" data-volume="1"></audio>
+  <audio id="music" src="assets/music.wav" data-start="0" data-duration="18.6" data-track-index="11" data-volume="0.2"></audio>
+  <audio id="sfx" src="assets/sfx.wav" data-start="0" data-duration="18.6" data-track-index="12" data-volume="0.35"></audio>
+</div>
+<script>
+const tl=gsap.timeline({paused:true}),N=10,BH=144;
+function build(id){const L=document.getElementById(id),s=L.dataset.src;for(let i=0;i<N;i++){const b=document.createElement("div");b.className="band";b.style.top=i*BH+"px";b.style.backgroundImage=`url(assets/${s}.jpg)`;b.style.backgroundPosition=`0 ${-i*BH}px`;L.appendChild(b)}
+  const f=document.createElement("img");f.src=`assets/${s}.jpg`;f.alt="";L.appendChild(f);gsap.set(f,{opacity:0});return[...L.querySelectorAll(".band")]}
+// strip: courses come off from the ridge down. lay: courses go on from the eaves up.
+function wipe(id,t,dir,st,dur){let b=build(id);gsap.set(b,{opacity:0});if(dir==="up")b=b.reverse();
+  tl.fromTo(b,{opacity:0,y:dir==="up"?46:-46},{opacity:1,y:0,duration:dur,ease:"power3.out",stagger:st},t);
+  const e=t+st*(N-1)+dur;tl.set(`#${id} img`,{opacity:1},e+.01);
+  tl.set("#sweep",{opacity:1,y:dir==="up"?1436:0},t);tl.to("#sweep",{y:dir==="up"?0:1436,duration:st*N+.12,ease:"none"},t);tl.set("#sweep",{opacity:0},t+st*N+.13)}
+wipe("L5",1.55,"down",.04,.26);wipe("L6",4.4,"down",.05,.3);wipe("L7",6.4,"up",.055,.32);wipe("L8",12.35,"up",.085,.34);
+// one camera for the whole film, so the four photos stay lined up
+tl.fromTo("#stack",{scale:1.02},{scale:1.07,duration:6.4,ease:"none"},0);
+tl.to("#stack",{scale:1.2,duration:5.6,ease:"sine.inOut"},6.5);
+tl.to("#stack",{scale:1.1,duration:1.5,ease:"power3.inOut"},12.2);
+tl.fromTo("#bar",{scaleX:0},{scaleX:1,duration:14.3,ease:"none"},0);
+tl.from("#hook span",{y:26,duration:.4,ease:"power3.out",stagger:.06},0);
+tl.to("#hs",{opacity:0,duration:.3},1.4);
+tl.to("#hook span",{x:-900,duration:.26,ease:"power3.in",stagger:.03},1.42);
+[["c-s1",1.85,4.45],["c-s2",4.6,6.5],["c-s3",6.65,12.3],["c-s4",12.55,14.45]].forEach(([id,a,z])=>{
+  tl.from(`#${id} .num`,{scale:0,duration:.3,ease:"back.out(1.8)"},a);
+  tl.fromTo(`#${id} .lab`,{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:.38,ease:"power3.out"},a+.14);
+  if(id!=="c-s4")tl.to(`#${id} .step`,{x:-1000,duration:.2,ease:"power2.in"},z-.21)});
+[["k1",7.75],["k2",8.35]].forEach(([id,a])=>{gsap.set(`#${id}`,{opacity:0});tl.set(`#${id}`,{opacity:1},a);
+  tl.from(`#${id} i`,{scale:0,duration:.25,ease:"back.out(2.2)"},a);tl.from(`#${id} u`,{scaleX:0,duration:.22,ease:"power2.out"},a+.15);
+  tl.fromTo(`#${id} em`,{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:.3,ease:"power3.out"},a+.3);
+  tl.to(`#${id}`,{opacity:0,duration:.2},11.85)});
+const C=[["This is the <b>old roof</b>",1.88,3.12],["before we started.",3.12,4.4],["We stripped it back",4.62,5.6],["to the <b>rafters.</b>",5.6,6.42],["Then came new",6.68,7.4],["<b>membrane</b>",7.4,7.98],["and <b>battens.</b>",7.98,8.85],["The membrane is",8.98,9.85],["your <b>backup,</b>",9.85,10.6],["if rain gets past",10.65,11.55],["the slates.",11.55,12.35],["And last,",12.64,13.25],["the <b>new slates.</b>",13.25,14.3]];
+C.forEach(([h,a,z],i)=>{const d=document.createElement("div");d.className="cap";d.id="cap"+i;d.innerHTML=`<span>${h}</span>`;document.getElementById("caps").appendChild(d);gsap.set(d,{opacity:0});
+  tl.set(d,{opacity:1},a);tl.fromTo(d,{scale:.9},{scale:1,duration:.16,ease:"back.out(2)"},a);tl.set(d,{opacity:0},z)});
+tl.fromTo("#end",{yPercent:100},{yPercent:0,duration:.5,ease:"power4.out"},14.3);
+tl.from("#e1",{x:-60,opacity:0,duration:.35,ease:"power3.out"},14.55);
+tl.from("#e2 > span",{y:70,opacity:0,duration:.42,ease:"power3.out",stagger:.12},15.45);
+tl.from("#e3",{opacity:0,y:30,duration:.4,ease:"power3.out"},16.1);
+tl.from("#e4, #e5",{opacity:0,duration:.3},16.1);
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;tl.seek(0);
+</script>
+</body>
+</html>

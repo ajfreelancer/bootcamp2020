@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>{{TITLE}}</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face{font-family:"Montserrat";src:url("assets/Montserrat.ttf");font-weight:100 900}
+:root{--navy:#0E2338;--gold:#F5B21B;--ink:#fff}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--navy)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Montserrat",sans-serif;color:var(--ink);background:var(--navy)}
+.fill{position:absolute;inset:0}
+#frame{position:absolute;left:0;top:0;width:1080px;height:1440px;overflow:hidden}
+.cam{position:absolute;left:0;top:0;transform-origin:0 0}
+.cam i{position:absolute;display:block}
+.cam .full{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,35,56,.34) 0,rgba(14,35,56,0) 34%,rgba(14,35,56,0) 62%,rgba(14,35,56,.85) 100%)}
+#sweep{position:absolute;left:0;width:1080px;height:7px;top:0;background:var(--gold)}
+#hs{position:absolute;left:0;top:0;width:1080px;height:1440px;background:linear-gradient(180deg,rgba(14,35,56,.3) 0,rgba(14,35,56,.76) 22%,rgba(14,35,56,.66) 42%,rgba(14,35,56,0) 64%)}
+#place{position:absolute;left:120px;top:296px;font-weight:700;font-size:34px;letter-spacing:.06em;border-left:10px solid var(--gold);padding-left:20px;line-height:1.2}
+#hook{position:absolute;left:120px;top:372px;width:790px;font-weight:900;font-size:{{HS}}px;line-height:1.0;letter-spacing:-.03em;text-shadow:0 6px 30px rgba(0,0,0,.55)}
+#hook span,.eh span{display:block;white-space:nowrap}
+#hook b,.eh b{color:var(--gold);font-weight:900}
+.step{position:absolute;left:120px;top:300px;display:flex;align-items:stretch;height:104px}
+.num{width:104px;background:var(--gold);color:var(--navy);font-weight:900;font-size:66px;display:flex;align-items:center;justify-content:center}
+.lab{background:var(--navy);overflow:hidden;display:flex;align-items:center}
+.lab b{display:block;padding:0 34px;font-weight:800;font-size:46px;letter-spacing:-.01em;white-space:nowrap}
+.call{position:absolute;display:flex;align-items:center;white-space:nowrap;font-weight:800;font-size:36px;height:70px}
+.call s{display:block;width:38px;height:38px;border-radius:50%;background:var(--gold);border:6px solid #fff;flex:none}
+.call u{display:block;height:6px;width:70px;background:var(--gold)}
+.call em{font-style:normal;background:#fff;color:var(--navy);padding:12px 22px}
+.cap{position:absolute;left:0;top:1120px;width:1080px;text-align:center;font-weight:800;font-size:58px;line-height:1.12;letter-spacing:-.015em}
+.cap span{display:inline-block;white-space:nowrap;background:rgba(14,35,56,.88);padding:14px 28px}
+.cap b{color:var(--gold);font-weight:800}
+#prog{position:absolute;left:0;top:1440px;width:1080px;height:12px;background:#1d3854}
+#prog div{width:1080px;height:12px;background:var(--gold);transform-origin:0 50%}
+#mark{position:absolute;left:340px;top:1545px;width:400px}
+#end{position:absolute;inset:0;background:var(--navy);overflow:hidden}
+#eb{position:absolute;left:0;top:480px;width:1080px;height:1440px;object-fit:cover}
+#ev{position:absolute;inset:0;background:linear-gradient(180deg,#0E2338 34%,rgba(14,35,56,.93) 60%,rgba(14,35,56,.6) 100%)}
+#end .bar{position:absolute;left:0;top:0;width:1080px;height:14px;background:var(--gold)}
+#et{position:absolute;left:120px;top:320px;width:800px}
+.ep{font-weight:700;font-size:46px;letter-spacing:-.01em;margin:0 0 22px}
+.eh{font-weight:900;font-size:{{ES}}px;line-height:1.02;letter-spacing:-.03em;margin-bottom:30px}
+#ec{position:absolute;left:120px;top:880px;width:800px}
+#ec img{display:block;width:430px}
+#ew{font-weight:800;font-size:50px;margin-top:38px;white-space:nowrap}
+#ew b{color:var(--gold);font-weight:900}
+#eg{font-weight:700;font-size:38px;margin-top:14px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{{DUR}}" data-width="1080" data-height="1920">
+  <div id="scene" class="clip fill" data-start="0" data-duration="{{DUR}}" data-track-index="0" data-track-kind="graphics" style="z-index:1">
+    <div id="frame" data-layout-allow-overflow>{{CAMS}}<div id="shade" data-layout-allow-occlusion></div><div id="sweep"></div></div>
+    <div id="prog"><div id="bar"></div></div>
+    <img id="mark" src="assets/logo.svg" alt="Arkivon Group" />
+  </div>
+  <div id="c-hook" class="clip fill" data-start="0" data-duration="{{HOOKEND}}" data-track-index="1" style="z-index:3"><div id="hs"></div><div id="place">{{PLACE}}</div><div id="hook">{{HOOK}}</div></div>
+  {{LABS}}
+  <div id="caps" class="clip fill" data-start="0" data-duration="{{ENDT}}" data-track-index="3" data-track-kind="captions" style="z-index:4"></div>
+  <div id="c-end" class="clip fill" data-start="{{ENDT}}" data-duration="{{ENDD}}" data-track-index="4" style="z-index:6"><div id="end">
+    <img id="eb" src="assets/p{{LAST}}.jpg" alt="" /><div id="ev"></div><div class="bar"></div>
+    <div id="et">{{END}}</div>
+    <div id="ec"><img src="assets/logo.svg" alt="Arkivon Group" /><div id="ew">WhatsApp <b>07754 690740</b></div><div id="eg">@arkivongroupltd</div></div>
+  </div></div>
+  <audio id="voice" src="assets/voice.wav" data-start="0" data-duration="{{DUR}}" data-track-index="10" data-volume="1"></audio>
+  <audio id="music" src="assets/music.wav" data-start="0" data-duration="{{DUR}}" data-track-index="11" data-volume="0.2"></audio>
+  <audio id="sfx" src="assets/sfx.wav" data-start="0" data-duration="{{DUR}}" data-track-index="12" data-volume="0.3"></audio>
+</div>
+<script>
+const tl=gsap.timeline({paused:true}),MOVE="{{MOVE}}",$=s=>[...document.querySelectorAll(s)];
+gsap.set("#sweep",{opacity:0});
+function cam(i,a,b,t,e){const c=`#c${i}`,f=`${c} .full`;
+  tl.fromTo(c,{x:-a[0],y:-a[1],scale:a[2]},{x:-b[0],y:-b[1],scale:b[2],duration:e-t+.6,ease:"sine.out"},t);
+  if(!i)return;
+  const p=$(`${c} i`),n=p.length;let d=.42,g=.022;gsap.set(f,{opacity:0});gsap.set(p,{opacity:0});
+  if(MOVE==="stripes"){p.forEach((x,k)=>{tl.set(x,{opacity:1},t);tl.fromTo(x,{y:k%2?1700:-1700},{y:0,duration:.5,ease:"power3.out"},t+k*.016)});g=.016;d=.5}
+  else if(MOVE==="tiles"){p.forEach((x,k)=>{const o=(k%4+Math.floor(k/4))*.045;tl.fromTo(x,{opacity:0,scale:.55},{opacity:1,scale:1,duration:.3,ease:"back.out(1.5)"},t+o)});g=.32/n;d=.32}
+  else if(MOVE==="slats"){tl.set(p,{opacity:1},t);tl.fromTo(p,{scaleX:0},{scaleX:1,duration:.3,ease:"power2.out",stagger:.018,transformOrigin:"0 50%"},t);g=.018;d=.3}
+  else if(MOVE==="slide"){tl.set(p,{opacity:1},t);tl.fromTo(p,{x:1300},{x:0,duration:.5,ease:"power4.out"},t);g=0;d=.5}
+  else if(MOVE==="studs"){tl.set(p,{opacity:1},t);tl.fromTo(p,{y:1700},{y:0,duration:.44,ease:"power4.out",stagger:.045},t);g=.045;d=.44}
+  else{const r=[...p].reverse();tl.fromTo(r,{opacity:0,y:46},{opacity:1,y:0,duration:.3,ease:"power3.out",stagger:.045},t);g=.045;d=.3;
+    tl.set("#sweep",{opacity:1,y:1436},t);tl.to("#sweep",{y:0,duration:.55,ease:"none"},t);tl.set("#sweep",{opacity:0},t+.56)}
+  const z=t+g*(n-1)+d+.02;tl.set(f,{opacity:1},z);tl.set(p,{opacity:0},z+.05);tl.set(`#c${i-1}`,{opacity:0},z+.05)}
+function call(k,a,z){gsap.set(k,{opacity:0});tl.set(k,{opacity:1},a);
+  tl.from(`${k} s`,{scale:0,duration:.25,ease:"back.out(2.2)"},a);tl.from(`${k} u`,{scaleX:0,duration:.2,ease:"power2.out"},a+.14);
+  tl.fromTo(`${k} em`,{opacity:0,y:14},{opacity:1,y:0,duration:.25,ease:"power3.out"},a+.26);tl.to(k,{opacity:0,duration:.14},z-.14)}
+function labs(L){L.forEach(([k,a,z],i)=>{tl.from(`${k} .num`,{scale:0,duration:.3,ease:"back.out(1.8)"},a+.02);
+  tl.fromTo(`${k} .lab`,{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:.36,ease:"power3.out"},a+.14);
+  if(i<L.length-1)tl.to(`${k} .step`,{x:-1000,duration:.18,ease:"power2.in"},z-.19)})}
+function hook(z){tl.from("#hook span",{y:26,duration:.4,ease:"power3.out",stagger:.06},0);
+  tl.to("#hook b",{scale:1.04,transformOrigin:"0 50%",duration:.18,ease:"power2.out",yoyo:true,repeat:1},.6);
+  tl.to("#hs",{opacity:0,duration:.3},z);tl.to("#place",{x:-900,duration:.24,ease:"power3.in"},z);tl.to("#hook span",{x:-1000,duration:.26,ease:"power3.in",stagger:.03},z)}
+function caps(C){const H=document.getElementById("caps");C.forEach(([h,a,z],i)=>{const d=document.createElement("div");d.className="cap";d.id="cap"+i;d.innerHTML=`<span>${h}</span>`;H.appendChild(d);gsap.set(d,{opacity:0});
+  tl.set(d,{opacity:1},a);tl.fromTo(d,{scale:.9},{scale:1,duration:.16,ease:"back.out(2)"},a);tl.set(d,{opacity:0},z)})}
+function end(t){tl.fromTo("#bar",{scaleX:0},{scaleX:1,duration:t,ease:"none"},0);
+  tl.fromTo("#end",{yPercent:100},{yPercent:0,duration:.5,ease:"power4.out"},t);
+  tl.from("#et .eh span, #et .ep",{y:60,opacity:0,duration:.4,ease:"power3.out",stagger:.09},t+.12);
+  tl.from("#ec img",{y:30,opacity:0,duration:.35,ease:"power3.out"},t+.75);tl.from("#ew",{y:24,opacity:0,duration:.35,ease:"power3.out"},t+.95);tl.from("#eg",{opacity:0,duration:.3},t+1.1);
+  tl.fromTo("#eb",{scale:1.08},{scale:1,duration:3.6,ease:"none"},t)}
+{{JS}}
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;tl.seek(0);
+</script>
+</body>
+</html>
