@@ -141,7 +141,7 @@ if shot=='edge':
 if shot=='fall':
     BM=brick();cube('fl',(0,0,-.02),(16,16,.04),FL);R=emp('T');R.location=(0,.9,1.5)
     for d in((0,.86,1.5,.1,3.0),):pass
-    cube('w',(0,0,.72),(2.6,1.8,1.44),BM);cube('house',(0,1.25,1.7),(4.6,.7,3.4),BM)
+    WL=cube('w',(0,0,.72),(2.6,1.8,1.44),BM);cube('house',(0,1.25,1.7),(4.6,.7,3.4),BM)
     GL=mat('win',(1,.5,.17),.15,emit=.75)
     im=opt('--room','')
     if im:
@@ -161,8 +161,16 @@ if shot=='fall':
     w_.data.materials.append(SHEET);w_.parent=R;tt=SEC*.36
     for f in range(N):
         t=f/FPS;u=ease((t-tt)/(SEC*.3));R.rotation_euler=(math.radians(5.2)*u,0,0);R.keyframe_insert('rotation_euler',frame=f);s=ease((t-tt-.1)/(SEC*.36));w_.location=(0,-.95-.8*s,.103);w_.hide_render=s>.93;w_.keyframe_insert('hide_render',frame=f);w_.scale=(.95*(1-.35*s),max(.62*(1-s),.001),1-.7*s);w_.keyframe_insert('location',frame=f);w_.keyframe_insert('scale',frame=f)
-    for q in range(46):
-        x=random.uniform(-1.1,1.1);follow([(x,random.uniform(-1.0,-.3),.108),(x+random.uniform(-.04,.04),-1.9,.108),(x,-1.97,.03)],2,1.3,.012,WAT,tt+.25+random.random()*.9,R,stretch=2.6)
+    # the front wall comes down with the roof, so its top never shows through
+    WL.shape_key_add(name='b');sk=WL.shape_key_add(name='low')
+    for v in WL.data.vertices:
+        if v.co.z>0 and v.co.y<0:sk.data[v.index].co.z-=.107
+    for f in range(N):sk.value=ease((f/FPS-tt)/(SEC*.3));sk.keyframe_insert('value',frame=f)
+    # rainwater runs down the slope in thin streams and into the gutter
+    for q in range(17):
+        x=-1.28+q*.16+random.uniform(-.05,.05);y=random.uniform(-1.05,-.25);P_=[(x,y,.103)]
+        while y>-1.75:y-=random.uniform(.16,.3);x+=random.uniform(-.035,.035);P_.append((x,max(y,-1.86),.103))
+        P_+=[(x,-1.915,.1),(x,-1.96,.02)];t0=tt+.2+random.random()*.45;trickle(P_,random.uniform(.004,.0065),t0,t0+.75,SHEET,R)
     area((-3,-3.4,3.8),(0,-.4,1.3),1.3,170,(1,.82,.62));area((3.2,-1.6,3.6),(0,-.4,1.4),1.3,150,(.55,.75,1));area((0,-1.2,4.2),(0,-.6,1.6),1.8,70,(.9,.95,1))
     camkey(((-1.9,-4.4,3.1),(0,-.75,1.2)),((-2.9,-3.8,2.8),(0,-.85,1.2)),33)
 exec(TAIL)
